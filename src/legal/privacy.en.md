@@ -1,5 +1,5 @@
 ---
-updated: '2026-11-21'
+updated: '2026-12-01'
 ---
 
 This policy explains what personal data the public Anycon hub at **hub.anycon.ai** (the "Service") and this website (**anycon.ai**) handle, why, and for how long. It also covers the Anycon daemon's update check to anycon.ai.
@@ -41,7 +41,7 @@ The hub does not store session content, project files, or attachments. Session c
 
 ## Server logs
 
-The hub's logs record connections and disconnections with device IDs, request routes without their parameters, status codes and timings, rate-limit and plan-limit events, and whether each email and push notification was delivered. Email addresses appear in the logs only as a short hash. The logs never contain message content, tokens, or sign-in codes. The proxy and network providers in front of the hub may log full IP addresses, user agents, and request times. The log of the daemon's update-check requests to anycon.ai is described under "Daemon update check".
+The hub's logs record connections and disconnections with device IDs, request routes without their parameters, status codes and timings, rate-limit and plan-limit events, and whether each email and push notification was delivered. Email addresses appear in the logs only as a short hash. The logs never contain message content, tokens, or sign-in codes. The reverse proxy on our server, in front of the hub, logs each request's full IP address, time, requested address, and user agent. Our server reads this log to temporarily block addresses that send bursts of failing requests. Our hosting provider may keep network logs of its own. The log of the daemon's update-check requests to anycon.ai is described under "Daemon update check".
 
 ## Emails and push notifications
 
@@ -87,7 +87,7 @@ We also record the public download counts of our release files and npm packages 
 ## Who else processes your data
 
 - **Alibaba Cloud**: server hosting in Hong Kong, and delivery of our emails.
-- **Cloudflare**: network delivery and protection for anycon.ai and hub.anycon.ai. Cloudflare terminates TLS for these two, so it sees request metadata, including the daemon's update-check requests to anycon.ai, and the Web UI code it delivers. Session content stays end-to-end encrypted. The preview domain is served directly by our server. Cloudflare provides only its DNS.
+- **Cloudflare**: DNS for our domains, and network delivery and protection for anycon.ai. Cloudflare terminates TLS for anycon.ai, so it sees the metadata of requests to this website, including the daemon's update-check requests, and the pages it delivers. hub.anycon.ai and the preview domain are served directly by our server. For them, Cloudflare only answers DNS lookups and does not carry your connections.
 - **GitHub and Google**, only if you sign in with them. Your sign-in goes through them under their own privacy policies.
 - **Browser push services**, only if you turn on push notifications.
 
