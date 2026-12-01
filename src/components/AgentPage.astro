@@ -1,0 +1,122 @@
+---
+// 按 agent 的落地页（/claude-code、/codex、/antigravity），给搜「用手机驱动某个 agent」的人看。
+// 说法以主仓库 README 为准；不写竞品。结构：首屏（标题、说明、按钮、真实截图）→ 你能得到什么
+// → 在公共 hub 上开始 → 加密和前提 → 常见问题（<details>，零 JS）→ 页尾横幅。
+import '../styles/stage.css'
+import { dicts, links, pagePath, type Lang } from '../i18n'
+import Steps from './Steps.astro'
+import CtaBand from './CtaBand.astro'
+
+export type AgentKey = 'claudeCode' | 'codex' | 'antigravity'
+
+interface Props {
+  lang: Lang
+  agent: AgentKey
+}
+const { lang, agent } = Astro.props
+const t = dicts[lang]
+const a = t.agents
+const p = a[agent]
+const home = pagePath(lang, 'home')
+// 真实截图从主仓库 docs/assets/readme/ 复制：Claude Code 页用会话截图（里面就是一个 Claude Code 会话），
+// 另两页用和 agent 无关的截图（「改动」标签、预览面板），免得出现别家的模型名
+const shots: Record<AgentKey, string> = { claudeCode: 'session', codex: 'changes', antigravity: 'preview' }
+const shot = `/shots/${lang}/${shots[agent]}.webp`
+---
+
+<section class="mx-auto max-w-5xl px-5 pt-16 pb-12 md:pt-24">
+  <p class="mb-4 text-sm font-medium text-accent-text">{a.eyebrow} {p.name}</p>
+  <h1 class="text-4xl font-semibold leading-tight tracking-tight md:text-5xl md:break-keep">
+    {p.title}{' '}
+    <span class="text-accent-text">{p.titleAccent}</span>
+  </h1>
+  <p class="mt-6 max-w-3xl text-lg leading-relaxed text-fg-muted">{p.lead}</p>
+  <div class="mt-8 flex flex-wrap gap-3">
+    <a href={`${home}#public-hub`} class="rounded-md bg-accent px-5 py-2.5 font-medium text-accent-fg hover:bg-accent-hover">{t.hero.primary}</a>
+    <a href={`${home}#quickstart`} class="rounded-md border border-border-strong px-5 py-2.5 font-medium hover:bg-bg-subtle">{t.hero.secondary}</a>
+    <a href={links.repo} class="rounded-md px-5 py-2.5 font-medium text-fg-muted hover:bg-bg-subtle hover:text-fg">{t.hero.tertiary}</a>
+  </div>
+  <figure class="stage-screen mt-12 p-2 md:p-3">
+    <img src={shot} alt={p.shotAlt} width="2400" height="1549" fetchpriority="high" class="relative block h-auto w-full rounded-lg" />
+  </figure>
+</section>
+
+<section class="border-t border-border bg-bg-subtle">
+  <div class="mx-auto max-w-5xl px-5 py-16">
+    <h2 class="text-2xl font-semibold tracking-tight">{a.featuresHeading}</h2>
+    <ul class="mt-8 grid gap-6 sm:grid-cols-2">
+      {
+        p.features.map((f) => (
+          <li class="rounded-xl border border-border bg-surface p-5 shadow-card">
+            <h3 class="font-semibold">{f.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-fg-muted">{f.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8 text-sm"><a href={pagePath(lang, 'agents')} class="text-accent-text hover:underline">{a.allAgents} →</a></p>
+  </div>
+</section>
+
+<section class="border-t border-border">
+  <div class="mx-auto max-w-5xl px-5 py-16">
+    <h2 class="text-2xl font-semibold tracking-tight">{a.startHeading}</h2>
+    <p class="mt-3 max-w-3xl text-fg-muted">{a.startNote[0]}{p.name}{a.startNote[1]}</p>
+    <Steps steps={t.tryPublic.steps} />
+    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+      <a href={links.hub} class="rounded-md bg-accent px-5 py-2.5 font-medium text-accent-fg hover:bg-accent-hover">{t.tryPublic.open} →</a>
+      <p class="max-w-2xl text-sm text-fg-subtle">
+        {t.tryPublic.plan}<br />
+        {t.tryPublic.agree[0]}<a href={pagePath(lang, 'terms')} class="text-accent-text hover:underline">{t.tryPublic.terms}</a>{t.tryPublic.agree[1]}<a
+          href={pagePath(lang, 'privacy')}
+          class="text-accent-text hover:underline">{t.tryPublic.privacy}</a
+        >{t.tryPublic.agree[2]}
+      </p>
+    </div>
+    <p class="mt-8 text-sm"><a href={`${home}#quickstart`} class="text-accent-text hover:underline">{a.selfHost} →</a></p>
+  </div>
+</section>
+
+<section class="border-t border-border bg-bg-subtle">
+  <div class="mx-auto grid max-w-5xl gap-8 px-5 py-16 md:grid-cols-[3fr_2fr]">
+    <div>
+      <h2 class="text-2xl font-semibold tracking-tight">{a.securityHeading}</h2>
+      <p class="mt-4 leading-relaxed text-fg-muted">{a.securityBody}</p>
+      <p class="mt-6 text-sm"><a href={`${home}#security`} class="text-accent-text hover:underline">{a.securityLink} →</a></p>
+    </div>
+    <aside class="self-start rounded-xl border border-border bg-surface p-5 shadow-card">
+      <h3 class="font-semibold text-warning">{t.security.caveat.title}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-fg-muted">{t.security.caveat.body}</p>
+    </aside>
+  </div>
+</section>
+
+<section class="border-t border-border">
+  <div class="mx-auto max-w-5xl px-5 py-16">
+    <h2 class="text-2xl font-semibold tracking-tight">{a.faqHeading}</h2>
+    <div class="mt-8 max-w-3xl divide-y divide-border border-y border-border">
+      {
+        p.faq.map((f) => (
+          <details class="faq group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+              {f.q}
+              <span class="shrink-0 text-xl leading-none text-fg-subtle transition-transform group-open:rotate-45" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-fg-muted">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<CtaBand lang={lang} />
+
+<style>
+  /* Safari 的 summary 有自己的三角，和 list-none 一起去掉 */
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

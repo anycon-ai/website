@@ -1,5 +1,5 @@
 ---
-import { dicts, links, pagePath, type Lang } from '../i18n'
+import { dicts, docsLink, links, pagePath, type Lang } from '../i18n'
 
 interface Props {
   lang: Lang
@@ -15,9 +15,14 @@ const t = dicts[lang]
       <span>Anycon · {t.footer.license}</span>
     </div>
     <nav class="flex flex-wrap gap-5">
-      <a href={links.docs} class="hover:text-fg">{t.footer.docs}</a>
+      <a href={pagePath(lang, 'claudeCode')} class="hover:text-fg">{dicts[lang].agents.claudeCode.name}</a>
+      <a href={pagePath(lang, 'codex')} class="hover:text-fg">{dicts[lang].agents.codex.name}</a>
+      <a href={pagePath(lang, 'antigravity')} class="hover:text-fg">{dicts[lang].agents.antigravity.name}</a>
+      <a href={pagePath(lang, 'agents')} class="hover:text-fg">{dicts[lang].agents.allAgents}</a>
+      <a href={docsLink(lang)} class="hover:text-fg">{t.footer.docs}</a>
       <a href={links.repo} class="hover:text-fg">{t.footer.github}</a>
       <a href={links.releases} class="hover:text-fg">{t.footer.releases}</a>
+      <a href={links.changelog} class="hover:text-fg">{t.footer.changelog}</a>
       <a href={links.security} class="hover:text-fg">{t.footer.security}</a>
       <a href={pagePath(lang, 'privacy')} class="hover:text-fg">{t.footer.privacy}</a>
       <a href={pagePath(lang, 'terms')} class="hover:text-fg">{t.footer.terms}</a>

@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'
+import AgentsIndex from '../components/AgentsIndex.astro'
+import { dicts } from '../i18n'
+
+const l = dicts.en.agentList
+---
+
+<Base lang="en" page="agents" title={l.metaTitle} description={l.metaDescription}><AgentsIndex lang="en" /></Base>

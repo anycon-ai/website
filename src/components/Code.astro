@@ -1,9 +1,30 @@
 ---
-// 代码块：不做高亮，保持零 JS 和低依赖。
+// 代码块：终端窗口的样子，固定深色（styles/stage.css 的 .term）。
+// 不做语法高亮、保持零 JS，只做两件事：每条命令的第一个词提亮，行尾的「 # 注释」调暗。
+// 以空白开头的行是上一行的续行（行尾 \），不算新命令。
+import '../styles/stage.css'
+
 interface Props {
   code: string
 }
 const { code } = Astro.props
+
+interface Line {
+  head: string
+  rest: string
+  comment: string
+}
+const lines: Line[] = code.split('\n').map((line) => {
+  const m = /\s#\s/.exec(line)
+  const body = m ? line.slice(0, m.index) : line
+  const comment = m ? line.slice(m.index) : ''
+  if (/^\s/.test(body)) return { head: '', rest: body, comment }
+  const space = body.search(/\s/)
+  return space === -1 ? { head: body, rest: '', comment } : { head: body.slice(0, space), rest: body.slice(space), comment }
+})
 ---
 
-<pre class="overflow-x-auto rounded-lg border border-border bg-bg-muted p-4 text-fg"><code>{code}</code></pre>
+<div class="term">
+  <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  <pre><code>{lines.map((l, i) => <>{l.head && <span class="term-cmd">{l.head}</span>}{l.rest}{l.comment && <span class="term-comment">{l.comment}</span>}{i < lines.length - 1 && '\n'}</>)}</code></pre>
+</div>

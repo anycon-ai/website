@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'
+import AgentPage from '../components/AgentPage.astro'
+import { dicts } from '../i18n'
+
+const p = dicts.en.agents.codex
+---
+
+<Base lang="en" page="codex" title={p.metaTitle} description={p.metaDescription}><AgentPage lang="en" agent="codex" /></Base>

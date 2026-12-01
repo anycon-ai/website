@@ -53,8 +53,13 @@ const zhUrl = new URL(pagePath('zh', page), site)
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical.href} />}
-    <meta property="og:image" content={new URL('/icon-512.png', site).href} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    {/* 分享卡片图：1200 × 630，按语言各一张，从首屏标题和主仓库 README 的真实截图排出来 */}
+    <meta property="og:image" content={new URL(`/og-${lang}.jpg`, site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.title} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body class="min-h-dvh flex flex-col antialiased">

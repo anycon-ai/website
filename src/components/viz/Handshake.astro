@@ -1,0 +1,268 @@
+---
+// 第 3 步：Noise_XXpsk3 握手。新设备（MacBook）是 initiator，三条消息 I→R、R→I、I→R，psk 在第三条混入
+// （主仓库 crates/crypto/src/lib.rs）。hub 只转交：消息从它下面穿过时是模糊的。
+// 一个周期 9 秒：三条消息依次走完 → 两端锁上、拿到会话密钥 → 加密通道亮起。
+import { dicts, type Lang } from '../../i18n'
+import { box } from './geom'
+import Icon from './Icon.astro'
+import Lock from '../Lock.astro'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = dicts[lang]
+const v = t.security.viz
+
+// 三条握手消息带的 Noise token（Noise 规范的 XXpsk3）。y 是所在的那条道
+const messages = [
+  { id: 'm1', dir: 'forward', tokens: 'e', y: 98 },
+  { id: 'm2', dir: 'back', tokens: 'e, ee, s, es', y: 135 },
+  { id: 'm3', dir: 'forward', tokens: 's, se, psk', y: 172 },
+] as const
+// 道的两端：新设备右边缘和 daemon 左边缘往里各留 4
+const LEFT = 126
+const RIGHT = 354
+const lanePct = (n: number, total: number) => `${((n / total) * 100).toFixed(3)}%`
+---
+
+<div class="viz hs" aria-hidden="true">
+  <div class="viz-in">
+    <svg viewBox="0 0 480 270">
+      {messages.map((m) => <path class="wire is-dashed" d={`M122 ${m.y} H358`} />)}
+      <g class="chan">
+        <path class="beam is-glow" d="M122 135 H358"></path>
+        <path class="beam" d="M122 135 H358"></path>
+        <path class="beam stream" d="M122 130 H358" pathLength="100" style="stroke: var(--s-lavender); stroke-width: 1"></path>
+        <path class="beam stream is-reverse" d="M122 140 H358" pathLength="100" style="stroke: var(--s-lavender); stroke-width: 1"></path>
+      </g>
+    </svg>
+
+    {
+      messages.map((m) => (
+        <span
+          class:list={['chip msg', m.id, m.dir === 'back' && 'is-back', m.id === 'm3' && 'is-violet']}
+          style={`left:${lanePct(m.dir === 'back' ? RIGHT : LEFT, 480)};top:${lanePct(m.y, 270)}`}
+        >
+          {m.dir === 'back' ? '←' : '→'} {m.id === 'm3' ? <>s, se, <b>psk</b></> : m.tokens}
+        </span>
+      ))
+    }
+
+    <div class="node glass hub-box" style={box(186, 26, 108, 218)}>
+      <div class="node-head"><span class="ico"><Icon name="hub" /></span><span class="node-label">{v.hub}</span></div>
+      <span class="dim small wrap">{v.relayOnly}</span>
+    </div>
+
+    <div class="node end" style={box(10, 50, 112, 170)}>
+      <span class="halo"></span>
+      <div class="node-head"><span class="ico"><Icon name="laptop" /></span><span class="node-label">{v.laptop}</span></div>
+      <span class="dim small">{v.newDevice}</span>
+      <span class="lock stack"><span class="l-open"><Lock open /></span><span class="l-shut cyan"><Lock /></span></span>
+      <span class="keys small cyan">{v.sessionKeys}</span>
+    </div>
+
+    <div class="node end" style={box(358, 50, 112, 170)}>
+      <span class="halo"></span>
+      <div class="node-head"><span class="ico"><Icon name="machine" /></span><span class="node-label">{t.diagram.devices.machine}</span></div>
+      <span class="dim small">{v.daemon}</span>
+      <span class="lock stack"><span class="l-open"><Lock open /></span><span class="l-shut cyan"><Lock /></span></span>
+      <span class="keys small cyan">{v.sessionKeys}</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hs {
+    --cycle: 9s;
+    /* 道长 RIGHT - LEFT = 228，换成容器宽度 */
+    --lane: 47.5cqw;
+  }
+  .hub-box {
+    justify-content: space-between;
+  }
+  .wrap {
+    white-space: normal;
+  }
+  .end {
+    justify-content: center;
+  }
+  .lock {
+    margin-block: 0.35em;
+    font-size: 2.1em;
+    line-height: 1;
+  }
+  .lock :global(svg) {
+    width: 1em;
+    height: 1em;
+  }
+  .l-open {
+    opacity: 0;
+    color: var(--s-subtle);
+  }
+  .l-shut {
+    filter: drop-shadow(0 0 6px rgb(67 199 250 / 0.7));
+  }
+  .msg {
+    position: absolute;
+    font-size: 0.85em;
+    /* 静态画面：每条消息停在终点 */
+    translate: calc(var(--lane) - 100%) -50%;
+  }
+  .msg.is-back {
+    translate: calc(-1 * var(--lane)) -50%;
+  }
+  .msg b {
+    font-weight: 700;
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .viz-in {
+      animation: hs-fade var(--cycle) linear infinite;
+    }
+    .m1 {
+      animation: hs-m1 var(--cycle) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    .m2 {
+      animation: hs-m2 var(--cycle) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    .m3 {
+      animation: hs-m3 var(--cycle) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    .l-open {
+      animation: hs-open var(--cycle) linear infinite;
+    }
+    .l-shut,
+    .keys {
+      animation: hs-shut var(--cycle) ease-out infinite;
+    }
+    .chan {
+      animation: hs-chan var(--cycle) linear infinite;
+    }
+    .halo {
+      animation: hs-halo var(--cycle) ease-out infinite;
+    }
+  }
+  @keyframes hs-halo {
+    0%,
+    55% {
+      opacity: 0;
+    }
+    58% {
+      opacity: 1;
+    }
+    80%,
+    100% {
+      opacity: 0.3;
+    }
+  }
+
+  @keyframes hs-fade {
+    0% {
+      opacity: 0;
+    }
+    3%,
+    95% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  /* 0.4s–1.6s 第一条：→ e */
+  @keyframes hs-m1 {
+    0%,
+    3.5% {
+      opacity: 0;
+      translate: 0 -50%;
+    }
+    4.4% {
+      opacity: 1;
+      translate: 0 -50%;
+    }
+    17.8% {
+      opacity: 1;
+      translate: calc(var(--lane) - 100%) -50%;
+    }
+    20%,
+    100% {
+      opacity: 0;
+      translate: calc(var(--lane) - 100%) -50%;
+    }
+  }
+  /* 2.0s–3.2s 第二条：← e, ee, s, es */
+  @keyframes hs-m2 {
+    0%,
+    21.3% {
+      opacity: 0;
+      translate: -100% -50%;
+    }
+    22.2% {
+      opacity: 1;
+      translate: -100% -50%;
+    }
+    35.6% {
+      opacity: 1;
+      translate: calc(-1 * var(--lane)) -50%;
+    }
+    37.8%,
+    100% {
+      opacity: 0;
+      translate: calc(-1 * var(--lane)) -50%;
+    }
+  }
+  /* 3.6s–4.8s 第三条：→ s, se, psk */
+  @keyframes hs-m3 {
+    0%,
+    39.1% {
+      opacity: 0;
+      translate: 0 -50%;
+    }
+    40% {
+      opacity: 1;
+      translate: 0 -50%;
+    }
+    53.3% {
+      opacity: 1;
+      translate: calc(var(--lane) - 100%) -50%;
+    }
+    55.5%,
+    100% {
+      opacity: 0;
+      translate: calc(var(--lane) - 100%) -50%;
+    }
+  }
+  /* 5.0s 两端锁上 */
+  @keyframes hs-open {
+    0%,
+    55% {
+      opacity: 1;
+    }
+    56.5%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes hs-shut {
+    0%,
+    55% {
+      opacity: 0;
+    }
+    57%,
+    100% {
+      opacity: 1;
+    }
+  }
+  /* 5.2s 起加密通道 */
+  @keyframes hs-chan {
+    0%,
+    57% {
+      opacity: 0;
+    }
+    61%,
+    100% {
+      opacity: 1;
+    }
+  }
+</style>

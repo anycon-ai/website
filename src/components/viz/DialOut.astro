@@ -1,0 +1,290 @@
+---
+// 第 1 步：两端都主动出站。家里的 Mac mini（daemon）和公司的 MacBook（客户端）各在自己的网络里，
+// 各自向 hub 建一条出站连接；外面来的连接撞在两边的网络边界上，进不来，也不需要进来。
+// 一个周期 8 秒：家里连上 hub → 公司连上 hub → 两次外来连接被挡住 → 淡出重来。
+import { dicts, type Lang } from '../../i18n'
+import { box, at } from './geom'
+import Icon from './Icon.astro'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = dicts[lang]
+const v = t.security.viz
+// 两条出站连接：从节点顶边中点弯上去，接到 hub 的底边
+const HOME_WIRE = 'M105 146 C105 112 204 118 204 84'
+const OFFICE_WIRE = 'M375 146 C375 112 276 118 276 84'
+---
+
+<div class="viz dial" aria-hidden="true">
+  <div class="viz-in">
+    <svg viewBox="0 0 480 270">
+      <rect class="wire is-dashed" x="8" y="108" width="204" height="154" rx="16"></rect>
+      <rect class="wire is-dashed" x="268" y="108" width="204" height="154" rx="16"></rect>
+      <path class="wire" d={HOME_WIRE}></path>
+      <path class="wire" d={OFFICE_WIRE}></path>
+
+      <!-- 连上之后常亮，上面一道细点线在流动 -->
+      <g class="live live-home">
+        <path class="beam is-glow" d={HOME_WIRE}></path>
+        <path class="beam" d={HOME_WIRE}></path>
+        <path class="beam stream" d={HOME_WIRE} pathLength="100" style="stroke: var(--s-lavender); stroke-width: 1"></path>
+      </g>
+      <g class="live live-office">
+        <path class="beam is-glow" d={OFFICE_WIRE}></path>
+        <path class="beam" d={OFFICE_WIRE}></path>
+        <path class="beam stream" d={OFFICE_WIRE} pathLength="100" style="stroke: var(--s-lavender); stroke-width: 1"></path>
+      </g>
+
+      <!-- 出站的那一下 -->
+      <path class="beam is-glow comet c-home" d={HOME_WIRE} pathLength="100"></path>
+      <path class="beam comet c-home" d={HOME_WIRE} pathLength="100"></path>
+      <path class="beam is-glow comet c-office" d={OFFICE_WIRE} pathLength="100"></path>
+      <path class="beam comet c-office" d={OFFICE_WIRE} pathLength="100"></path>
+
+      <!-- 外面来的连接：撞到网络边界就停 -->
+      <path class="beam is-bad comet c-a" d="M24 36 L64 106" pathLength="100"></path>
+      <path class="beam is-bad comet c-b" d="M456 36 L416 106" pathLength="100"></path>
+      <g class="x x-a"><path class="beam is-bad" d="M58 102 L70 114 M70 102 L58 114"></path></g>
+      <g class="x x-b"><path class="beam is-bad" d="M410 102 L422 114 M422 102 L410 114"></path></g>
+    </svg>
+
+    <span class="node-label absolute" style={box(22, 118, 120)}>{v.home}</span>
+    <span class="node-label absolute" style={box(282, 118, 120)}>{v.office}</span>
+
+    <div class="node is-center" style={box(180, 14, 120, 70)}>
+      <span class="halo"></span>
+      <div class="node-head"><span class="ico"><Icon name="hub" /></span><span class="node-label">{v.hub}</span></div>
+      <span>{v.hubName}</span>
+    </div>
+
+    <div class="node is-center" style={box(30, 146, 150, 80)}>
+      <div class="node-head"><span class="ico"><Icon name="machine" /></span><span class="node-label">{t.diagram.devices.machine}</span></div>
+      <span>{v.daemon}</span>
+      <span class="state state-home muted"><span class="dot"></span> {v.online}</span>
+    </div>
+
+    <div class="node is-center" style={box(300, 146, 150, 80)}>
+      <div class="node-head"><span class="ico"><Icon name="laptop" /></span><span class="node-label">{v.laptop}</span></div>
+      <span>{t.diagram.clientLines[0]}</span>
+      <span class="state state-office muted"><span class="dot"></span> {v.online}</span>
+    </div>
+
+    <span class="tag absolute dim" style={at(140, 94)}>{v.dialsOut} ↗</span>
+    <span class="tag absolute dim" style={at(340, 94)}>↖ {v.dialsOut}</span>
+  </div>
+</div>
+
+<style>
+  .dial {
+    --cycle: 8s;
+  }
+  .tag {
+    white-space: nowrap;
+    font-size: 0.8em;
+    background: #080a15;
+    padding-inline: 0.35em;
+    border-radius: 0.3em;
+  }
+  .x {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .c-home {
+      animation: dial-home var(--cycle) cubic-bezier(0.5, 0, 0.6, 1) infinite;
+    }
+    .c-office {
+      animation: dial-office var(--cycle) cubic-bezier(0.5, 0, 0.6, 1) infinite;
+    }
+    .live-home,
+    .state-home {
+      animation: dial-live-home var(--cycle) linear infinite;
+    }
+    .live-office,
+    .state-office {
+      animation: dial-live-office var(--cycle) linear infinite;
+    }
+    .halo {
+      animation: dial-halo var(--cycle) ease-out infinite;
+    }
+    .c-a {
+      animation: dial-hit-a var(--cycle) ease-in infinite;
+    }
+    .c-b {
+      animation: dial-hit-b var(--cycle) ease-in infinite;
+    }
+    .x-a {
+      animation: dial-x-a var(--cycle) ease-out infinite;
+    }
+    .x-b {
+      animation: dial-x-b var(--cycle) ease-out infinite;
+    }
+  }
+
+  /* 0.4s–1.4s 家里的 Mac mini 连上 hub */
+  @keyframes dial-home {
+    0%,
+    5% {
+      stroke-dashoffset: 14;
+      opacity: 1;
+    }
+    17.5% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+    17.6%,
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+  /* 1.8s–2.8s 公司的 MacBook 连上 hub */
+  @keyframes dial-office {
+    0%,
+    22.5% {
+      stroke-dashoffset: 14;
+      opacity: 1;
+    }
+    35% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+    35.1%,
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+  @keyframes dial-live-home {
+    0%,
+    17% {
+      opacity: 0;
+    }
+    20%,
+    94% {
+      opacity: 1;
+    }
+    98%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes dial-live-office {
+    0%,
+    34.5% {
+      opacity: 0;
+    }
+    37.5%,
+    94% {
+      opacity: 1;
+    }
+    98%,
+    100% {
+      opacity: 0;
+    }
+  }
+  /* hub 在两端各连上时各亮一下 */
+  @keyframes dial-halo {
+    0%,
+    17% {
+      opacity: 0;
+    }
+    19% {
+      opacity: 1;
+    }
+    28%,
+    34.5% {
+      opacity: 0.25;
+    }
+    36.5% {
+      opacity: 1;
+    }
+    50%,
+    94% {
+      opacity: 0.25;
+    }
+    98%,
+    100% {
+      opacity: 0;
+    }
+  }
+  /* 3.4s–4.0s、4.6s–5.2s 两次外来连接，分别撞在家里和公司的网络边界上 */
+  @keyframes dial-hit-a {
+    0%,
+    42.5% {
+      stroke-dashoffset: 14;
+      opacity: 1;
+    }
+    50% {
+      stroke-dashoffset: -86;
+      opacity: 1;
+    }
+    51%,
+    100% {
+      stroke-dashoffset: -86;
+      opacity: 0;
+    }
+  }
+  @keyframes dial-hit-b {
+    0%,
+    57.5% {
+      stroke-dashoffset: 14;
+      opacity: 1;
+    }
+    65% {
+      stroke-dashoffset: -86;
+      opacity: 1;
+    }
+    66%,
+    100% {
+      stroke-dashoffset: -86;
+      opacity: 0;
+    }
+  }
+  @keyframes dial-x-a {
+    0%,
+    49.5% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    51.5% {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+    54%,
+    57% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    61%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+  @keyframes dial-x-b {
+    0%,
+    64.5% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    66.5% {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+    69%,
+    72% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    76%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+</style>

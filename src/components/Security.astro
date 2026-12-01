@@ -1,0 +1,78 @@
+---
+// 「端到端加密」区块：四步动画讲清楚从新设备到加密会话的过程，下面常驻 Web UI 的信任前提。
+// 深色舞台，不跟随系统；颜色和动画的约定见 styles/stage.css。
+import '../styles/stage.css'
+import { dicts, links, type Lang } from '../i18n'
+import DialOut from './viz/DialOut.astro'
+import Pair from './viz/Pair.astro'
+import Handshake from './viz/Handshake.astro'
+import Sealed from './viz/Sealed.astro'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = dicts[lang]
+const s = t.security
+
+// 每一步的画面，顺序和 security.steps 一一对应
+const visuals = [DialOut, Pair, Handshake, Sealed] as const
+if (visuals.length !== s.steps.length) throw new Error('security.steps 和画面的数量对不上')
+---
+
+<section id="security" class="stage relative isolate scroll-mt-16 overflow-hidden">
+  <div class="stage-backdrop" aria-hidden="true"></div>
+  <div class="mx-auto max-w-5xl px-5 py-20 md:py-28">
+    <p class="stage-eyebrow">{s.eyebrow}</p>
+    <h2 class="stage-title mt-5 max-w-3xl text-3xl font-semibold leading-tight tracking-tight md:text-5xl">{s.heading}</h2>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-(--s-muted)">{s.lead}</p>
+
+    <ol class="mt-14 grid gap-5 md:grid-cols-2">
+      {
+        s.steps.map((step, i) => {
+          const Visual = visuals[i]
+          return (
+            <li class="panel flex flex-col p-3">
+              <figure class="stage-screen">
+                <Visual lang={lang} />
+                <figcaption class="sr-only">{step.summary}</figcaption>
+              </figure>
+              <div class="flex flex-1 flex-col px-3 pt-5 pb-3">
+                <div class="flex items-center gap-3 font-mono text-xs text-(--s-cyan)">
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  <span class="h-px flex-1 bg-gradient-to-r from-(--s-line-strong) to-transparent" />
+                </div>
+                <h3 class="mt-3 text-lg font-semibold tracking-tight">{step.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-(--s-muted)">{step.body}</p>
+                <p class="mt-auto flex flex-wrap gap-2 pt-4">
+                  {step.spec.map((x) => (
+                    <code class="spec">{x}</code>
+                  ))}
+                </p>
+              </div>
+            </li>
+          )
+        })
+      }
+    </ol>
+
+    <aside class="caveat mt-5 flex gap-4 rounded-2xl p-5 md:p-6">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0 text-(--s-warn)" aria-hidden="true">
+        <path d="M12 3 2.5 20h19L12 3Z"></path>
+        <path d="M12 10v4.5M12 17.5v.01"></path>
+      </svg>
+      <div>
+        <h3 class="font-semibold text-(--s-warn)">{s.caveat.title}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-(--s-muted)">{s.caveat.body}</p>
+        <p class="mt-3 text-sm"><a href={links.security} class="text-(--s-cyan) hover:underline">{t.privacy.link} →</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .caveat {
+    border: 1px solid rgb(245 194 107 / 0.28);
+    background: linear-gradient(180deg, rgb(245 194 107 / 0.07), rgb(245 194 107 / 0.02));
+  }
+</style>
