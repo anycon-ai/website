@@ -1,0 +1,208 @@
+---
+// 场景三「改动」：接着场景一的会话。展开 src/server.js 的 diff，点「让 agent 提交」：Web UI 给 agent 发一条提交请求，
+// agent 提交以后回到改动视图，分支领先 main 一个提交。
+import { dicts, type Lang } from '../../../i18n'
+import { Timeline, from, text, until, win } from '../timeline'
+import App from '../ui/App.astro'
+import Branch from '../ui/Branch.astro'
+import Chip from '../ui/Chip.astro'
+import Composer from '../ui/Composer.astro'
+import Cursor from '../ui/Cursor.astro'
+import Header from '../ui/Header.astro'
+import Icon from '../ui/Icon.astro'
+import Reply from '../ui/Reply.astro'
+import Sidebar from '../ui/Sidebar.astro'
+import Tool from '../ui/Tool.astro'
+import TurnEnd from '../ui/TurnEnd.astro'
+import User from '../ui/User.astro'
+
+interface Props {
+  lang: Lang
+  id: string
+  tab: string
+  hidden: boolean
+}
+const { lang, id, tab, hidden } = Astro.props
+const d = dicts[lang].demo
+const s = d.changes
+const ui = d.ui
+const title = d.sessions.prompt
+const branch = d.sessions.branch
+
+const tl = new Timeline()
+tl.wait(0.8)
+const expanded = tl.click('file', 1)
+tl.wait(2.4)
+const asked = tl.click('commit', 1)
+const chat = tl.wait(0.3)
+const sent = tl.wait(0.3)
+const tool = tl.wait(0.6)
+const committed = tl.wait(1.4)
+tl.wait(0.2)
+const reply = tl.stream(s.reply)
+const done = tl.wait(0.3)
+tl.wait(0.5)
+const back = tl.click('changes', 0.9)
+const scene = tl.scene()
+
+const running = win([asked, done])
+// 提交以前新文件是「未跟踪」，提交以后相对 main 是「新增」
+const files = [
+  { dir: '', name: 'README.md', fresh: false, stats: [5, 1] },
+  { dir: 'src/', name: 'rateLimit.js', fresh: true, stats: [25, 0] },
+  { dir: 'src/', name: 'server.js', fresh: false, stats: [18, 3], open: true },
+  { dir: 'test/', name: 'rateLimit.test.js', fresh: true, stats: [125, 0] },
+]
+// src/server.js 的一段 diff：[旧行号, 新行号, 内容]，旧行号为空是新增，新行号为空是删除
+const diff: [number | null, number | null, string][] = [
+  [3, 3, "import { apiKeyOf } from './auth.js'"],
+  [4, 4, "import { createOrder, findOrder, validate } from './orders.js'"],
+  [null, 5, "import { createRateLimiter } from './rateLimit.js'"],
+  [5, 6, ''],
+  [null, 7, '/** POST /orders allowance per API key. */'],
+  [null, 8, 'export const ORDER_LIMIT = { limit: 10, windowMs: 60_000 }'],
+  [null, 9, ''],
+  [6, null, 'function send(res, status, body) {'],
+  [null, 10, 'function send(res, status, body, headers = {}) {'],
+  [7, null, "  res.writeHead(status, { 'content-type': 'application/json' })"],
+  [null, 11, "  res.writeHead(status, { 'content-type': 'application/json', ...headers })"],
+  [8, 12, '  res.end(JSON.stringify(body))'],
+  [9, 13, '}'],
+]
+const kind = (o: number | null, n: number | null) => (o === null ? 'ins' : n === null ? 'del' : 'ctx')
+const changesView = win([0, chat], [back])
+---
+
+<section id={id} role="tabpanel" aria-labelledby={tab} tabindex="0" class="demo-canvas" data-scene data-canvas hidden={hidden} {...scene}>
+  <div class="h-full" aria-hidden="true">
+    <App>
+      <Sidebar
+        slot="sidebar"
+        lang={lang}
+        rows={{
+          api: {
+            selected: true,
+            dots: [
+              { tone: 'neutral', attrs: win([0, asked], [done]) },
+              { tone: 'accent', pulse: true, attrs: running },
+            ],
+          },
+        }}
+      />
+      <Header
+        slot="header"
+        lang={lang}
+        project="api-gateway"
+        titles={[{ text: title }]}
+        statuses={[
+          { tone: 'neutral', label: ui.idle, attrs: win([0, asked], [done]) },
+          { tone: 'accent', label: ui.running, pulse: true, attrs: running },
+        ]}
+        views={{ chat: win([chat, back]), changes: changesView, count: {}, changesTarget: 'changes' }}
+      />
+      <div class="changes fx-none" {...changesView}>
+        <div class="flex items-center gap-2 font-mono text-sm">
+          <Icon name="git-branch" class="text-fg-muted" />{branch}<span class="text-fg-subtle">← main</span>
+        </div>
+        <div class="mt-2 flex gap-2">
+          <span class="fx-none flex" {...until(committed)}><Chip tone="warning">{ui.uncommitted}</Chip></span>
+          <span class="fx-none flex" {...from(committed)}><Chip>{ui.ahead}</Chip></span>
+        </div>
+        <p class="mt-1.5 text-sm text-fg-subtle">{ui.notPushed}</p>
+        <div class="mt-3 flex flex-wrap items-center gap-2 text-sm font-medium">
+          <span class="btn border border-border-strong"><Icon name="git-merge" />{ui.syncBase}</span>
+          <span class="btn border border-border-strong" data-target="commit"><Icon name="sparkles" />{ui.commit}</span>
+          <span class="btn border border-border-strong"><Icon name="git-pull-request" />{ui.createPr}</span>
+          <span class="p-2 text-fg-muted"><Icon name="refresh-cw" /></span>
+          <span class="p-2 text-fg-muted"><Icon name="ellipsis" /></span>
+        </div>
+        <div class="seg mt-4 w-full">
+          <span class="seg-item flex-1 justify-center"><span class="seg-on"></span>{ui.againstMain}</span>
+          <span class="seg-item flex-1 justify-center">{ui.uncommittedView}</span>
+        </div>
+        <div class="mt-3 overflow-hidden rounded-[14px] border border-border">
+          {
+            files.map((f) => (
+              <>
+                <div class="file-row" data-target={f.open ? 'file' : undefined}>
+                  {f.open ? (
+                    <span class="stack text-fg-subtle">
+                      <span class="fx-none flex" {...until(expanded)}>
+                        <Icon name="chevron-right" />
+                      </span>
+                      <span class="fx-none flex" {...from(expanded)}>
+                        <Icon name="chevron-down" />
+                      </span>
+                    </span>
+                  ) : (
+                    <Icon name="chevron-right" class="size-4 text-fg-subtle" />
+                  )}
+                  <span class="min-w-0 flex-1 truncate font-mono text-sm">
+                    <span class="text-fg-subtle">{f.dir}</span>
+                    {f.name}
+                  </span>
+                  {f.fresh ? (
+                    <span class="stack">
+                      <span class="fx-none flex" {...until(committed)}>
+                        <Chip tone="success">{ui.untracked}</Chip>
+                      </span>
+                      <span class="fx-none flex" {...from(committed)}>
+                        <Chip tone="success">{ui.added}</Chip>
+                      </span>
+                    </span>
+                  ) : (
+                    <Chip tone="warning">{ui.modified}</Chip>
+                  )}
+                  <span class="w-16 text-right font-mono text-xs">
+                    <span class="text-success">+{f.stats[0]}</span> <span class="text-danger">−{f.stats[1]}</span>
+                  </span>
+                </div>
+                {f.open && (
+                  <div class="diff" {...from(expanded)}>
+                    {diff.map(([o, n, code]) => (
+                      <div class={`diff-row ${kind(o, n)}`}>
+                        <span>{o}</span>
+                        <span>{n}</span>
+                        <span class="whitespace-pre">{code}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            ))
+          }
+        </div>
+      </div>
+      <div class="d-only fx-none border-t border-border px-6 py-2.5" {...changesView}>
+        <Branch branch={branch}>
+          <span class="fx-none" {...until(committed)}>· {ui.uncommitted}</span>
+          <span class="fx-none" {...from(committed)}>· {ui.ahead}</span>
+        </Branch>
+      </div>
+      <div class="fx-none flex min-h-0 flex-1 flex-col" {...win([chat, back])}>
+        <div class="chat">
+          <div class="chat-col">
+            <Reply text={d.sessions.reply} />
+            <TurnEnd text={d.sessions.footer} />
+            <User text={s.commitPrompt} attrs={from(sent)} />
+            <div class="tools" {...from(tool)}>
+              <Tool label={s.commitTool} spin={win([tool, committed])} />
+            </div>
+            <Reply text={s.reply} attrs={text(reply)} />
+            <TurnEnd text={s.footer} attrs={from(done)} />
+          </div>
+        </div>
+        <Composer lang={lang} placeholders={[{ text: ui.placeholder }]} stop={running}>
+          <div class="d-only mb-2 flex justify-end">
+            <Branch branch={branch}>
+              <span class="fx-none" {...until(committed)}>· {ui.uncommitted}</span>
+              <span class="fx-none" {...from(committed)}>· {ui.ahead}</span>
+            </Branch>
+          </div>
+        </Composer>
+      </div>
+    </App>
+    <Cursor />
+  </div>
+  <p class="sr-only">{d.summaries.changes}</p>
+</section>

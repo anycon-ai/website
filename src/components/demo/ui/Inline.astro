@@ -1,0 +1,24 @@
+---
+// 一段带行内格式的文字：`代码` 和 **粗体**（粗体里可以再套代码）。agent 回复里只用到这两种。
+interface Props {
+  text: string
+}
+const { text } = Astro.props
+type Part = { kind: 'text' | 'code' | 'bold'; text: string }
+const split = (s: string, re: RegExp, kind: Part['kind']): Part[] =>
+  s.split(re).map((t, i) => ({ kind: i % 2 === 1 ? kind : 'text', text: t }))
+const parts = split(text, /\*\*(.+?)\*\*/, 'bold').filter((p) => p.text !== '')
+const codes = (s: string) => split(s, /`([^`]+)`/, 'code').filter((p) => p.text !== '')
+---
+
+{
+  parts.map((p) =>
+    p.kind === 'bold' ? (
+      <strong class="font-semibold">
+        {codes(p.text).map((c) => (c.kind === 'code' ? <code class="code">{c.text}</code> : c.text))}
+      </strong>
+    ) : (
+      codes(p.text).map((c) => (c.kind === 'code' ? <code class="code">{c.text}</code> : c.text))
+    ),
+  )
+}

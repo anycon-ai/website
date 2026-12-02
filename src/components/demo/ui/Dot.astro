@@ -1,0 +1,20 @@
+---
+// 状态圆点，运行中的会慢慢呼吸。
+import type { Tone } from './types'
+
+interface Props {
+  tone?: Tone
+  pulse?: boolean | undefined
+}
+const { tone = 'neutral', pulse = false } = Astro.props
+const colors: Record<Tone, string> = {
+  neutral: 'bg-fg-subtle',
+  accent: 'bg-accent',
+  success: 'bg-success',
+  warning: 'bg-warning',
+  danger: 'bg-danger',
+  info: 'bg-info',
+}
+---
+
+<span class:list={['inline-block size-2 shrink-0 rounded-full', colors[tone], pulse && 'pulse']}></span>

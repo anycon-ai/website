@@ -1,0 +1,130 @@
+---
+// 场景一「会话」：在 Web UI 里给 api-gateway 发一个任务。会话在自己的 worktree 里开始，agent 读代码、改文件、跑测试、汇报。
+import { dicts, type Lang } from '../../../i18n'
+import { Timeline, flag, from, text, until, win } from '../timeline'
+import App from '../ui/App.astro'
+import Branch from '../ui/Branch.astro'
+import Composer from '../ui/Composer.astro'
+import Cursor from '../ui/Cursor.astro'
+import Header from '../ui/Header.astro'
+import Icon from '../ui/Icon.astro'
+import Reply from '../ui/Reply.astro'
+import Sidebar from '../ui/Sidebar.astro'
+import Tool from '../ui/Tool.astro'
+import TurnEnd from '../ui/TurnEnd.astro'
+import User from '../ui/User.astro'
+
+interface Props {
+  lang: Lang
+  id: string
+  tab: string
+  hidden: boolean
+}
+const { lang, id, tab, hidden } = Astro.props
+const d = dicts[lang].demo
+const s = d.sessions
+const ui = d.ui
+
+const tl = new Timeline()
+tl.wait(0.6)
+const focused = tl.click('input', 0.9)
+tl.wait(0.2)
+const typing = tl.type(s.prompt)
+tl.wait(0.35)
+const sent = tl.click('send', 0.6)
+const started = tl.wait(0.5)
+const thought = tl.wait(0.8)
+// 工具调用一条接一条：每条出现时转圈，下一条出现时转完
+const tools = [
+  { label: s.read, mono: true, at: tl.wait(0.6) },
+  { label: s.search, mono: true, at: tl.wait(0.5) },
+  { label: 'src/rateLimit.js', mono: true, stats: [25, 0] as [number, number], at: tl.wait(0.6) },
+  { label: 'src/server.js', mono: true, stats: [18, 3] as [number, number], at: tl.wait(0.6) },
+  { label: 'test/rateLimit.test.js', mono: true, stats: [125, 0] as [number, number], at: tl.wait(0.6) },
+  { label: 'README.md', mono: true, stats: [5, 1] as [number, number], at: tl.wait(0.5) },
+  { label: s.test, mono: false, at: tl.wait(0.5) },
+]
+const tested = tl.wait(1.6)
+tl.wait(0.3)
+const reply = tl.stream(s.reply)
+const done = tl.wait(0.3)
+// 收尾时光标停到「改动」上，接下一个场景
+tl.wait(0.6)
+tl.move('changes', 1)
+const scene = tl.scene()
+
+const ends = [...tools.slice(1).map((x) => x.at), tested]
+const running = win([sent, done])
+---
+
+<section id={id} role="tabpanel" aria-labelledby={tab} tabindex="0" class="demo-canvas" data-scene data-canvas hidden={hidden} {...scene}>
+  <div class="h-full" aria-hidden="true">
+    <App>
+      <Sidebar
+        slot="sidebar"
+        lang={lang}
+        rows={{
+          api: {
+            selected: true,
+            attrs: from(sent),
+            dots: [
+              { tone: 'accent', pulse: true, attrs: running },
+              { tone: 'neutral', attrs: from(done) },
+            ],
+          },
+        }}
+      />
+      <Header
+        slot="header"
+        lang={lang}
+        project="api-gateway"
+        titles={[
+          { text: ui.newSession, attrs: until(sent) },
+          { text: s.prompt, attrs: from(sent) },
+        ]}
+        statuses={[
+          { tone: 'accent', label: ui.running, pulse: true, attrs: running },
+          { tone: 'neutral', label: ui.idle, attrs: from(done) },
+        ]}
+        views={{ attrs: from(sent), chat: from(sent), count: from(done), changesTarget: 'changes' }}
+      />
+      <div class="chat">
+        <div class="chat-col">
+          <p class="m-auto text-xl font-semibold text-fg-muted" {...until(sent)}>{ui.heading}</p>
+          <User text={s.prompt} attrs={from(sent)} />
+          <p class="border-t border-border pt-4 text-sm text-fg-subtle" {...from(started)}>{s.started}</p>
+          <div class="tools" {...from(thought)}>
+            <div class="tool">{ui.thought}<Icon name="chevron-right" class="size-3.5" /></div>
+            {
+              tools.map((x, i) => (
+                <Tool label={x.label} mono={x.mono} stats={x.stats} attrs={from(x.at)} spin={win([x.at, ends[i] ?? done])} />
+              ))
+            }
+          </div>
+          <Reply text={s.reply} attrs={text(reply)} />
+          <TurnEnd text={s.footer} attrs={from(done)} />
+        </div>
+      </div>
+      <Composer
+        lang={lang}
+        placeholders={[
+          { text: ui.placeholderProject, attrs: until(typing.a) },
+          { text: ui.placeholder, attrs: from(sent) },
+        ]}
+        typed={{ text: s.prompt, attrs: text(typing, sent) }}
+        focus={flag('focus', focused, sent)}
+        ready={flag('ready', typing.a, sent)}
+        stop={running}
+        inputTarget="input"
+        sendTarget="send"
+      >
+        <div class="d-only mb-2 flex items-center justify-end gap-3" {...from(started)}>
+          <span class="flex items-center gap-1 text-xs text-fg-subtle"><Icon name="flag" class="size-3.5" />{ui.notify}</span>
+          <Branch branch={s.branch}><span class="fx-none" {...from(done)}>· {ui.uncommitted}</span></Branch>
+        </div>
+      </Composer>
+    </App>
+    <Cursor />
+  </div>
+  <p class="sr-only">{d.summaries.sessions}</p>
+</section>

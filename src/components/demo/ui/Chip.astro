@@ -1,0 +1,22 @@
+---
+// 状态 chip：圆角胶囊，底色用 *-subtle，文字用对应的状态色。
+import type { Tone } from './types'
+
+interface Props {
+  tone?: Tone
+  class?: string
+}
+const { tone = 'neutral', class: className } = Astro.props
+const tones: Record<Tone, string> = {
+  neutral: 'bg-bg-muted text-fg-muted',
+  accent: 'bg-accent-subtle text-accent-text',
+  success: 'bg-success-subtle text-success',
+  warning: 'bg-warning-subtle text-warning',
+  danger: 'bg-danger-subtle text-danger',
+  info: 'bg-info-subtle text-info',
+}
+---
+
+<span class:list={['inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap', tones[tone], className]}
+  ><slot /></span
+>

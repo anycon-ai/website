@@ -1,0 +1,112 @@
+---
+// 演示里的左栏：节点切换、待处理、清单、按项目分组的会话。各场景通过 rows 改某几行的状态（新出现、选中、运行中、等审批）。
+import { dicts, type Lang } from '../../../i18n'
+import type { Attrs } from '../timeline'
+import type { RowState } from './types'
+import Icon from './Icon.astro'
+import Dot from './Dot.astro'
+
+type Key = 'billing' | 'pipeline' | 'api' | 'storefront' | 'docs'
+
+interface Props {
+  lang: Lang
+  rows?: Partial<Record<Key, RowState>>
+  // 待处理旁边的数量
+  inbox?: Attrs
+}
+const { lang, rows = {}, inbox } = Astro.props
+const d = dicts[lang].demo
+
+const projects: { name: string; key: Key | null }[] = [
+  { name: 'billing-service', key: 'billing' },
+  { name: 'data-pipeline', key: 'pipeline' },
+  { name: 'api-gateway', key: 'api' },
+  { name: 'storefront', key: 'storefront' },
+  { name: 'docs-site', key: 'docs' },
+  { name: 'infra', key: null },
+]
+const titles: Record<Key, string> = { ...d.sidebar, api: d.sessions.prompt }
+// 平时的样子：有两个会话有你没看过的输出（红点）；api-gateway 下的会话只在给了状态的场景里出现
+const unread: Key[] = ['pipeline', 'docs']
+const rowOf = (key: Key | null): RowState | null => {
+  if (key === null) return null
+  const r = rows[key]
+  if (key === 'api' && !r) return null
+  return { dots: [{ tone: 'neutral' }], ...r }
+}
+---
+
+<div class="flex h-full flex-col text-sm">
+  <div class="flex items-center gap-2 px-3 pt-3 pb-2">
+    <span class="mr-auto flex items-center gap-2 px-1 py-1 text-[0.9375rem] font-semibold">
+      <img src="/logo.svg" alt="" width="22" height="22" />Anycon
+    </span>
+    <span class="p-1.5 text-fg-subtle"><Icon name="pin-off" /></span>
+  </div>
+  <div class="flex gap-2 px-3 pb-2">
+    <span class="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-[10px] border border-border-strong px-2.5">
+      <Icon name="server" class="size-4 text-fg-muted" />
+      <span class="truncate">mac-mini</span>
+      <Dot tone="success" />
+      <Icon name="chevron-down" class="ml-auto size-4 text-fg-subtle" />
+    </span>
+    <span class="grid w-10 place-items-center rounded-[10px] border border-border-strong"><Icon name="folder-plus" /></span>
+    <span class="grid w-10 place-items-center rounded-[10px] border border-border-strong"><Icon name="search" /></span>
+  </div>
+  <div class="space-y-0.5 px-2 pb-2">
+    <div class="sb-row">
+      <Icon name="inbox" class="size-4 text-fg-muted" />
+      <span class="flex-1">{d.ui.inbox}</span>
+      {inbox && <span class="pill bg-warning-subtle text-warning" {...inbox}>1</span>}
+    </div>
+    <div class="sb-row">
+      <Icon name="list-checks" class="size-4 text-fg-muted" />
+      <span class="flex-1">{d.ui.todos}</span>
+      <span class="pill bg-bg-muted text-fg-muted">6</span>
+      <Icon name="plus" class="size-4 text-fg-subtle" />
+    </div>
+  </div>
+  <div class="min-h-0 flex-1 overflow-hidden px-2">
+    {
+      projects.map((p) => {
+        const row = rowOf(p.key)
+        return (
+          <div class="mb-1">
+            <div class="sb-row text-fg">
+              <Icon name="chevron-down" class="size-3.5 text-fg-subtle" />
+              <Icon name="folder-git2" class="size-4 text-fg-muted" />
+              <span class="flex-1 truncate">{p.name}</span>
+              <Icon name="plus" class="size-4 text-fg-subtle" />
+            </div>
+            {row && p.key && (
+              <div class:list={['sb-row ml-3', row.selected && 'bg-accent-subtle']} {...row.attrs}>
+                <span class="stack">
+                  {row.dots?.map((dot) => (
+                    <span class="fx-none flex" {...dot.attrs}>
+                      <Dot tone={dot.tone} pulse={dot.pulse} />
+                    </span>
+                  ))}
+                </span>
+                <span class="min-w-0 flex-1 truncate">{titles[p.key]}</span>
+                {row.badge && (
+                  <span class="pill bg-warning-subtle text-warning" {...row.badge}>
+                    1
+                  </span>
+                )}
+                {unread.includes(p.key) && <Dot tone="danger" />}
+              </div>
+            )}
+          </div>
+        )
+      })
+    }
+  </div>
+  <div class="flex items-center gap-2.5 border-t border-border px-3 py-2.5">
+    <span class="grid size-8 place-items-center rounded-full bg-accent-subtle text-accent-text"><Icon name="user" /></span>
+    <span class="min-w-0 flex-1 leading-tight">
+      <span class="block">Robin</span>
+      <span class="block text-xs text-fg-subtle">MacBook Pro</span>
+    </span>
+    <Icon name="chevron-down" class="size-4 text-fg-subtle" />
+  </div>
+</div>

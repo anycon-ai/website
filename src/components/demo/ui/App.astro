@@ -1,0 +1,40 @@
+---
+// 演示里的 Web UI 外壳。宽屏是浏览器窗口（标题栏、侧栏、主区），窄屏或 variant="phone" 时是手机（状态栏、主区）。
+// 两套外壳都在 DOM 里，由 demo.css 按演示区宽度挑一套显示（.d-only / .m-only）。
+import Icon from './Icon.astro'
+
+interface Props {
+  variant?: 'auto' | 'phone'
+  class?: string
+}
+const { variant = 'auto', class: className } = Astro.props
+---
+
+<div class:list={['app', className]} data-variant={variant}>
+  <div class="app-titlebar d-only">
+    <span class="app-lights"><i></i><i></i><i></i></span>
+    <span class="app-url"><Icon name="lock" class="size-3" />hub.anycon.ai</span>
+  </div>
+  <div class="app-statusbar m-only">
+    <span>9:41</span>
+    <span class="app-island"></span>
+    <span class="app-signal">
+      <svg viewBox="0 0 18 12" width="18" height="12" fill="currentColor" aria-hidden="true">
+        <rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1"></rect>
+        <rect x="10" y="3" width="3" height="9" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect>
+      </svg>
+      <svg viewBox="0 0 26 12" width="26" height="12" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="22" height="11" rx="3" stroke="currentColor" opacity="0.4"></rect>
+        <rect x="2" y="2" width="17" height="8" rx="1.8" fill="currentColor"></rect>
+        <path d="M24 4v4" stroke="currentColor" stroke-linecap="round" opacity="0.4"></path>
+      </svg>
+    </span>
+  </div>
+  <div class="app-body">
+    <aside class="app-sidebar d-only"><slot name="sidebar" /></aside>
+    <div class="app-main">
+      <slot name="header" />
+      <slot />
+    </div>
+  </div>
+</div>

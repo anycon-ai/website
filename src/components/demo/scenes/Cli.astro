@@ -1,0 +1,58 @@
+---
+// 场景四「命令行」：在另一台电脑的终端里用 anycon new 开会话，工具调用和回答实时打印。
+// 输出格式照抄 crates/cli 的 render.rs：「> 提示词」「worktree: …」「▸ bash: …」「── completed · …」。
+import { dicts, type Lang } from '../../../i18n'
+import { Timeline, from, text, win } from '../timeline'
+
+interface Props {
+  lang: Lang
+  id: string
+  tab: string
+  hidden: boolean
+}
+const { lang, id, tab, hidden } = Astro.props
+const d = dicts[lang].demo
+const s = d.cli
+const command = `anycon new --project data-pipeline "${s.prompt}"`
+const answer = s.answer.join('\n')
+
+const tl = new Timeline()
+tl.wait(0.8)
+const typing = tl.type(command, 32)
+tl.wait(0.5)
+const entered = tl.wait(0.4)
+const worktree = tl.wait(0.7)
+const bash1 = tl.wait(0.9)
+const bash2 = tl.wait(1)
+tl.wait(0.3)
+const streamed = tl.stream(answer, 120)
+const done = tl.wait(0.3)
+const prompt = tl.wait(0.4)
+const scene = tl.scene()
+---
+
+<section id={id} role="tabpanel" aria-labelledby={tab} tabindex="0" class="demo-canvas" data-scene data-canvas hidden={hidden} {...scene}>
+  <div class="shell" aria-hidden="true">
+    <div class="shell-bar">
+      <span class="app-lights"><i></i><i></i><i></i></span>
+      <span class="flex-1 text-center">robin@laptop: ~</span>
+      <span class="w-[52px]"></span>
+    </div>
+    <div class="shell-body">
+      <div class="shell-lines">
+        <p>
+          <span class="text-success">$</span>{' '}<span class="text-accent-text" {...text(typing)}>{command}</span><span class="shell-caret fx-none" {...win([0, typing.a], [typing.b, entered])}
+          ></span>
+        </p>
+        <p class="text-fg-muted" {...from(entered)}>&gt; {s.prompt}</p>
+        <p {...from(worktree)}>worktree: {s.branch} (base main)</p>
+        <p class="text-fg-subtle" {...from(bash1)}>▸ bash: git ls-files | head -100; grep -rniE "cron|schedule|nightly" . | head -40</p>
+        <p class="text-fg-subtle" {...from(bash2)}>▸ bash: cat README.md jobs/*.py</p>
+        <p class="whitespace-pre-wrap" {...text(streamed)}>{answer}</p>
+        <p class="text-fg-subtle" {...from(done)}>── completed · 6 in / 609 out tokens · $0.1461 · 14.7s</p>
+        <p {...from(prompt)}><span class="text-success">$</span> <span class="shell-caret"></span></p>
+      </div>
+    </div>
+  </div>
+  <p class="sr-only">{d.summaries.cli}</p>
+</section>

@@ -21,6 +21,7 @@
 - `public/og-en.jpg`、`og-zh.jpg` 是分享卡片图（1200 × 630），由首屏标题和主仓库 README 的截图排成；首屏标题改了要重做。
 - `src/styles/global.css` 颜色 token 沿用主仓库 `web/src/index.css`，暗色跟随系统。
 - `src/styles/stage.css` 首页动画用的深色舞台（首屏架构图、功能卡里的小屏幕、端到端加密一节）和终端样式的命令块：固定深色、不跟随系统，颜色取自 logo 的渐变，只在 `.stage` / `.stage-screen` / `.term` 里生效。这是上一条的有意例外，不要改成跟随系统。动画是纯 CSS / SVG，组件在 `src/components/viz/`；加密一节的技术细节以主仓库 `docs/protocol.md` 为准。
+- `src/components/demo/` 首屏的产品演示：照着 Web UI 画的界面（会话 / 审批 / 改动 / 命令行四个场景），按脚本播放。跟随系统明暗、用 `global.css` 的 token，和 Web UI 一样，不是 stage.css 的深色舞台。时间线在构建时由 `timeline.ts` 算好写进 `data-*`，`player.ts` 是页面上唯一的客户端脚本，只负责播放和切标签；没有 JS 或减少动效时显示每个场景的终态。界面文案照抄 Web UI 的中英文案（agent 给的文字在 Web UI 里不翻译，这里也不翻译），分支名、CLI 输出格式、「让 agent 提交」发的消息都要和主仓库对得上，主仓库改了这边跟着改。
 - `public/` 的 logo、图标从主仓库 `web/public/` 复制，改 logo 要两边同步。
 
 ## 风格

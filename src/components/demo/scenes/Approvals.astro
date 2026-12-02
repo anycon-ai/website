@@ -1,0 +1,151 @@
+---
+// 场景二「审批」：agent 要执行命令，请求同时出现在浏览器里和手机的通知里。在手机上点允许，两边的会话一起往下走。
+// 宽屏是浏览器窗口加一部手机；窄屏只有手机。
+import { dicts, type Lang } from '../../../i18n'
+import { Timeline, flag, from, text, win } from '../timeline'
+import App from '../ui/App.astro'
+import Branch from '../ui/Branch.astro'
+import Composer from '../ui/Composer.astro'
+import Header from '../ui/Header.astro'
+import Icon from '../ui/Icon.astro'
+import Permission from '../ui/Permission.astro'
+import Reply from '../ui/Reply.astro'
+import Sidebar from '../ui/Sidebar.astro'
+import Tool from '../ui/Tool.astro'
+import TurnEnd from '../ui/TurnEnd.astro'
+import User from '../ui/User.astro'
+
+interface Props {
+  lang: Lang
+  id: string
+  tab: string
+  hidden: boolean
+}
+const { lang, id, tab, hidden } = Astro.props
+const d = dicts[lang].demo
+const s = d.approvals
+const ui = d.ui
+const title = d.sidebar.billing
+const command = 'python -m pytest -q tests/test_invoices.py'
+
+const tl = new Timeline()
+const inspect = tl.wait(0.8)
+const asked = tl.wait(1.2)
+const phoneIn = tl.wait(0.6)
+const push = tl.wait(0.8)
+tl.wait(1.8)
+const tapped = tl.tap('allow')
+const resolved = tl.wait(0)
+const ran = tl.wait(0.6)
+const edited = tl.wait(0.5)
+const rerun = tl.wait(0.5)
+const passed = tl.wait(1.4)
+tl.wait(0.2)
+const reply = tl.stream(s.reply)
+const done = tl.wait(0.3)
+const scene = tl.scene()
+
+// 运行中、等审批、空闲三种状态的时间窗
+const running = win([0, asked], [resolved, done])
+const waiting = win([asked, resolved])
+const header = {
+  lang,
+  project: 'billing-service',
+  titles: [{ text: title }],
+  statuses: [
+    { tone: 'accent' as const, label: ui.running, pulse: true, attrs: running },
+    { tone: 'warning' as const, label: ui.needsApproval, attrs: waiting },
+    { tone: 'neutral' as const, label: ui.idle, attrs: from(done) },
+  ],
+}
+const screens = [
+  { phone: false, resolvedText: s.resolvedElsewhere },
+  { phone: true, resolvedText: s.resolvedHere },
+]
+---
+
+<section id={id} role="tabpanel" aria-labelledby={tab} tabindex="0" class="demo-canvas" data-scene data-canvas hidden={hidden} {...scene}>
+  <div class="h-full" aria-hidden="true">
+    {
+      screens.map(({ phone, resolvedText }) => {
+        const body = (
+          <>
+            <div class="chat">
+              <div class="chat-col">
+                <User text={title} />
+                <p class="border-t border-border pt-4 text-sm text-fg-subtle">{s.started}</p>
+                <div class="tools">
+                  <Tool label={s.list} />
+                  <Tool label={s.inspect} attrs={from(inspect)} spin={win([inspect, ran])} />
+                  <div class="tool" {...from(resolved)}>
+                    <span class="truncate">{resolvedText}</span>
+                    <Icon name="chevron-right" class="size-3.5" />
+                  </div>
+                  <Tool label={s.read} mono attrs={from(ran)} spin={win([ran, edited])} />
+                  <Tool label="billing/invoices.py" mono stats={[3, 2]} attrs={from(edited)} spin={win([edited, rerun])} />
+                  <Tool label={s.rerun} attrs={from(rerun)} spin={win([rerun, passed])} />
+                </div>
+                <Permission lang={lang} command={command} cwd={s.cwd} allowTarget={phone ? 'allow' : undefined} attrs={waiting} />
+                <Reply text={s.reply} attrs={text(reply)} />
+                <TurnEnd text={s.footer} attrs={from(done)} />
+              </div>
+            </div>
+            <Composer lang={lang} placeholders={[{ text: ui.placeholder }]} stop={win([0, done])}>
+              <div class="mb-2 flex items-center gap-2 rounded-[10px] bg-warning-subtle px-3 py-2 text-sm text-warning" {...waiting}>
+                <Icon name="shield" />
+                <span class="min-w-0 flex-1 truncate">{ui.approvalBanner}</span>
+                <span class="rounded-md border border-border-strong bg-surface px-2.5 py-0.5 text-fg">{ui.review}</span>
+              </div>
+              <div class="d-only mb-2 flex justify-end">
+                <Branch branch={s.branch} />
+              </div>
+            </Composer>
+          </>
+        )
+        return phone ? (
+          <div class="phone-wrap" {...flag('away', 0, phoneIn)}>
+            <div class="phone">
+            <App variant="phone">
+              <Header slot="header" {...header} />
+              {body}
+            </App>
+            <div class="push fx-drop" {...win([push, tapped - 0.2])}>
+              <img src="/apple-touch-icon.png" alt="" width="38" height="38" class="rounded-[9px]" />
+              <div class="min-w-0 flex-1 text-[13px] leading-snug">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-semibold">Anycon</span>
+                  <span class="ml-auto text-xs text-fg-subtle">{ui.now}</span>
+                </div>
+                <p class="line-clamp-2 font-medium">{s.pushTitle}</p>
+                <p class="text-fg-muted">{s.pushBody}</p>
+              </div>
+            </div>
+            </div>
+          </div>
+        ) : (
+          <App class="only-wide approvals-desk">
+            <Sidebar
+              slot="sidebar"
+              lang={lang}
+              inbox={waiting}
+              rows={{
+                billing: {
+                  selected: true,
+                  dots: [
+                    { tone: 'accent', pulse: true, attrs: running },
+                    { tone: 'warning', attrs: waiting },
+                    { tone: 'neutral', attrs: from(done) },
+                  ],
+                  badge: waiting,
+                },
+              }}
+            />
+            <Header slot="header" {...header} />
+            {body}
+          </App>
+        )
+      })
+    }
+  </div>
+  <p class="sr-only">{d.summaries.approvals}</p>
+</section>

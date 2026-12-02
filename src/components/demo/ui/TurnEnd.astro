@@ -1,0 +1,13 @@
+---
+// 一轮结束时的收尾行：用时、改了几个文件、模型。
+import type { Attrs } from '../timeline'
+import Icon from './Icon.astro'
+
+interface Props {
+  text: string
+  attrs?: Attrs
+}
+const { text, attrs } = Astro.props
+---
+
+<div class="flex items-center gap-2 text-xs text-fg-subtle" {...attrs}><Icon name="copy" class="size-3.5" />{text}</div>

@@ -1,0 +1,13 @@
+---
+// agent 的回复：流式输出时逐字出现，末尾有光标。
+import type { Attrs } from '../timeline'
+import Inline from './Inline.astro'
+
+interface Props {
+  text: string
+  attrs?: Attrs
+}
+const { text, attrs } = Astro.props
+---
+
+<div class="reply" {...attrs}><Inline text={text} /></div>

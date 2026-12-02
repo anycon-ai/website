@@ -1,0 +1,89 @@
+---
+// 会话页顶栏。宽屏：面包屑、聊天 / 改动 / 预览切换、状态 chip；手机：菜单、标题、状态圆点。
+// 标题、状态、选中的视图都可以随时间换（给每种样子一个时间窗）。
+import { dicts, type Lang } from '../../../i18n'
+import type { Attrs } from '../timeline'
+import type { Status, Variant } from './types'
+import Chip from './Chip.astro'
+import Dot from './Dot.astro'
+import Icon from './Icon.astro'
+
+interface Props {
+  lang: Lang
+  project: string
+  titles: Variant[]
+  statuses: Status[]
+  // 会话开始以后才有视图切换；chat / changes 是各自处于选中状态的时间窗
+  views?: { attrs?: Attrs; chat?: Attrs; changes?: Attrs; count?: Attrs; chatTarget?: string; changesTarget?: string }
+}
+const { lang, project, titles, statuses, views } = Astro.props
+const ui = dicts[lang].demo.ui
+---
+
+<div class="d-only flex h-[52px] shrink-0 items-center gap-3 border-b border-border px-4">
+  <div class="flex min-w-0 flex-1 items-center gap-1.5 text-sm">
+    <span class="shrink-0 text-fg-muted">mac-mini</span>
+    <Icon name="chevron-right" class="size-3.5 text-fg-subtle" />
+    <span class="shrink-0 text-fg-muted">{project}</span>
+    <Icon name="chevron-right" class="size-3.5 text-fg-subtle" />
+    <span class="stack min-w-0">
+      {titles.map((t) => <span class="fx-none truncate font-medium" {...t.attrs}>{t.text}</span>)}
+    </span>
+  </div>
+  {
+    views && (
+      <div class="seg" {...views.attrs}>
+        <span class="seg-item" data-target={views.chatTarget}>
+          {views.chat && <span class="seg-on fx-none" {...views.chat} />}
+          <Icon name="message-square" class="size-3.5" />
+          {ui.chat}
+        </span>
+        <span class="seg-item" data-target={views.changesTarget}>
+          {views.changes && <span class="seg-on fx-none" {...views.changes} />}
+          <Icon name="file-diff" class="size-3.5" />
+          {ui.changes}
+          {views.count && (
+            <span class="text-xs text-fg-subtle" {...views.count}>
+              4
+            </span>
+          )}
+        </span>
+        <span class="seg-item">
+          <Icon name="globe" class="size-3.5" />
+          {ui.preview}
+        </span>
+      </div>
+    )
+  }
+  <span class="stack">
+    {
+      statuses.map((s) => (
+        <span class="fx-none flex" {...s.attrs}>
+          <Chip tone={s.tone}>{s.label}</Chip>
+        </span>
+      ))
+    }
+  </span>
+  <Chip tone="success">{ui.online}</Chip>
+  <span class="flex items-center gap-3 text-fg-muted">
+    <Icon name="ellipsis" />
+    <Icon name="flag" />
+    <Icon name="panel-right" />
+  </span>
+</div>
+<div class="m-only flex h-12 shrink-0 items-center gap-3 border-b border-border px-3">
+  <Icon name="menu" class="size-5 text-fg-muted" />
+  <span class="stack min-w-0 flex-1">
+    {titles.map((t) => <span class="fx-none truncate font-medium" {...t.attrs}>{t.text}</span>)}
+  </span>
+  <span class="stack">
+    {
+      statuses.map((s) => (
+        <span class="fx-none flex" {...s.attrs}>
+          <Dot tone={s.tone} pulse={s.pulse} />
+        </span>
+      ))
+    }
+  </span>
+  <Icon name="ellipsis" class="size-5 text-fg-muted" />
+</div>
