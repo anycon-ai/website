@@ -1,0 +1,44 @@
+---
+// 文档侧栏：按 src/docs/nav.ts 的分组列出全部页面，标出当前页。宽屏和窄屏的折叠目录共用。
+import { dicts, docPage, pagePath, type Lang } from '../i18n'
+import { docsNav, type DocSlug } from '../docs/nav'
+import type { DocEntry } from '../docs/load'
+
+interface Props {
+  lang: Lang
+  current: DocSlug
+  docs: Map<DocSlug, DocEntry>
+}
+const { lang, current, docs } = Astro.props
+const t = dicts[lang].docs
+const label = (s: DocSlug): string => {
+  const e = docs.get(s)
+  return e?.data.nav ?? e?.data.title ?? s
+}
+---
+
+<nav aria-label={t.home} class="text-sm">
+  {
+    docsNav.map((g) => (
+      <div class="mb-6">
+        <p class:list={['mb-2 px-2 text-xs font-semibold tracking-wide text-fg-subtle', lang === 'en' && 'uppercase']}>{t.groups[g.group]}</p>
+        <ul class="space-y-0.5">
+          {g.pages.map((s) => (
+            <li>
+              <a
+                href={pagePath(lang, docPage(s))}
+                aria-current={s === current ? 'page' : undefined}
+                class:list={[
+                  'block rounded-md px-2 py-1.5',
+                  s === current ? 'bg-accent-subtle font-medium text-accent-text' : 'text-fg-muted hover:bg-bg-subtle hover:text-fg',
+                ]}
+              >
+                {label(s)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</nav>

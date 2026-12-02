@@ -1,12 +1,12 @@
 # anycon.ai 网站 — 给 coding agent 的工作约定
 
-这是 Anycon 的官网仓库，只放静态站。产品代码、文档和公共 hub 的实现都在 [anycon-ai/anycon](https://github.com/anycon-ai/anycon)，这里只做展示和链接，不复制那边的规格。
+这是 Anycon 的官网仓库，只放静态站：首页、用户文档（anycon.ai/docs）、法律页。产品代码、设计文档（架构、协议、规格）和公共 hub 的实现都在 [anycon-ai/anycon](https://github.com/anycon-ai/anycon)。这里的用户文档讲怎么装、怎么连、怎么用，不复制那边的规格，讲到细节就链接过去。
 
 ## 不可违反
 
 - 安全 / 隐私相关的文字要和主仓库一致、精确（主仓库 ADR-32）：说「hub 只看到元数据」「Web UI 的代码由 hub 下发」，不写「hub 永远看不到内容」。改隐私相关文案前先对照主仓库 `README.md` 的 Privacy model 一节。
 - 不写竞品名字。
-- 产物是纯静态文件：不引入需要服务端运行时的功能。默认零客户端 JS，需要交互再加。
+- 产物是纯静态文件：不引入需要服务端运行时的功能。默认零客户端 JS，需要交互再加（目前只有文档代码块的复制按钮）。
 - 部署配置（域名、反代、证书、密钥）不进这个仓库。
 
 ## 命令
@@ -19,6 +19,7 @@
 - `src/i18n/` 文案字典，en 和 zh 的 key 必须一致（`Dict` 类型保证）。
 - `src/pages/claude-code.astro`、`codex.astro`、`antigravity.astro`（`zh/` 下同名）是按 agent 的落地页，内容在 `AgentPage.astro`、文案在字典的 `agents` 下；`agents.astro` 是支持的 agent 总页（`AgentsIndex.astro`、字典的 `agentList`）。说法以主仓库 README、CHANGELOG 和 `docs/spec/daemon.md` 为准；每页的前几条卖点和问答写只属于这个 agent 的内容，不要做只换名字的近似页。只走通用 ACP 的 agent 先放在总页里，不单独建页。页面截图在 `public/shots/`，从主仓库 `docs/assets/readme/` 复制，那边换图这边跟着换。
 - `public/og-en.jpg`、`og-zh.jpg` 是分享卡片图（1200 × 630），由首屏标题和主仓库 README 的截图排成；首屏标题改了要重做。
+- `src/docs/` 用户文档：`en/`、`zh/` 下每页一个 Markdown，侧栏顺序在 `nav.ts`，两种语言缺页构建就失败。写法见 `src/docs/README.md`；事实以主仓库的代码和规格为准，产品改了要跟着改。页面由 `src/pages/docs/[...slug].astro` 和 `src/components/DocPage.astro` 渲染。
 - `src/styles/global.css` 颜色 token 沿用主仓库 `web/src/index.css`，暗色跟随系统。
 - `src/styles/stage.css` 首页动画用的深色舞台（首屏架构图、功能卡里的小屏幕、端到端加密一节）和终端样式的命令块：固定深色、不跟随系统，颜色取自 logo 的渐变，只在 `.stage` / `.stage-screen` / `.term` 里生效。这是上一条的有意例外，不要改成跟随系统。动画是纯 CSS / SVG，组件在 `src/components/viz/`；加密一节的技术细节以主仓库 `docs/protocol.md` 为准。
 - `public/` 的 logo、图标从主仓库 `web/public/` 复制，改 logo 要两边同步。
