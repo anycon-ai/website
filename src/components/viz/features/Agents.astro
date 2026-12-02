@@ -1,0 +1,166 @@
+---
+// agent 无关：daemon 在中间，支持的 agent 围成一圈，光点沿辐条轮流送到每一个，到了就亮。
+// 一个周期 9 秒，六个 agent 各错开 1.5 秒，所以一直有两三个是亮的。名字只用网站上已经写了的那几个。
+import { dicts, type Lang } from '../../../i18n'
+import { card } from '../geom'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const v = dicts[lang].why.viz
+const CX = 160
+const CY = 88
+const agents = [
+  { name: 'Claude Code', x: 78, y: 30 },
+  { name: 'Codex', x: 244, y: 30 },
+  { name: 'OpenCode', x: 266, y: 92 },
+  { name: 'Antigravity', x: 236, y: 154 },
+  { name: 'Goose', x: 84, y: 154 },
+  { name: 'ACP …', x: 48, y: 92, more: true },
+]
+---
+
+<div class="viz is-card ag" aria-hidden="true">
+  <div class="viz-in">
+    <svg viewBox="0 0 320 180">
+      <ellipse class="wire is-dashed" cx={CX} cy={CY} rx="122" ry="64"></ellipse>
+      <ellipse class="beam stream orbit" cx={CX} cy={CY} rx="122" ry="64" pathLength="100"></ellipse>
+      {agents.map((a) => <path class="wire spoke" d={`M${CX} ${CY} L${a.x} ${a.y}`} />)}
+      {
+        agents.map((a, i) => (
+          <>
+            <path class="beam is-glow comet" style={`--i:${i}`} d={`M${CX} ${CY} L${a.x} ${a.y}`} pathLength="100" />
+            <path class="beam comet" style={`--i:${i}`} d={`M${CX} ${CY} L${a.x} ${a.y}`} pathLength="100" />
+          </>
+        ))
+      }
+    </svg>
+
+    <span class="core absolute" style={card.at(CX, CY)}><img src="/logo-mono-white.svg" alt="" width="20" height="20" /></span>
+    <span class="tag absolute small dim" style={card.at(CX, CY + 32)}>{v.daemon}</span>
+
+    {
+      agents.map((a, i) => (
+        <span class:list={['chip agent absolute', a.more && 'is-more']} style={`${card.at(a.x, a.y)};--i:${i}`}>
+          <span class="halo" />
+          {a.name}
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .ag {
+    --cycle: 9s;
+    --step: 1.5s;
+  }
+  .orbit {
+    stroke: var(--s-violet);
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+  .spoke {
+    stroke: rgb(255 255 255 / 0.08);
+  }
+  .core {
+    display: grid;
+    place-items: center;
+    width: 2.6em;
+    height: 2.6em;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #6f8bff, #4935cc 70%);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.2),
+      0 0 28px 2px rgb(66 107 255 / 0.65);
+  }
+  .core img {
+    width: 1.4em;
+    height: 1.4em;
+  }
+  .core::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 1px solid var(--s-lavender);
+    opacity: 0;
+  }
+  .tag {
+    background: #080a15;
+    padding-inline: 0.35em;
+    white-space: nowrap;
+  }
+  .agent {
+    position: absolute;
+    font-size: 0.82em;
+    border-color: var(--s-line-strong);
+    background: rgb(14 17 34 / 0.95);
+    color: var(--s-fg);
+    box-shadow: none;
+  }
+  .agent .halo {
+    border-color: var(--s-cyan);
+  }
+  .is-more {
+    border-style: dashed;
+    color: var(--s-muted);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .core::after {
+      animation: ag-ring 3s ease-out infinite;
+    }
+    .comet {
+      animation: ag-comet var(--cycle) ease-in infinite;
+      animation-delay: calc(var(--i) * var(--step) - var(--cycle));
+    }
+    .agent .halo {
+      animation: ag-lit var(--cycle) ease-out infinite;
+      animation-delay: calc(var(--i) * var(--step) - var(--cycle));
+    }
+  }
+
+  @keyframes ag-ring {
+    0% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.9);
+    }
+  }
+  @keyframes ag-comet {
+    0% {
+      stroke-dashoffset: 14;
+      opacity: 1;
+    }
+    7% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+    7.1%,
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+  @keyframes ag-lit {
+    0%,
+    6% {
+      opacity: 0;
+    }
+    9% {
+      opacity: 1;
+    }
+    30% {
+      opacity: 0.85;
+    }
+    45%,
+    100% {
+      opacity: 0;
+    }
+  }
+</style>

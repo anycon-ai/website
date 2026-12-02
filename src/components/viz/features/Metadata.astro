@@ -1,0 +1,188 @@
+---
+// hub 只看到元数据：hub 读一封信封，扫描线扫过时，发送方、接收方、大小读得到，内容只有密文。
+// 一个周期 7 秒：扫描线从上到下扫一遍，逐行亮起，扫到内容那一行只亮出锁。
+import { dicts, type Lang } from '../../../i18n'
+import { card } from '../geom'
+import Icon from '../Icon.astro'
+import Lock from '../../Lock.astro'
+import Cipher from '../../Cipher.astro'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = dicts[lang]
+const v = t.why.viz
+const d = t.diagram
+const rows = [
+  { label: d.envelope.from, value: d.devices.client },
+  { label: d.envelope.to, value: d.devices.machine },
+  { label: d.envelope.size, value: '412 B' },
+]
+---
+
+<div class="viz is-card md" aria-hidden="true">
+  <div class="viz-in">
+    <span class="tag absolute" style={card.pos(16, 12)}>
+      <span class="ico is-sm"><Icon name="hub" /></span><span class="small cyan">{v.hubView}</span>
+    </span>
+
+    <div class="node env" style={card.box(48, 40, 224, 126)}>
+      <dl class="rows">
+        {
+          rows.map((r, i) => (
+            <div class:list={['row', `r${i + 1}`]}>
+              <dt class="dim">{r.label}</dt>
+              <dd>{r.value}</dd>
+            </div>
+          ))
+        }
+        <div class="row r4 sealed-row">
+          <dt class="dim">{d.envelope.body}</dt>
+          <dd class="violet body"><Lock /><Cipher seed={0x0b0d} length={11} /></dd>
+        </div>
+      </dl>
+    </div>
+    <span class="scan absolute" style={card.box(48, 40, 224)}></span>
+  </div>
+</div>
+
+<style>
+  .md {
+    --cycle: 7s;
+    /* 信封高 126，换成容器宽度 */
+    --env: 39.375cqw;
+  }
+  .tag {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+  .env {
+    justify-content: center;
+    padding-inline: 0.5em;
+  }
+  .rows {
+    display: grid;
+    gap: 0.2em;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 4.5em minmax(0, 1fr);
+    align-items: center;
+    border-radius: 0.35em;
+    padding: 0.1em 0.45em;
+  }
+  .sealed-row {
+    margin-top: 0.35em;
+    border-top: 1px solid var(--s-line);
+    border-radius: 0 0 0.35em 0.35em;
+    padding-top: 0.45em;
+  }
+  .body {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .scan {
+    height: 2px;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent, var(--s-cyan) 20%, #fff 50%, var(--s-cyan) 80%, transparent);
+    box-shadow: 0 0 12px 2px rgb(67 199 250 / 0.6);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scan {
+      animation: md-scan var(--cycle) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    .r1 {
+      animation: md-r1 var(--cycle) linear infinite;
+    }
+    .r2 {
+      animation: md-r2 var(--cycle) linear infinite;
+    }
+    .r3 {
+      animation: md-r3 var(--cycle) linear infinite;
+    }
+    .r4 {
+      animation: md-r4 var(--cycle) linear infinite;
+    }
+  }
+
+  /* 0.5s–4.0s 从上扫到下 */
+  @keyframes md-scan {
+    0%,
+    7% {
+      opacity: 0;
+      translate: 0 0;
+    }
+    9% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    56% {
+      opacity: 1;
+      translate: 0 var(--env);
+    }
+    60%,
+    100% {
+      opacity: 0;
+      translate: 0 var(--env);
+    }
+  }
+  /* 扫到哪一行，哪一行亮一下：读得到的是青色，内容那一行是紫色、只有锁 */
+  @keyframes md-r1 {
+    0%,
+    14% {
+      background: transparent;
+    }
+    17% {
+      background: rgb(67 199 250 / 0.22);
+    }
+    30%,
+    100% {
+      background: rgb(67 199 250 / 0.06);
+    }
+  }
+  @keyframes md-r2 {
+    0%,
+    22% {
+      background: transparent;
+    }
+    25% {
+      background: rgb(67 199 250 / 0.22);
+    }
+    38%,
+    100% {
+      background: rgb(67 199 250 / 0.06);
+    }
+  }
+  @keyframes md-r3 {
+    0%,
+    30% {
+      background: transparent;
+    }
+    33% {
+      background: rgb(67 199 250 / 0.22);
+    }
+    46%,
+    100% {
+      background: rgb(67 199 250 / 0.06);
+    }
+  }
+  @keyframes md-r4 {
+    0%,
+    41% {
+      background: transparent;
+    }
+    44% {
+      background: rgb(156 138 255 / 0.25);
+    }
+    58%,
+    100% {
+      background: rgb(156 138 255 / 0.08);
+    }
+  }
+</style>

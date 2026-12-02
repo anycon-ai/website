@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro'
+import AgentPage from '../../components/AgentPage.astro'
+import { dicts } from '../../i18n'
+
+const p = dicts.zh.agents.claudeCode
+---
+
+<Base lang="zh" page="claudeCode" title={p.metaTitle} description={p.metaDescription}><AgentPage lang="zh" agent="claudeCode" /></Base>

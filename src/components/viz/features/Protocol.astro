@@ -1,0 +1,145 @@
+---
+// 协议优先：Web UI、CLI、SDK 三种客户端汇到同一套协议上，再到 daemon。三个客户端轮流发出光点。
+// 一个周期 7.5 秒，三个客户端各错开 2.5 秒。
+import { dicts, type Lang } from '../../../i18n'
+import { card } from '../geom'
+import Icon, { type IconName } from '../Icon.astro'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = dicts[lang]
+const v = t.why.viz
+const icons: readonly IconName[] = ['browser', 'terminal', 'code']
+// 三条线在 (JX, 90) 汇合，再一条总线进 daemon
+const JX = 142
+const DX = 226
+const clients = v.clients.map((name, i) => ({ name, icon: icons[i] ?? 'code', y: 40 + i * 50 }))
+---
+
+<div class="viz is-card pr" aria-hidden="true">
+  <div class="viz-in">
+    <svg viewBox="0 0 320 180">
+      {clients.map((c) => <path class="wire" d={`M104 ${c.y} C124 ${c.y} 124 90 ${JX} 90 H${DX}`} />)}
+      <path class="beam is-glow bus" d={`M${JX} 90 H${DX}`}></path>
+      <path class="beam stream bus" d={`M${JX} 90 H${DX}`} pathLength="100"></path>
+      {
+        clients.map((c, i) => (
+          <>
+            <path class="beam is-glow comet" style={`--i:${i}`} d={`M104 ${c.y} C124 ${c.y} 124 90 ${JX} 90 H${DX}`} pathLength="100" />
+            <path class="beam comet" style={`--i:${i}`} d={`M104 ${c.y} C124 ${c.y} 124 90 ${JX} 90 H${DX}`} pathLength="100" />
+          </>
+        ))
+      }
+    </svg>
+
+    {
+      clients.map((c, i) => (
+        <div class="node client" style={`${card.box(12, c.y - 17, 92, 34)};--i:${i}`}>
+          <span class="halo" />
+          <span class="node-head">
+            <span class="ico is-sm">
+              <Icon name={c.icon} />
+            </span>
+            <span>{c.name}</span>
+          </span>
+        </div>
+      ))
+    }
+
+    <span class="chip pill absolute" style={card.at(184, 90)}><span class="halo"></span>{v.protocol}</span>
+
+    <div class="node is-center daemon" style={card.box(DX, 58, 84, 64)}>
+      <span class="halo"></span>
+      <span class="node-head"><span class="ico is-sm"><Icon name="machine" /></span><span class="node-label">{t.diagram.devices.machine}</span></span>
+      <span class="small dim">{v.daemonShort}</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .pr {
+    --cycle: 7.5s;
+    --step: 2.5s;
+  }
+  .bus {
+    stroke-width: 2;
+  }
+  .bus.is-glow {
+    stroke-width: 9;
+  }
+  .bus.stream {
+    stroke: var(--s-lavender);
+    stroke-width: 1.2;
+  }
+  .client {
+    justify-content: center;
+    padding-block: 0.3em;
+  }
+  .pill {
+    position: absolute;
+    font-size: 0.78em;
+  }
+  .daemon {
+    align-items: flex-start;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .comet {
+      animation: pr-comet var(--cycle) cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      animation-delay: calc(var(--i) * var(--step) - var(--cycle));
+    }
+    .client .halo {
+      animation: pr-send var(--cycle) ease-out infinite;
+      animation-delay: calc(var(--i) * var(--step) - var(--cycle));
+    }
+    .pill .halo {
+      animation: pr-hit var(--step) ease-out infinite;
+      animation-delay: calc(var(--step) * 0.42);
+    }
+    .daemon .halo {
+      animation: pr-hit var(--step) ease-out infinite;
+      animation-delay: calc(var(--step) * 0.62);
+    }
+  }
+
+  /* 每个客户端：光点用 1.5 秒走完，发的时候自己亮一下 */
+  @keyframes pr-comet {
+    0% {
+      stroke-dashoffset: 14;
+      opacity: 1;
+    }
+    20% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+    20.1%,
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+  @keyframes pr-send {
+    0% {
+      opacity: 1;
+    }
+    18%,
+    100% {
+      opacity: 0;
+    }
+  }
+  /* 协议和 daemon：每 2.5 秒被一个光点经过一次 */
+  @keyframes pr-hit {
+    0% {
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
+    }
+    40%,
+    100% {
+      opacity: 0;
+    }
+  }
+</style>

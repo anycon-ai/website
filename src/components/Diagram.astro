@@ -4,9 +4,13 @@
 // 纯 CSS，零 JS：.flow 上的 --phase 每个周期从 0 走到 1，每个动画元素用内联的 --a / --b
 // （在周期里的起止位置）算出自己的透明度或在管道里的位置。编排全在下面的 timeline 里。
 // 窄屏竖排；prefers-reduced-motion 时停在一帧静态画面（带 data-static 的元素）。
+// 外观是深色舞台（styles/stage.css），固定深色、不跟随系统：在 .flow 上把主题 token 局部换成舞台的颜色，
+// 里面的 bg-surface、text-fg 这些类不用改。
 import { dicts, type Lang } from '../i18n'
 import Cipher from './Cipher.astro'
 import Lock from './Lock.astro'
+import Icon, { type IconName } from './viz/Icon.astro'
+import '../styles/stage.css'
 
 interface Props {
   lang: Lang
@@ -51,8 +55,8 @@ interface Wire {
   text: string
 }
 type Node =
-  | { kind: 'endpoint'; label: string; lines: readonly string[]; prompt: Step; reply: Step; wire: [Wire, Wire] }
-  | { kind: 'hub'; label: string; lines: readonly string[] }
+  | { kind: 'endpoint'; icon: IconName; label: string; lines: readonly string[]; prompt: Step; reply: Step; wire: [Wire, Wire] }
+  | { kind: 'hub'; icon: IconName; label: string; lines: readonly string[] }
 // dial：哪一端发起连接。forward 是从你的机器往客户端的方向，宽屏向右、窄屏向下
 type Pipe = { kind: 'pipe'; name: string; note: string; dial: 'forward' | 'back'; request: Step; reply: Step }
 type Cell = Node | Pipe
@@ -64,6 +68,7 @@ const glowSteps = (n: Node): readonly Step[] => (n.kind === 'hub' ? hubSteps : n
 const cells: Cell[] = [
   {
     kind: 'endpoint',
+    icon: 'machine',
     label: d.machine,
     lines: d.machineLines,
     prompt: 'machinePrompt',
@@ -74,10 +79,11 @@ const cells: Cell[] = [
     ],
   },
   { kind: 'pipe', ...d.pipes.machine, dial: 'forward', request: 'requestToMachine', reply: 'replyToHub' },
-  { kind: 'hub', label: d.hub, lines: d.hubLines },
+  { kind: 'hub', icon: 'hub', label: d.hub, lines: d.hubLines },
   { kind: 'pipe', ...d.pipes.client, dial: 'back', request: 'requestToHub', reply: 'replyToClient' },
   {
     kind: 'endpoint',
+    icon: 'browser',
     label: d.clients,
     lines: d.clientLines,
     prompt: 'clientPrompt',
@@ -97,9 +103,9 @@ const envelope = [
 ]
 ---
 
-<figure class="flow rounded-xl border border-border bg-surface p-5 shadow-card" style={`--cycle:${CYCLE}s`}>
+<figure class="flow stage-screen p-5" style={`--cycle:${CYCLE}s`}>
   <div
-    class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(8rem,0.75fr)_minmax(0,1fr)_minmax(8rem,0.75fr)_minmax(0,1fr)]"
+    class="relative grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(8rem,0.75fr)_minmax(0,1fr)_minmax(8rem,0.75fr)_minmax(0,1fr)]"
   >
     {
       cells.map((c) =>
@@ -124,11 +130,11 @@ const envelope = [
             </span>
           </div>
         ) : (
-          <div class="relative mx-auto w-full max-w-md rounded-lg border border-border-strong bg-bg-subtle p-4 lg:max-w-none">
+          <div class="d-node relative mx-auto w-full max-w-md rounded-lg border border-border-strong bg-bg-subtle p-4 lg:max-w-none">
             {glowSteps(c).map((s) => (
               <span class="win glow" style={at(s)} aria-hidden="true" />
             ))}
-            <div class="mb-2 text-xs font-medium uppercase tracking-wide text-fg-subtle">{c.label}</div>
+            <div class="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-fg-subtle"><span class="d-ico"><Icon name={c.icon} /></span>{c.label}</div>
             <pre class="text-fg">{c.lines.join('\n')}</pre>
             {c.kind === 'hub' ? (
               <dl class="screen grid grid-cols-[auto_minmax(0,1fr)] gap-x-3" aria-hidden="true">
@@ -198,6 +204,44 @@ const envelope = [
   .flow {
     --fade: 0.015;
     animation: flow-phase var(--cycle) linear infinite;
+    /* 舞台配色：把这张图里用到的主题 token 换成 stage.css 的颜色 */
+    --surface: #0b0d1a;
+    --bg-subtle: #121529;
+    --bg-muted: rgb(255 255 255 / 0.04);
+    --border: rgb(255 255 255 / 0.08);
+    --border-strong: rgb(255 255 255 / 0.14);
+    --fg: #eceefe;
+    --fg-muted: #a4a7c6;
+    --fg-subtle: #6f7397;
+    --accent: #43c7fa;
+    --accent-text: #6fd6ff;
+    --accent-subtle: rgb(67 199 250 / 0.12);
+    color: var(--fg);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.05),
+      0 30px 80px -40px rgb(7 8 17 / 0.9);
+  }
+  .d-node {
+    background: linear-gradient(180deg, rgb(20 23 44 / 0.96), rgb(11 13 26 / 0.96));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 12px 30px -14px rgb(0 0 0 / 0.95);
+  }
+  .d-ico {
+    display: inline-grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 0.45rem;
+    color: var(--s-cyan);
+    background: linear-gradient(135deg, rgb(66 107 255 / 0.32), rgb(156 138 255 / 0.18));
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      0 0 14px -4px var(--s-blue);
+  }
+  .d-ico :global(svg) {
+    width: 1rem;
+    height: 1rem;
   }
   @keyframes flow-phase {
     to {

@@ -17,7 +17,10 @@
 
 - `src/pages/index.astro` 英文首页（默认语言）、`src/pages/zh/index.astro` 中文首页。两页只传 `lang`，内容在组件里按 `lang` 取文案。
 - `src/i18n/` 文案字典，en 和 zh 的 key 必须一致（`Dict` 类型保证）。
+- `src/pages/claude-code.astro`、`codex.astro`、`antigravity.astro`（`zh/` 下同名）是按 agent 的落地页，内容在 `AgentPage.astro`、文案在字典的 `agents` 下；`agents.astro` 是支持的 agent 总页（`AgentsIndex.astro`、字典的 `agentList`）。说法以主仓库 README、CHANGELOG 和 `docs/spec/daemon.md` 为准；每页的前几条卖点和问答写只属于这个 agent 的内容，不要做只换名字的近似页。只走通用 ACP 的 agent 先放在总页里，不单独建页。页面截图在 `public/shots/`，从主仓库 `docs/assets/readme/` 复制，那边换图这边跟着换。
+- `public/og-en.jpg`、`og-zh.jpg` 是分享卡片图（1200 × 630），由首屏标题和主仓库 README 的截图排成；首屏标题改了要重做。
 - `src/styles/global.css` 颜色 token 沿用主仓库 `web/src/index.css`，暗色跟随系统。
+- `src/styles/stage.css` 首页动画用的深色舞台（首屏架构图、功能卡里的小屏幕、端到端加密一节）和终端样式的命令块：固定深色、不跟随系统，颜色取自 logo 的渐变，只在 `.stage` / `.stage-screen` / `.term` 里生效。这是上一条的有意例外，不要改成跟随系统。动画是纯 CSS / SVG，组件在 `src/components/viz/`；加密一节的技术细节以主仓库 `docs/protocol.md` 为准。
 - `public/` 的 logo、图标从主仓库 `web/public/` 复制，改 logo 要两边同步。
 
 ## 风格

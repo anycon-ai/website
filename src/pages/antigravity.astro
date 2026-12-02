@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'
+import AgentPage from '../components/AgentPage.astro'
+import { dicts } from '../i18n'
+
+const p = dicts.en.agents.antigravity
+---
+
+<Base lang="en" page="antigravity" title={p.metaTitle} description={p.metaDescription}><AgentPage lang="en" agent="antigravity" /></Base>

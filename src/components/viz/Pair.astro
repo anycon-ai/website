@@ -1,0 +1,270 @@
+---
+// 第 2 步：配对。配对码在 Mac mini 上生成，由你绕过 hub 带到新设备 MacBook；两端各自做 Argon2id 得到同一把 PSK，
+// PSK 留在各自设备上，只有由配对码派生的撮合 ID 发给 hub（docs/protocol.md § 4.1）。
+// 配对通常在家里做好，所以这一步不标在公司。
+// 一个周期 10 秒：打出配对码 → 你输入到 MacBook → 两端 Argon2id → 出 PSK → 撮合 ID 上到 hub → 对上。
+import { dicts, type Lang } from '../../i18n'
+import { box, at } from './geom'
+import Icon from './Icon.astro'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = dicts[lang]
+const v = t.security.viz
+// 和「三种客户端」一节里 CLI 示例用的是同一个码
+const CODE = '7K3P-Q2MX-4FWD-H8RT'
+---
+
+<div class="viz pair" aria-hidden="true">
+  <div class="viz-in">
+    <svg viewBox="0 0 480 270">
+      <path class="wire is-dashed" d="M182 189 H298"></path>
+      <path class="beam is-violet is-glow comet c-code" d="M182 189 H298" pathLength="100"></path>
+      <path class="beam is-violet comet c-code" d="M182 189 H298" pathLength="100"></path>
+
+      <path class="wire" d="M96 116 C96 96 196 104 196 88"></path>
+      <path class="wire" d="M384 116 C384 96 284 104 284 88"></path>
+      <path class="beam is-glow comet c-match" d="M96 116 C96 96 196 104 196 88" pathLength="100"></path>
+      <path class="beam comet c-match" d="M96 116 C96 96 196 104 196 88" pathLength="100"></path>
+      <path class="beam is-glow comet c-match" d="M384 116 C384 96 284 104 284 88" pathLength="100"></path>
+      <path class="beam comet c-match" d="M384 116 C384 96 284 104 284 88" pathLength="100"></path>
+    </svg>
+
+    <div class="node is-center" style={box(166, 12, 148, 76)}>
+      <span class="halo"></span>
+      <div class="node-head"><span class="ico"><Icon name="hub" /></span><span class="node-label">{v.hub}</span></div>
+      <span class="stack">
+        <span class="m-wait dim">{v.matchId} …</span>
+        <span class="m-ok ok">✓ {v.matched}</span>
+      </span>
+    </div>
+
+    <div class="node" style={box(10, 116, 172, 146)}>
+      <div class="node-head"><span class="ico"><Icon name="machine" /></span><span class="node-label">{t.diagram.devices.machine}</span></div>
+      <span class="dim small">{v.pairCommand}</span>
+      <span class="code cyan"><span class="type t-m">{CODE}</span></span>
+      <span class="argon"><span class="small dim">Argon2id</span><span class="bar"><span class="fill"></span></span></span>
+      <span class="key"><span class="ico is-key"><Icon name="key" /></span><span class="violet">{v.psk}</span></span>
+    </div>
+
+    <div class="node" style={box(298, 116, 172, 146)}>
+      <div class="node-head"><span class="ico"><Icon name="laptop" /></span><span class="node-label">{v.laptop}</span></div>
+      <span class="dim small">{v.enterCode}</span>
+      <span class="code cyan"><span class="type t-d">{CODE}</span></span>
+      <span class="argon"><span class="small dim">Argon2id</span><span class="bar"><span class="fill"></span></span></span>
+      <span class="key"><span class="ico is-key"><Icon name="key" /></span><span class="violet">{v.psk}</span></span>
+    </div>
+
+    <span class="tag absolute violet small" style={at(240, 172)}>{v.youType}</span>
+    <span class="tag absolute dim tiny" style={at(240, 207)}>{v.notViaHub}</span>
+  </div>
+</div>
+
+<style>
+  .pair {
+    --cycle: 10s;
+  }
+  .tag {
+    white-space: nowrap;
+    background: #080a15;
+    padding-inline: 0.35em;
+    border-radius: 0.3em;
+  }
+  .tiny {
+    font-size: 0.72em;
+  }
+  .code {
+    font-size: 0.9em;
+    min-height: 1.4em;
+  }
+  .type {
+    width: 19ch;
+  }
+  .argon {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .fill {
+    transform: scaleX(1);
+  }
+  .key {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+  }
+  .is-key {
+    width: 1.35em;
+    height: 1.35em;
+    color: var(--s-violet);
+    background: linear-gradient(135deg, rgb(156 138 255 / 0.35), rgb(98 88 245 / 0.2));
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.12),
+      0 0 16px -3px var(--s-violet);
+  }
+  .m-wait {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .viz-in {
+      animation: pair-fade var(--cycle) linear infinite;
+    }
+    .t-m {
+      animation: pair-type-m var(--cycle) linear infinite;
+    }
+    .t-d {
+      animation: pair-type-d var(--cycle) linear infinite;
+    }
+    .c-code {
+      animation: pair-code var(--cycle) ease-in-out infinite;
+    }
+    .fill {
+      animation: pair-bar var(--cycle) cubic-bezier(0.3, 0, 0.2, 1) infinite;
+    }
+    .key {
+      animation: pair-key var(--cycle) ease-out infinite;
+    }
+    .c-match {
+      animation: pair-match var(--cycle) ease-in-out infinite;
+    }
+    .m-wait {
+      animation: pair-wait var(--cycle) linear infinite;
+    }
+    .m-ok {
+      animation: pair-ok var(--cycle) linear infinite;
+    }
+    .halo {
+      animation: pair-halo var(--cycle) ease-out infinite;
+    }
+  }
+
+  @keyframes pair-fade {
+    0% {
+      opacity: 0;
+    }
+    3%,
+    95% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  /* 0.3s–1.5s 打出配对码 */
+  @keyframes pair-type-m {
+    0%,
+    3% {
+      width: 0;
+      animation-timing-function: steps(19, end);
+    }
+    15%,
+    100% {
+      width: 19ch;
+    }
+  }
+  /* 1.7s–2.7s 你把码带过去，2.7s–3.3s 输入 */
+  @keyframes pair-code {
+    0%,
+    17% {
+      stroke-dashoffset: 14;
+      opacity: 1;
+    }
+    27% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+    27.1%,
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+  @keyframes pair-type-d {
+    0%,
+    27% {
+      width: 0;
+      animation-timing-function: steps(19, end);
+    }
+    33%,
+    100% {
+      width: 19ch;
+    }
+  }
+  /* 3.6s–5.2s 两端 Argon2id，5.2s 出 PSK */
+  @keyframes pair-bar {
+    0%,
+    36% {
+      transform: scaleX(0);
+    }
+    52%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes pair-key {
+    0%,
+    51% {
+      opacity: 0;
+      transform: translateY(0.3em);
+    }
+    55%,
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  /* 5.6s–6.6s 撮合 ID 上到 hub，6.6s 对上 */
+  @keyframes pair-match {
+    0%,
+    56% {
+      stroke-dashoffset: 14;
+      opacity: 1;
+    }
+    66% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+    66.1%,
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+  @keyframes pair-wait {
+    0%,
+    65.5% {
+      opacity: 1;
+    }
+    66.5%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes pair-ok {
+    0%,
+    65.5% {
+      opacity: 0;
+    }
+    66.5%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes pair-halo {
+    0%,
+    65% {
+      opacity: 0;
+    }
+    68% {
+      opacity: 1;
+    }
+    85%,
+    100% {
+      opacity: 0.3;
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+// 页尾的主按钮横幅：深色舞台，和首页一样的三个去处。首页和 agent 页共用。
+// 「试用公共 hub」指向首页的公共 hub 一节（那里有服务条款的提示），不直接跳到 hub。
+import '../styles/stage.css'
+import { dicts, links, pagePath, type Lang } from '../i18n'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = dicts[lang]
+const home = pagePath(lang, 'home')
+---
+
+<section class="stage relative isolate overflow-hidden">
+  <div class="stage-backdrop" aria-hidden="true"></div>
+  <div class="mx-auto max-w-5xl px-5 py-20 text-center md:py-24">
+    <img src="/logo.svg" alt="" width="44" height="44" class="mx-auto mb-6 drop-shadow-[0_0_18px_rgb(66_107_255/0.6)]" />
+    <h2 class="stage-title mx-auto max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{t.cta.heading}</h2>
+    <p class="mx-auto mt-4 max-w-xl leading-relaxed text-(--s-muted)">{t.cta.body}</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href={`${home}#public-hub`} class="cta-primary rounded-md px-5 py-2.5 font-medium text-white">{t.hero.primary}</a>
+      <a href={`${home}#quickstart`} class="rounded-md border border-white/20 px-5 py-2.5 font-medium text-(--s-fg) hover:bg-white/5">{t.hero.secondary}</a>
+      <a href={links.repo} class="rounded-md px-5 py-2.5 font-medium text-(--s-muted) hover:bg-white/5 hover:text-(--s-fg)">{t.hero.tertiary}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-primary {
+    background: linear-gradient(135deg, #426bff, #6258f5);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 8px 24px -8px rgb(66 107 255 / 0.7);
+  }
+  .cta-primary:hover {
+    filter: brightness(1.1);
+  }
+</style>

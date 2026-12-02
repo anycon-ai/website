@@ -1,0 +1,180 @@
+---
+// 文件夹即项目：workspace 目录下的每个文件夹都是一个项目。逐个文件夹亮出「项目」标记，最后新建一个也一样。
+// 一个周期 8 秒。文件夹名只是示例。
+import { dicts, type Lang } from '../../../i18n'
+import { card } from '../geom'
+import Icon from '../Icon.astro'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const v = dicts[lang].why.viz
+const folders = [
+  { branch: '├', name: 'api/', y: 50 },
+  { branch: '├', name: 'web/', y: 82 },
+  { branch: '├', name: 'ml-lab/', y: 114 },
+  { branch: '└', name: 'new-app/', y: 146, isNew: true },
+]
+---
+
+<div class="viz is-card fd" aria-hidden="true">
+  <div class="viz-in">
+    <span class="root absolute" style={card.pos(18, 14)}>
+      <span class="ico is-sm"><Icon name="folder" /></span><span class="muted">~/anycon/</span>
+    </span>
+    {
+      folders.map((f) => (
+        <span class:list={['line absolute', f.isNew && 'is-new']} style={card.pos(30, f.y)}>
+          <span class="dim">{f.branch} </span>
+          {f.isNew ? <span class="type">{f.name}</span> : f.name}
+        </span>
+      ))
+    }
+    {
+      folders.map((f, i) => (
+        <span class:list={['badge absolute', `b${i + 1}`]} style={card.pos(128, f.y)}>
+          <span class="dim">→</span>
+          <span class="chip">
+            <span class="ico is-sm">
+              <Icon name="folder" />
+            </span>
+            {v.project}
+          </span>
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .fd {
+    --cycle: 8s;
+  }
+  .root {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+  }
+  .line {
+    white-space: nowrap;
+    line-height: 1.6em;
+  }
+  .type {
+    width: 8ch;
+  }
+  .is-new .type {
+    color: var(--s-cyan);
+  }
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    height: 1.6em;
+    white-space: nowrap;
+  }
+  .badge .chip {
+    font-size: 0.85em;
+    padding-left: 0.2em;
+  }
+  .badge .ico {
+    width: 1.25em;
+    height: 1.25em;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .viz-in {
+      animation: fd-fade var(--cycle) linear infinite;
+    }
+    .b1 {
+      animation: fd-b1 var(--cycle) ease-out infinite;
+    }
+    .b2 {
+      animation: fd-b2 var(--cycle) ease-out infinite;
+    }
+    .b3 {
+      animation: fd-b3 var(--cycle) ease-out infinite;
+    }
+    .b4 {
+      animation: fd-b4 var(--cycle) ease-out infinite;
+    }
+    .type {
+      animation: fd-type var(--cycle) linear infinite;
+    }
+  }
+
+  @keyframes fd-fade {
+    0% {
+      opacity: 0;
+    }
+    3%,
+    95% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  /* 0.8s、1.6s、2.4s 三个已有的文件夹；3.4s 新建一个，4.3s 它也成了项目 */
+  @keyframes fd-b1 {
+    0%,
+    9% {
+      opacity: 0;
+      transform: translateX(-0.6em);
+    }
+    13%,
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes fd-b2 {
+    0%,
+    19% {
+      opacity: 0;
+      transform: translateX(-0.6em);
+    }
+    23%,
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes fd-b3 {
+    0%,
+    29% {
+      opacity: 0;
+      transform: translateX(-0.6em);
+    }
+    33%,
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes fd-type {
+    0%,
+    42% {
+      width: 0;
+      animation-timing-function: steps(8, end);
+    }
+    49%,
+    100% {
+      width: 8ch;
+    }
+  }
+  @keyframes fd-b4 {
+    0%,
+    53% {
+      opacity: 0;
+      transform: translateX(-0.6em);
+    }
+    57%,
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+</style>
