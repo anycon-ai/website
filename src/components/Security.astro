@@ -1,8 +1,10 @@
 ---
-// 「端到端加密」区块：四步动画讲清楚从新设备到加密会话的过程，下面常驻 Web UI 的信任前提。
+// 「端到端加密」区块：四步动画讲清楚从新设备到加密会话的过程，接着是会话建好之后的整体架构图（一来一回的加密数据流），
+// 下面常驻 Web UI 的信任前提。
 // 深色舞台，不跟随系统；颜色和动画的约定见 styles/stage.css。
 import '../styles/stage.css'
 import { dicts, links, type Lang } from '../i18n'
+import Diagram from './Diagram.astro'
 import DialOut from './viz/DialOut.astro'
 import Pair from './viz/Pair.astro'
 import Handshake from './viz/Handshake.astro'
@@ -55,6 +57,8 @@ if (visuals.length !== s.steps.length) throw new Error('security.steps 和画面
         })
       }
     </ol>
+
+    <div class="mt-5"><Diagram lang={lang} /></div>
 
     <aside class="caveat mt-5 flex gap-4 rounded-2xl p-5 md:p-6">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0 text-(--s-warn)" aria-hidden="true">

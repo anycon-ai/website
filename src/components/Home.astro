@@ -1,7 +1,7 @@
 ---
 // 首页全部区块。两种语言共用，文案按 lang 从字典取。
 import { dicts, links, pagePath, type Lang } from '../i18n'
-import Diagram from './Diagram.astro'
+import Demo from './demo/Demo.astro'
 import Code from './Code.astro'
 import Steps from './Steps.astro'
 import Security from './Security.astro'
@@ -24,7 +24,7 @@ const whyVisuals = [SelfHost, Metadata, Agents, Folders, Workflow, Protocol] as 
 if (whyVisuals.length !== t.why.items.length) throw new Error('why.items 和画面的数量对不上')
 ---
 
-<section class="mx-auto max-w-5xl px-5 pt-16 pb-12 md:pt-24">
+<section class="mx-auto max-w-5xl px-5 pt-12 pb-12 md:pt-16">
   <p class="mb-4 text-sm text-fg-muted">
     {t.hero.status} · <a href={links.changelog} class="text-accent-text hover:underline">{t.hero.whatsNew} →</a>
   </p>
@@ -38,7 +38,10 @@ if (whyVisuals.length !== t.why.items.length) throw new Error('why.items 和画�
     <a href="#quickstart" class="rounded-md border border-border-strong px-5 py-2.5 font-medium hover:bg-bg-subtle">{t.hero.secondary}</a>
     <a href={links.repo} class="rounded-md px-5 py-2.5 font-medium text-fg-muted hover:bg-bg-subtle hover:text-fg">{t.hero.tertiary}</a>
   </div>
-  <div class="mt-12"><Diagram lang={lang} /></div>
+</section>
+
+<section class="mx-auto max-w-5xl px-5 pb-16" aria-label={t.demo.label}>
+  <Demo lang={lang} />
 </section>
 
 <section class="border-t border-border bg-bg-subtle">

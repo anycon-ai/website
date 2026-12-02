@@ -1,0 +1,669 @@
+/* 首屏演示的样式。全部挂在 .demo 下面，不影响页面别的部分。颜色只用 global.css 里的 token。 */
+
+/* ---- 标签：选中的那个底下有一条播放进度 ---- */
+.demo-tab {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.375rem 1rem;
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.demo-tab:hover {
+  color: var(--fg);
+}
+.demo-tab[aria-selected='true'] {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+}
+.demo-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.demo-progress {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  opacity: 0;
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+.demo.playing .demo-tab[aria-selected='true'] .demo-progress {
+  opacity: 0.7;
+}
+
+/* ---- 舞台：画布按设计尺寸排版，整体等比缩放到容器宽度 ----
+   缩放比例 = 容器宽 / 设计宽，用 tan(atan2(长度, 长度)) 在 CSS 里得到这个比值；player.ts 再算一遍写进 --s 兜底。 */
+.demo-stage {
+  container: demo / inline-size;
+}
+.demo-viewport {
+  --w: 1100px;
+  --h: 640px;
+  position: relative;
+  width: min(100%, var(--w));
+  aspect-ratio: 1100 / 640;
+  margin-inline: auto;
+}
+.demo-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w);
+  height: var(--h);
+  transform-origin: 0 0;
+  transform: scale(var(--s, min(1, tan(atan2(100cqw, var(--w))))));
+}
+.demo-canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* ---- Web UI 外壳 ---- */
+.demo .app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+.demo .app-titlebar {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 38px;
+  padding-inline: 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.demo .app-lights {
+  display: flex;
+  gap: 8px;
+}
+.demo .app-lights i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+.demo .app-url {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 320px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+.demo .app-statusbar {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 4px 28px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.demo .app-island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  translate: -50% 0;
+  width: 96px;
+  height: 28px;
+  border-radius: 14px;
+  background: #000;
+}
+.demo .app-signal {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.demo .app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.demo .app-sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.demo .app-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 宽屏外壳和手机外壳二选一。手机外壳：机身边框、底部的横条 */
+.demo .app:not([data-variant='phone']) .m-only {
+  display: none;
+}
+.demo .app[data-variant='phone'] .d-only {
+  display: none;
+}
+.demo .app[data-variant='phone'] {
+  border: 10px solid #1c1c1e;
+  border-radius: 52px;
+  box-shadow:
+    0 0 0 1px #3a3a3c,
+    var(--shadow);
+}
+.demo .app[data-variant='phone']::after {
+  content: '';
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  translate: -50% 0;
+  width: 120px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--fg);
+  opacity: 0.6;
+}
+.demo .app[data-variant='phone'] :is(.chat-col, .composer) {
+  padding-inline: 1rem;
+}
+
+/* ---- 左栏 ---- */
+.demo .sb-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding-inline: 8px;
+  border-radius: 8px;
+}
+.demo .pill {
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* 叠放的几种样子占同一格，按时间轮流显示 */
+.demo .stack {
+  display: inline-grid;
+  align-items: center;
+}
+.demo .stack > * {
+  grid-area: 1 / 1;
+}
+
+/* ---- 顶栏的视图切换 ---- */
+.demo .seg {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  font-size: 13px;
+  color: var(--fg-muted);
+}
+.demo .seg-item {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+.demo .seg-item:has(> .seg-on:not([hidden])) {
+  color: var(--fg);
+}
+.demo .seg-on {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 8px;
+  background: var(--bg-muted);
+}
+
+/* ---- 对话：内容从上往下排，超出时贴着底部、顶上的被裁掉（像一直滚到底）。
+   用 column-reverse：唯一的子元素从底边排起，高出来的部分溢出到顶上 ---- */
+.demo .chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  min-height: 0;
+  overflow: hidden;
+}
+.demo .chat-col {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  min-height: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: 1rem 2rem;
+}
+.demo .tools {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.demo .tool {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding-block: 2px;
+  font-size: 14px;
+  color: var(--fg-subtle);
+}
+.demo .reply {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--fg);
+}
+.demo .code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--bg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+.demo .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding-inline: 14px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* ---- 输入框 ---- */
+.demo .composer {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: 0.5rem 2rem 1.25rem;
+}
+.demo .composer-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--bg);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.demo .composer-box[data-focus] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.demo .composer-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px;
+  font-size: 15px;
+  line-height: 24px;
+}
+/* 占位文字放不下时截断，不换行（光标在它前面，留出光标的宽度） */
+.demo .composer-input .stack {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: calc(100% - 4px);
+  vertical-align: top;
+}
+.demo .caret {
+  display: none;
+  width: 1.5px;
+  height: 18px;
+  margin-inline: 1px;
+  vertical-align: -3px;
+  background: var(--fg);
+}
+.demo .composer-box[data-focus] .caret {
+  display: inline-block;
+  animation: demo-blink 1s step-end infinite;
+}
+.demo .btn-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+}
+.demo .send {
+  opacity: 0.5;
+}
+.demo .send[data-ready] {
+  opacity: 1;
+}
+.demo .opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+/* ---- 改动视图 ---- */
+.demo .changes {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 1.25rem 1.5rem;
+}
+.demo .file-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+}
+.demo .file-row:first-child {
+  border-top: 0;
+}
+.demo .diff {
+  overflow: hidden;
+  padding-block: 4px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.demo .diff-row {
+  display: grid;
+  grid-template-columns: 40px 40px 1fr;
+  color: var(--fg);
+}
+.demo .diff-row > span:not(:last-child) {
+  padding-right: 10px;
+  text-align: right;
+  color: var(--fg-subtle);
+}
+.demo .diff-row.ins {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+}
+.demo .diff-row.del {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+}
+
+/* ---- 审批场景：浏览器窗口在左，手机压在右边 ---- */
+.demo .approvals-desk {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 820px;
+}
+.demo .phone-wrap {
+  position: absolute;
+  top: 28px;
+  right: 12px;
+  width: 300px;
+  height: 592px;
+}
+.demo .phone {
+  position: relative;
+  width: 375px;
+  height: 740px;
+  transform: scale(0.8);
+  transform-origin: 0 0;
+}
+.demo .phone-wrap[data-away] {
+  visibility: hidden;
+}
+.demo .push {
+  position: absolute;
+  top: 60px;
+  inset-inline: 18px;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.25);
+  text-align: left;
+}
+
+/* ---- 终端 ---- */
+.demo .shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+.demo .shell-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 38px;
+  padding-inline: 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+.demo .shell-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  min-height: 0;
+  overflow: hidden;
+}
+.demo .shell-lines {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 22px 26px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--fg);
+}
+.demo .shell-lines p {
+  overflow-wrap: anywhere;
+}
+.demo .shell-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  background: var(--fg-muted);
+  animation: demo-blink 1s step-end infinite;
+}
+
+/* ---- 光标和按下的效果 ---- */
+.demo .cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  margin: -3px 0 0 -5px;
+  pointer-events: none;
+  will-change: transform;
+}
+.demo .cursor svg {
+  display: block;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3));
+  transform-origin: 5px 3px;
+  transition: transform 0.1s;
+}
+.demo .cursor[data-pressed] svg {
+  transform: scale(0.82);
+}
+.demo:not(.playing) .cursor {
+  display: none;
+}
+.demo.playing [data-target] {
+  transition:
+    transform 0.15s,
+    filter 0.15s,
+    box-shadow 0.2s;
+}
+.demo.playing [data-target][data-pressed]:not(.composer-box) {
+  transform: scale(0.95);
+  filter: brightness(0.92);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* ---- 出现的动画 ---- */
+@keyframes demo-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes demo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+}
+@keyframes demo-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.96);
+  }
+}
+@keyframes demo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes demo-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes demo-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.demo.playing [data-win]:not([hidden], .fx-none) {
+  animation: demo-in 0.3s ease-out both;
+}
+.demo.playing .fx-drop:not([hidden]) {
+  animation: demo-drop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.demo.playing .phone-wrap:not([data-away]) {
+  animation: demo-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.demo .spin {
+  animation: demo-spin 0.8s linear infinite;
+}
+.demo .pulse {
+  animation: demo-pulse 1.4s ease-in-out infinite;
+}
+/* 流式输出末尾的光标，和 Web UI 的 .stream-caret 一样 */
+.demo [data-typing]::after {
+  content: '▍';
+  margin-left: 1px;
+  color: var(--accent-text);
+  animation: demo-blink 1s step-end infinite;
+}
+.demo .typed[data-typing]::after {
+  content: none;
+}
+
+/* ---- 窄屏：画布换成手机，每个场景都只剩手机里的样子 ---- */
+@container demo (width < 640px) {
+  .demo-viewport {
+    --w: 375px;
+    --h: 740px;
+    aspect-ratio: 375 / 740;
+  }
+  .demo .app[data-variant='auto'] .d-only {
+    display: none;
+  }
+  .demo .app[data-variant='auto'] .m-only {
+    display: flex;
+  }
+  .demo .app[data-variant='auto'] {
+    border: 10px solid #1c1c1e;
+    border-radius: 52px;
+    box-shadow:
+      0 0 0 1px #3a3a3c,
+      var(--shadow);
+  }
+  .demo .app[data-variant='auto'] :is(.chat-col, .composer, .changes) {
+    padding-inline: 1rem;
+  }
+  .demo .only-wide,
+  .demo .cursor {
+    display: none;
+  }
+  .demo .phone-wrap {
+    position: static;
+    width: 100%;
+    height: 100%;
+  }
+  .demo .phone {
+    transform: none;
+  }
+  .demo .phone-wrap[data-away] {
+    visibility: visible;
+  }
+  .demo.playing .phone-wrap:not([data-away]) {
+    animation: none;
+  }
+  .demo .shell-lines {
+    padding: 16px;
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo *,
+  .demo *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,54 @@
+---
+// 首屏的产品演示：照着 Web UI 画出来的界面，按脚本播放（光标点击、打字、工具调用一条条出现、回复逐字流出）。
+// 四个场景用标签切换，默认自动轮播。界面是静态 HTML，播放由 player.ts 驱动；没有 JS 或减少动效时显示每个场景的终态。
+// 设计尺寸见 demo.css：宽屏是 1100×640 的浏览器窗口，窄屏换成 375×740 的手机，整体按容器宽度等比缩放。
+import { dicts, type Lang } from '../../i18n'
+import Approvals from './scenes/Approvals.astro'
+import Changes from './scenes/Changes.astro'
+import Cli from './scenes/Cli.astro'
+import Sessions from './scenes/Sessions.astro'
+import './demo.css'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const d = dicts[lang].demo
+const scenes = [
+  { key: 'sessions', Scene: Sessions },
+  { key: 'approvals', Scene: Approvals },
+  { key: 'changes', Scene: Changes },
+  { key: 'cli', Scene: Cli },
+] as const
+const ids = (key: string) => ({ id: `demo-panel-${key}`, tab: `demo-tab-${key}` })
+---
+
+<div class="demo" data-demo>
+  <div role="tablist" aria-label={d.label} class="mb-4 flex flex-wrap justify-center gap-1">
+    {
+      scenes.map(({ key }, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={ids(key).tab}
+          aria-controls={ids(key).id}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          class="demo-tab"
+        >
+          {d.tabs[key]}
+          <span class="demo-progress" aria-hidden="true" />
+        </button>
+      ))
+    }
+  </div>
+  <div class="demo-stage" data-stage>
+    <div class="demo-viewport" data-viewport>
+      {scenes.map(({ key, Scene }, i) => <Scene lang={lang} {...ids(key)} hidden={i !== 0} />)}
+    </div>
+  </div>
+</div>
+
+<script>
+  import './player'
+</script>

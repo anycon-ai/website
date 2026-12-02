@@ -20,6 +20,115 @@ export const en = {
     status: 'v0.4 · Apache-2.0 · Claude Code, Codex, Antigravity, and ACP agents supported',
     whatsNew: 'What’s new',
   },
+  // 首屏的产品演示。界面上的固定文字照抄 Web UI 的英文文案；agent 给的文字（工具标题、权限选项、模式名）在 Web UI 里
+  // 也不翻译。反引号包住的是行内代码，**…** 是粗体。
+  demo: {
+    label: 'Anycon in action',
+    tabs: { sessions: 'Sessions', approvals: 'Approvals', changes: 'Changes', cli: 'CLI' },
+    // 给读屏软件的场景说明：动画本身对读屏隐藏
+    summaries: {
+      sessions:
+        'In the Web UI, you ask the agent on your mac-mini to add rate limiting to an API. The session starts in its own git worktree; the agent reads the code, edits four files, runs the tests, and reports back.',
+      approvals:
+        'The agent asks to run a command. The request shows up in the browser and as a notification on your phone. You allow it from the phone, and the session continues on both screens.',
+      changes:
+        'The Changes view shows what the session changed against main, with a diff for each file. Ask agent to commit sends the agent a commit request, and the branch ends up one commit ahead.',
+      cli: 'From a terminal on another computer, the anycon CLI starts a session in the data-pipeline project and streams the tool calls and the answer.',
+    },
+    ui: {
+      inbox: 'Inbox',
+      todos: 'To-dos',
+      chat: 'Chat',
+      changes: 'Changes',
+      preview: 'Preview',
+      running: 'Running',
+      idle: 'Idle',
+      needsApproval: 'Needs approval',
+      online: 'Online',
+      newSession: 'New session',
+      heading: 'What should we do in api-gateway?',
+      placeholder: 'Message the agent…',
+      placeholderProject: 'What should the agent do in api-gateway?',
+      more: 'More',
+      notify: 'Notify when done',
+      thought: 'Thought for 2 s',
+      waiting: 'Waiting',
+      cwd: 'in',
+      details: 'Details',
+      note: 'Optional note for the agent (used with options that accept one)',
+      record: 'Record as a rule',
+      approvalBanner: 'Waiting for approval: Run command',
+      review: 'Review',
+      notPushed: 'Not pushed yet',
+      syncBase: 'Sync base',
+      commit: 'Ask agent to commit',
+      createPr: 'Create PR',
+      againstMain: 'Against main',
+      uncommittedView: 'Uncommitted',
+      modified: 'Modified',
+      untracked: 'Untracked',
+      added: 'Added',
+      uncommitted: '4 uncommitted',
+      ahead: '1 ahead',
+      now: 'now',
+    },
+    // 侧栏里各项目已有的会话
+    sidebar: {
+      billing: 'The unit tests fail on main. Find out why and fix it.',
+      pipeline: 'Which jobs run every night, and in what order?',
+      storefront: 'Start the dev server in the background',
+      docs: 'Tighten the wording of the getting-started guide',
+    },
+    sessions: {
+      prompt: 'Add per-key rate limiting to POST /orders: 10 requests a minute.',
+      // 分支名由 daemon 从提示词里前四个英文单词生成
+      branch: 'anycon/add-per-key-rate',
+      started: 'Started in worktree anycon/add-per-key-rate (based on main)',
+      read: 'Read src/server.js',
+      search: 'Search “rateLimit” → 0 results',
+      test: 'Run the test suite',
+      reply:
+        'Added per-key rate limiting to `POST /orders`: 10 requests in any 60 seconds. The 11th gets `429` with a `Retry-After` header, and other keys are not affected. All 15 tests pass, 11 of them new. Nothing is committed yet; the changes are in the worktree on `anycon/add-per-key-rate`.',
+      footer: 'Took 2m 21s · 4 files changed · claude-opus-5-5',
+    },
+    approvals: {
+      branch: 'anycon/the-unit-tests-fail',
+      started: 'Started in worktree anycon/the-unit-tests-fail (based on main)',
+      list: 'List files and recent commit changes',
+      inspect: 'Show last commit, sources, and run tests',
+      cwd: '/Users/robin/anycon/billing-service/.anycon/worktrees/the-unit-tests-fail',
+      // Web Push 通知：标题是「<会话标题> is waiting for your approval」，正文是节点名
+      pushTitle: 'The unit tests fail on main. Find out why and fix it. is waiting for your approval',
+      pushBody: 'On mac-mini',
+      resolvedHere: 'Run command — Allowed by you (Allow)',
+      resolvedElsewhere: 'Run command — Allowed by iPhone (Allow)',
+      read: 'Read billing/invoices.py',
+      rerun: 'Run the tests again',
+      reply:
+        'Found it: `invoice_total()` rounded every line before adding them up, so some totals were off by a cent. It now rounds once, at the end. All 24 tests pass.',
+      footer: 'Took 1m 48s · 1 file changed · claude-opus-5-5',
+    },
+    changes: {
+      // 「让 agent 提交」按钮发给 agent 的消息，和 Web UI 的 git.messages.commit 一致
+      commitPrompt: 'Commit the current changes to branch anycon/add-per-key-rate. Write a commit message that summarizes what changed.',
+      commitTool: 'Commit the changes',
+      reply: 'Committed as `a1c9e42` on `anycon/add-per-key-rate`: “Add per-key rate limiting to POST /orders”.',
+      footer: 'Took 14s · claude-opus-5-5',
+    },
+    cli: {
+      prompt: 'Which jobs run every night, and in what order? Keep it short.',
+      branch: 'anycon/which-jobs-run-every',
+      // CLI 原样打印 agent 的 Markdown
+      answer: [
+        'Two jobs run every night, in this order:',
+        '',
+        '1. **`jobs/load_orders.py`** at 01:00. It loads yesterday’s orders from `exports/orders-YYYY-MM-DD.csv` into the warehouse.',
+        '2. **`jobs/daily_sales.py`** at 02:30. It builds the daily sales table from the loaded orders.',
+        '',
+        'Nothing in the code makes the sales job wait for the load to finish; the order depends only on the 90-minute gap between their start times.',
+      ],
+    },
+  },
   diagram: {
     machine: 'your machine',
     hub: 'hub',

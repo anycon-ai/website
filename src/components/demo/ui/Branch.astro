@@ -1,0 +1,16 @@
+---
+// 分支 chip：⑂ 分支 ← base，后面的 slot 放「N 个未提交」「领先 N」。
+import Icon from './Icon.astro'
+
+interface Props {
+  branch: string
+}
+const { branch } = Astro.props
+---
+
+<span class="inline-flex max-w-full items-center gap-1.5 rounded-full bg-bg-muted px-2.5 py-1 font-mono text-xs text-fg-muted">
+  <Icon name="git-branch" class="size-3.5" />
+  <span class="truncate">{branch}</span>
+  <span class="shrink-0 text-fg-subtle">← main</span>
+  <slot />
+</span>

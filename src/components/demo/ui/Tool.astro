@@ -1,0 +1,35 @@
+---
+// 一行工具调用：说明或路径，改文件时带 +N −M，运行中转圈。和 Web UI 一样默认折叠，只露一行灰字。
+import type { Attrs } from '../timeline'
+import Icon from './Icon.astro'
+
+interface Props {
+  label: string
+  // 路径、命令用等宽字，agent 写的说明用正文字体
+  mono?: boolean
+  stats?: [number, number]
+  // 转圈的时间窗
+  spin?: Attrs
+  attrs?: Attrs
+}
+const { label, mono = false, stats, spin, attrs } = Astro.props
+---
+
+<div class="tool" {...attrs}>
+  <span class:list={['truncate', mono && 'font-mono text-[0.8125rem]']}>{label}</span>
+  {
+    stats && (
+      <span class="shrink-0 font-mono text-xs">
+        <span class="text-success">+{stats[0]}</span> <span class="text-danger">−{stats[1]}</span>
+      </span>
+    )
+  }
+  {
+    spin && (
+      <span class="fx-none flex" {...spin}>
+        <Icon name="loader-circle" class="spin size-3.5" />
+      </span>
+    )
+  }
+  <Icon name="chevron-right" class="size-3.5" />
+</div>
