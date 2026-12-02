@@ -68,6 +68,9 @@ export const zh: Dict = {
       uncommitted: '4 个未提交',
       ahead: '领先 1',
       now: '现在',
+      // 左栏底部的 Twin 入口：名字和它现在的状态，照抄 Web UI
+      twin: 'Twin',
+      twinStatus: '处理中 0 项 · 等你 0 项 · 开着',
     },
     sidebar: {
       billing: '主分支上的单元测试挂了，查一下原因并修好。',

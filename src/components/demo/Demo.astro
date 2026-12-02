@@ -1,6 +1,6 @@
 ---
 // 首屏的产品演示：照着 Web UI 画出来的界面，按脚本播放（光标点击、打字、工具调用一条条出现、回复逐字流出）。
-// 四个场景用标签切换，默认自动轮播。界面是静态 HTML，播放由 player.ts 驱动；没有 JS 或减少动效时显示每个场景的终态。
+// 四个场景用标签切换，默认自动轮播。界面固定用暗色的 token（.ui-dark），不跟随系统；标签在界面外面，跟着页面走。界面是静态 HTML，播放由 player.ts 驱动；没有 JS 或减少动效时显示每个场景的终态。
 // 设计尺寸见 demo.css：宽屏是 1100×640 的浏览器窗口，窄屏换成 375×740 的手机，整体按容器宽度等比缩放。
 import { dicts, type Lang } from '../../i18n'
 import Approvals from './scenes/Approvals.astro'
@@ -43,7 +43,7 @@ const ids = (key: string) => ({ id: `demo-panel-${key}`, tab: `demo-tab-${key}` 
     }
   </div>
   <div class="demo-stage" data-stage>
-    <div class="demo-viewport" data-viewport>
+    <div class="demo-viewport ui-dark" data-viewport>
       {scenes.map(({ key, Scene }, i) => <Scene lang={lang} {...ids(key)} hidden={i !== 0} />)}
     </div>
   </div>

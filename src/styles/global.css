@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* 设计 token 沿用主仓库 web/src/index.css，暗色跟随系统。 */
+/* 设计 token 沿用主仓库 web/src/index.css，暗色跟随系统（暗色的值在下面的 ui-dark 里）。 */
 :root {
   --bg: #ffffff;
   --bg-subtle: #f7f7f9;
@@ -28,33 +28,37 @@
   --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.06);
   color-scheme: light;
 }
+/* 暗色的一套 token 只写一遍：系统是暗色时整页用，首屏的产品演示不管系统明暗都用（Demo.astro 里的 .ui-dark）。 */
+@utility ui-dark {
+  --bg: #121314;
+  --bg-subtle: #191a1b;
+  --bg-muted: #242526;
+  --bg-hover: #2b2c2d;
+  --surface: #202122;
+  --border: #2a2b2c;
+  --border-strong: #333536;
+  --fg: #bfbfbf;
+  --fg-muted: #8c8c8c;
+  --fg-subtle: #777879;
+  --accent: #297aa0;
+  --accent-hover: #2b7da3;
+  --accent-fg: #ffffff;
+  --accent-text: #48a0c7;
+  --accent-subtle: #1f323b;
+  --success: #73c991;
+  --success-subtle: #1d2b21;
+  --warning: #e5ba7d;
+  --warning-subtle: #352a05;
+  --danger: #f48771;
+  --danger-subtle: #3a1d1d;
+  --info: #57a3f8;
+  --info-subtle: #1e3a47;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121314;
-    --bg-subtle: #191a1b;
-    --bg-muted: #242526;
-    --bg-hover: #2b2c2d;
-    --surface: #202122;
-    --border: #2a2b2c;
-    --border-strong: #333536;
-    --fg: #bfbfbf;
-    --fg-muted: #8c8c8c;
-    --fg-subtle: #777879;
-    --accent: #297aa0;
-    --accent-hover: #2b7da3;
-    --accent-fg: #ffffff;
-    --accent-text: #48a0c7;
-    --accent-subtle: #1f323b;
-    --success: #73c991;
-    --success-subtle: #1d2b21;
-    --warning: #e5ba7d;
-    --warning-subtle: #352a05;
-    --danger: #f48771;
-    --danger-subtle: #3a1d1d;
-    --info: #57a3f8;
-    --info-subtle: #1e3a47;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
-    color-scheme: dark;
+    @apply ui-dark;
   }
 }
 

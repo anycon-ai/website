@@ -71,6 +71,9 @@ export const en = {
       uncommitted: '4 uncommitted',
       ahead: '1 ahead',
       now: 'now',
+      // 左栏底部的 Twin 入口：名字和它现在的状态，照抄 Web UI
+      twin: 'Twin',
+      twinStatus: '0 working · 0 waiting for you · On',
     },
     // 侧栏里各项目已有的会话
     sidebar: {
