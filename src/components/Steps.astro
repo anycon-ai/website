@@ -1,5 +1,7 @@
 ---
 // 编号的步骤列表：标题、说明，可选一段命令。公共 hub 和自建两节共用。
+// 列宽用 minmax(0, 1fr)、内容列加 min-w-0：不然网格按命令的整行宽度撑开，窄屏上整页被撑宽，
+// 命令块里 pre 的横向滚动就不起作用。
 import Code from './Code.astro'
 
 interface Props {
@@ -11,9 +13,9 @@ const { steps } = Astro.props
 <ol class="mt-8 space-y-8">
   {
     steps.map((s, i) => (
-      <li class="grid gap-3 md:grid-cols-[2.5rem_1fr]">
+      <li class="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-[2.5rem_minmax(0,1fr)]">
         <div class="flex h-8 w-8 items-center justify-center rounded-full bg-accent-subtle text-sm font-semibold text-accent-text">{i + 1}</div>
-        <div>
+        <div class="min-w-0">
           <h3 class="font-semibold">{s.title}</h3>
           <p class="mt-1 text-sm text-fg-muted">{s.body}</p>
           {s.code !== null && (
