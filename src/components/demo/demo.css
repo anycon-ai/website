@@ -1,4 +1,5 @@
-/* 首屏演示的样式。全部挂在 .demo 下面，不影响页面别的部分。颜色只用 global.css 里的 token。 */
+/* 首屏演示的样式。全部挂在 .demo 下面，不影响页面别的部分。颜色只用 global.css 里的 token；
+   演示的界面（.demo-viewport 里面）固定是暗色的那一套，由 Demo.astro 挂的 .ui-dark 给。 */
 
 /* ---- 标签：选中的那个底下有一条播放进度 ---- */
 .demo-tab {
