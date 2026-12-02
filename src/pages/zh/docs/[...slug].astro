@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro'
+import DocPage from '../../../components/DocPage.astro'
+import { docsByLang, docStaticPaths, toDocSlug } from '../../../docs/load'
+import { dicts, docPage } from '../../../i18n'
+
+export function getStaticPaths() {
+  return docStaticPaths()
+}
+const slug = toDocSlug(Astro.params.slug)
+const docs = await docsByLang('zh')
+const entry = docs.get(slug)
+if (!entry) throw new Error(`docs: zh/${slug} not found`)
+---
+
+<Base lang="zh" page={docPage(slug)} title={`${entry.data.title} · ${dicts.zh.docs.titleSuffix}`} description={entry.data.description} wide>
+  <DocPage lang="zh" slug={slug} docs={docs} />
+</Base>

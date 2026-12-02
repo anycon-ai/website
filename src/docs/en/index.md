@@ -1,0 +1,124 @@
+---
+title: Getting started
+description: Go from nothing to your first Anycon session in about ten minutes, using the public hub at hub.anycon.ai.
+---
+
+Anycon keeps your coding agents working when you leave your desk. The agents run on your own machine. You watch them, approve what they ask for, and hand out the next task from a browser on any device, your phone included.
+
+This page takes you from nothing to your first session. It uses the public hub at [hub.anycon.ai](https://hub.anycon.ai), which is the quickest way to try Anycon. If you would rather run everything yourself, read [Run your own hub](/docs/self-host) first, then come back to step 2.
+
+## Before you start
+
+You need three things:
+
+- **A machine to run your agents.** macOS, Linux, or Windows. Pick the one that has your code, your tools, and your credentials: a Mac mini at home, a workstation, a server. It has to be on and online whenever you want to reach your agents.
+- **A coding agent on that machine**, installed and signed in. For example [Claude Code](https://claude.com/product/claude-code) or [Codex CLI](https://developers.openai.com/codex/cli). Anycon doesn't ship an agent. It runs the ones you already use, with your own subscription. See [Agents](/docs/agents) for the full list.
+- **A browser.** Any modern browser works, on a laptop or a phone. There is nothing to install on the phone.
+
+You don't need a public IP address, a VPN, or port forwarding. [How Anycon works](/docs/how-it-works) explains why.
+
+## 1. Create an account on the hub
+
+Open [hub.anycon.ai](https://hub.anycon.ai) and enter your email address. The hub emails you a 6-digit code. Enter it, and your first sign-in creates your account.
+
+Because you have no machine connected yet, the hub opens a setup page. It shows the commands from the next three steps, already filled in with the hub's address, and a field for the pairing code. Keep this tab open.
+
+The free plan on the public hub has one node (a machine running the Anycon daemon) per account.
+
+## 2. Install anycon
+
+On the machine that runs your agents, install the `anycon` binary. It is both the background service (the **daemon**) and the command-line tool.
+
+| Platform | Command |
+| --- | --- |
+| macOS (Homebrew) | `brew install anycon-ai/tap/anycon` |
+| macOS, Linux | `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh \| sh` |
+| Windows (PowerShell) | `irm https://github.com/anycon-ai/anycon/releases/latest/download/install.ps1 \| iex` |
+
+Check that it is on your `PATH`:
+
+```bash
+anycon version
+```
+
+If the command is not found, open a new terminal. [Install the daemon](/docs/install) covers supported platforms, install locations, and building from source.
+
+## 3. Connect it to the hub
+
+```bash
+anycon init --hub https://hub.anycon.ai --workspace ~/anycon --name mac-mini --yes
+```
+
+- `--hub` is the hub this machine connects to.
+- `--workspace` is the folder your projects live in. Every folder inside it is a project you can work in from the browser. Anycon creates it if it doesn't exist.
+- `--name` is how this machine appears in the Web UI. Use something you will recognize on a small screen.
+- `--yes` accepts the defaults without asking questions.
+
+## 4. Start the daemon
+
+```bash
+anycon service install
+```
+
+This starts the daemon in the background now and every time you log in. On macOS it is a launchd agent, on Linux a systemd user service, and on Windows a scheduled task. None of them need administrator rights.
+
+If you only want to try Anycon for a few minutes, run `anycon daemon` in a separate terminal instead. It stops when you close that terminal.
+
+## 5. Pair your browser
+
+```bash
+anycon pair
+```
+
+The command prints a 16-character pairing code such as `7K3P-Q2MX-4FWD-H8RT` and a pairing link, then waits up to five minutes. Back in the browser, type the code into **Pairing code** and press **Pair**.
+
+You should see the connection diagram light up as the browser and your machine connect. The hub then asks two optional questions before it opens the node:
+
+- **Set a node password?** We recommend it. With a node password you can unlock this machine from a new phone or a borrowed laptop, even when none of your paired devices is at hand.
+- **Turn on notifications?** The browser can tell you when a session needs your approval or has finished, even with the tab closed.
+
+You can change both later. The pairing code is generated on your machine and never sent to the hub. [Pair browsers and phones](/docs/devices) explains the other ways to add a device.
+
+## 6. Start your first session
+
+Open the node. The projects you see are the folders in `~/anycon`. If the folder is empty, choose **New project** to create an empty project or clone a Git repository.
+
+Open a project, choose **New session**, pick an agent, and describe the task, for example *run the tests and fix whatever fails*. The agent's reply streams in as it works.
+
+When the agent wants to run a command or edit a file, a permission request appears as a card. Read what it wants to do and pick one of the answers the agent offers, such as allowing it once or denying it. The same card shows up on every paired device, so you can answer it on whichever one is in your hand.
+
+[Sessions and approvals](/docs/sessions) explains models, permission modes, attachments, and what happens when you close the tab.
+
+## 7. Add your phone
+
+On your phone, open [hub.anycon.ai](https://hub.anycon.ai). On an iPhone or iPad, first tap Share, then Add to Home Screen, and open Anycon from the new icon: on iOS, only web apps on the home screen get push notifications.
+
+Sign in with the same email. Your account already has a node, so Anycon offers to unlock it. The easiest way is **Approve on a paired device**: the browser you paired in step 5 shows a request, you approve it there, and you type the 6-digit code it shows into the phone. If you set a node password, you can use it instead.
+
+If you are at the machine, you can also pair the phone by scanning a QR code with its camera. The link opens in the phone's browser.
+
+```bash
+anycon pair --qr
+```
+
+[Pair browsers and phones](/docs/devices) covers every way to add a device.
+
+## Check that everything is healthy
+
+On the machine that runs your agents:
+
+```bash
+anycon doctor
+anycon agents
+```
+
+`anycon doctor` checks the daemon, the connection to the hub, and the agent CLIs. `anycon agents` lists the agents the daemon found. If an agent you expect is missing, see [Agents](/docs/agents). For anything else, see [Troubleshooting](/docs/troubleshooting).
+
+## Where to next
+
+- [How Anycon works](/docs/how-it-works): the daemon, the hub, devices, and what is encrypted.
+- [Pair browsers and phones](/docs/devices): QR codes, node passwords, and approving a new device from one you already have.
+- [Worktrees and changes](/docs/worktrees): let several agents work on one repository, each on its own branch.
+- [Inbox and to-dos](/docs/inbox-todos): clear what waits for you without opening each session.
+- [Run your own hub](/docs/self-host): move off the public hub when you are ready.
+- [Privacy and security](/docs/privacy): what the hub sees, who you trust, and when to self-host.

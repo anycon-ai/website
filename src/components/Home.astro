@@ -93,6 +93,7 @@ if (whyVisuals.length !== t.why.items.length) throw new Error('why.items 和画�
     <Steps steps={t.tryPublic.steps} />
     <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
       <a href={links.hub} class="rounded-md bg-accent px-5 py-2.5 font-medium text-accent-fg hover:bg-accent-hover">{t.tryPublic.open} →</a>
+      <a href={pagePath(lang, 'docs')} class="rounded-md border border-border-strong px-5 py-2.5 font-medium hover:bg-bg-subtle">{t.tryPublic.guide}</a>
       <p class="max-w-2xl text-sm text-fg-subtle">
         {t.tryPublic.plan}<br />
         {t.tryPublic.agree[0]}<a href={pagePath(lang, 'terms')} class="text-accent-text hover:underline">{t.tryPublic.terms}</a>{t.tryPublic.agree[1]}<a
@@ -109,7 +110,7 @@ if (whyVisuals.length !== t.why.items.length) throw new Error('why.items 和画�
     <h2 class="text-2xl font-semibold tracking-tight">{t.quickstart.heading}</h2>
     <p class="mt-3 max-w-3xl text-fg-muted">{t.quickstart.lead}</p>
     <Steps steps={t.quickstart.steps} />
-    <p class="mt-8 text-sm"><a href={links.deploy} class="text-accent-text hover:underline">{t.quickstart.docsLink} →</a></p>
+    <p class="mt-8 text-sm"><a href={pagePath(lang, 'docs/self-host')} class="text-accent-text hover:underline">{t.quickstart.docsLink} →</a></p>
   </div>
 </section>
 

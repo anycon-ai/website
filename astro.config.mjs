@@ -7,6 +7,8 @@ export default defineConfig({
   site: 'https://anycon.ai',
   output: 'static',
   trailingSlash: 'ignore',
+  // 代码块不做高亮，和首页的 Code 组件一致；样式在 DocPage 里
+  markdown: { syntaxHighlight: false },
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'zh'],
