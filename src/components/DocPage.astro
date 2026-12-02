@@ -219,6 +219,9 @@ const group = docsNav.find((g) => (g.pages as readonly DocSlug[]).includes(slug)
     color: var(--fg);
     font-family: var(--font-mono);
     font-size: 0.875em;
+    /* 长路径、长 URL 在窄屏上放不下时断行，不然会把整页撑宽。用 break-word 而不是 anywhere：
+       不影响最小宽度的计算，表格里的列不会被压窄，表格照旧横向滚动 */
+    overflow-wrap: break-word;
   }
   .doc :global(pre) {
     overflow-x: auto;
