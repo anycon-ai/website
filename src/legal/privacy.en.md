@@ -1,5 +1,5 @@
 ---
-updated: '2026-12-01'
+updated: '2026-12-03'
 ---
 
 This policy explains what personal data the public Anycon hub at **hub.anycon.ai** (the "Service") and this website (**anycon.ai**) handle, why, and for how long. It also covers the Anycon daemon's update check to anycon.ai.
@@ -61,7 +61,7 @@ anycon.ai is a static website. Its pages set no cookies and run no analytics scr
 
 This section applies to everyone who runs the Anycon daemon, whichever hub it connects to.
 
-By default, the daemon requests `https://anycon.ai/releases.json` about once every 24 hours to learn whether a newer release exists. The request carries no account, device, or installation identifier. Its user agent is `anycon/<version> (<os>; <arch>)`. If a newer release exists, the daemon shows a notice. It does not download or install anything. The CLI and SDK make no such request.
+By default, the daemon requests `https://anycon.ai/releases.json` about once every 24 hours to learn whether a newer release exists. The request carries no account, device, or installation identifier. Its user agent is `anycon/<version> (<os>; <arch>)`. If a newer release exists, the daemon shows a notice. Apart from installing updates to Anycon itself, the daemon does not download anything from third parties on its own. Updates are downloaded from GitHub, only when you turn on automatic installation or ask for an update, and GitHub sees the request's IP address, time, and requested version. The SDK makes no such request. The CLI makes one only when you run `anycon update` while the daemon is not running.
 
 anycon.ai is delivered through Cloudflare, so Cloudflare and our server see each request's IP address, time, and user agent. Our server keeps these requests in a dedicated access log for up to 30 days and uses them for one purpose: once a day, it counts how many daemons checked in, grouped by country, version, and platform. The country is derived from the IP address with an offline GeoIP database on our server. After that, only the counts are kept, and they contain no IP addresses.
 

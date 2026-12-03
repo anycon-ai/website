@@ -109,15 +109,24 @@ curl https://hub.example.com/healthz
 
 ### 3. 升级每个节点
 
-在每台机器上，按当初安装的方式升级，然后重启 daemon，让它换上新版本：
+用安装脚本装的节点，daemon 可以自己更新。在机器上运行下面的命令，或者在 Web UI 的节点设置里选**立即更新**：
 
 ```bash
-brew upgrade anycon
+anycon update
+anycon doctor
+```
+
+daemon 等空闲时换上新版本，新版本启动不了就退回旧版本。见[安装 daemon](/zh/docs/install#升级)。
+
+用 Homebrew 装的、Windows 上的、从源码构建的节点，按当初安装的方式升级程序，然后重启 daemon，让它换上新版本：
+
+```bash
+brew upgrade anycon      # 或者在 Windows 上重新运行安装命令，或从源码重新构建
 anycon service restart
 anycon doctor
 ```
 
-没用 Homebrew 的话，把 `brew upgrade anycon` 换成重新运行[安装 daemon](/zh/docs/install)里的安装命令。
+打开了自动安装（`update.auto`）的节点，每日检查一发现新版本就会安装，可能早于你升级 hub。想保证顺序，连自建 hub 的节点就别开 `update.auto`，等 hub 升级完再运行 `anycon update`。
 
 ### 退回旧版本
 

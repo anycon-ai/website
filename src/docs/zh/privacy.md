@@ -13,7 +13,7 @@ description: 哪些东西留在你的机器上，hub 看得到什么，用 Web U
 - 配对短码在 daemon 本地生成，不发给 hub。默认的 16 位短码即使面对恶意 hub 也扛得住离线穷举。
 - **dev server 预览**跑在单独的域名上，经自己的 Noise 隧道到 daemon。hub 看得到有一个预览开着、流量多大，看不到页面内容。预览的加载代码同样由 hub 下发，信任前提和 Web UI 一样。
 - **agent 经 Anycon 能做的事由护栏限制，不是隔离**。`anycon mcp`、清单、规则和 Twin 各自限制了 agent 能做什么（都不能批准权限请求），但有 shell 的 agent 绕得开其中大部分。
-- **daemon 每天检查一次更新，除非你关掉**。发给 `anycon.ai` 的请求里只有版本、系统和架构，没有账号、设备或节点的标识。
+- **daemon 每天检查一次更新，除非你关掉**。发给 `anycon.ai` 的请求里只有版本、系统和架构，没有账号、设备或节点的标识。安装更新时从 GitHub 下载；自动安装默认关闭。
 
 ## 选一种用法
 
@@ -77,7 +77,7 @@ dev server 预览经它自己的端到端加密隧道到你的机器，用的是
 
 ## 每天一次的更新检查
 
-daemon 每天向 `https://anycon.ai/releases.json` 问一次有没有新版本，有的话在 `anycon doctor` 和节点设置里提示。它从不下载或安装任何东西。
+daemon 每天向 `https://anycon.ai/releases.json` 问一次有没有新版本，有的话在 `anycon doctor` 和节点设置里提示。检查本身不下载任何东西；安装更新是另一步，见下文。
 
 请求里只有一个 `User-Agent`，带版本、系统和架构。anycon.ai 的服务器和它前面的网络服务商看得到请求的 IP 地址和时间。项目把这些请求记在访问日志里最多 30 天，用来按国家、版本和平台统计活跃的 daemon，之后只留计数。
 
@@ -88,6 +88,15 @@ anycon config set update.check false
 ```
 
 或者在 daemon 的环境里设 `ANYCON_UPDATE_CHECK=0`。已配对的设备不能远程把它重新打开。
+
+### 安装更新
+
+只有 macOS 和 Linux 上用安装脚本装的 daemon 会自己安装更新。自动安装默认关闭。下面几种情况 daemon 才会下载发布文件：打开了 `update.auto` 且检查发现了新版本；你在机器上运行 `anycon update`；已配对的设备选了**立即更新**（除非你在机器上把 `update.remote` 设成 `false`）。daemon 没在跑时，由 `anycon update` 自己下载。
+
+- 发布文件从 GitHub 下载。GitHub 和它的下载主机看得到请求的 IP 地址、时间和请求的版本。
+- 安装前，daemon 用编译进程序的信任根离线校验发布的构建来源证明，不联系 Sigstore 的透明日志，也不在线刷新信任根。校验信任的是 Anycon 仓库的发布工作流（以及能改它或推版本标签的人）、GitHub Actions 和 Sigstore 的 public-good 实例。
+- anycon.ai 被入侵的话，可以压住更新，或者报一个不存在的版本，让 daemon 去尝试下载。它没法让 daemon 安装校验不通过、或者不比当前版本新的东西。打开了 `update.auto` 时，它能让节点安装一个真实存在、校验通过且更新的正式版本。
+- 已配对的设备被入侵的话，在 `update.remote` 开着时，可以触发安装节点已经知道的最新正式版本。它改不了 `update.auto`、`update.remote` 和 `update.check`，这些只能在机器上改。另外，已配对的设备也能开会话，让 agent 以节点用户的身份执行命令。
 
 ## 报告安全问题
 

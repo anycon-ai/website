@@ -1,5 +1,5 @@
 ---
-updated: '2026-12-01'
+updated: '2026-12-03'
 ---
 
 本政策说明 Anycon 公共 hub **hub.anycon.ai**（下称「本服务」）和本网站 **anycon.ai** 处理哪些个人数据、为什么处理、保留多久。本政策也适用于 Anycon daemon 向 anycon.ai 发起的更新检查。
@@ -61,7 +61,7 @@ anycon.ai 是静态网站，它的页面不设置 cookie，不运行统计脚本
 
 本节适用于所有运行 Anycon daemon 的人，无论它连接哪个 hub。
 
-默认情况下，daemon 大约每 24 小时请求一次 `https://anycon.ai/releases.json`，以了解是否有新版本。请求不带任何账号、设备或安装标识，它的 user agent 是 `anycon/<version> (<os>; <arch>)`。如果有新版本，daemon 会显示一条提示，它不会下载或安装任何东西。CLI 和 SDK 不发这样的请求。
+默认情况下，daemon 大约每 24 小时请求一次 `https://anycon.ai/releases.json`，以了解是否有新版本。请求不带任何账号、设备或安装标识，它的 user agent 是 `anycon/<version> (<os>; <arch>)`。如果有新版本，daemon 会显示一条提示。除了安装 Anycon 自己的更新，daemon 不会自行从第三方下载任何东西。更新从 GitHub 下载，只在你打开了自动安装或要求更新时进行，GitHub 看得到请求的 IP 地址、时间和所请求的版本。SDK 不发这样的请求；CLI 只在 daemon 没有运行、你运行 `anycon update` 时发一次。
 
 anycon.ai 经由 Cloudflare 传送，所以 Cloudflare 和我们的服务器看得到每个请求的 IP 地址、时间和 user agent。我们的服务器把这些请求记在一份专用的访问日志里，最多保留 30 天，只用于一个目的：每天统计一次有多少 daemon 来检查过，按国家、版本和平台分组。国家由我们服务器上的离线 GeoIP 数据库根据 IP 地址得出。此后只保留这些计数，其中不含 IP 地址。
 

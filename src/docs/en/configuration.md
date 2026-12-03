@@ -18,6 +18,7 @@ Everything the daemon keeps is in one folder: `~/.anycon/` on macOS and Linux, `
 ├── peers.json           the devices paired with this node
 ├── logs/                the daemon's log, one file per day
 ├── update-check.json    the result of the last update check
+├── update-install.json  the progress of the last update the daemon installed
 ├── client/              keys for when this machine's CLI connects to a node
 └── daemon.sock          how the anycon command reaches the daemon
 ```
@@ -115,6 +116,8 @@ These are the settings you are most likely to change. Durations are written like
 | `preview.allow_ports` | `[]` | Ports you can preview even when no session opened them, such as `'[3000]'`. |
 | `notify.turn_finished` | `when_unwatched` | When to notify you that a turn finished: `always`, `when_unwatched`, or `never`. See [Notifications](/docs/notifications). |
 | `update.check` | `true` | The [daily update check](#the-daily-update-check). |
+| `update.auto` | `false` | Install a newer release by itself when the daily check finds one. Only for [installations that can update themselves](/docs/install#update). |
+| `update.remote` | `true` | Let paired devices start an update with **Update now** in the node's settings. |
 | `log.level` | `info` | How much the daemon logs: `error`, `warn`, `info`, `debug`, or `trace`. |
 | `log.retention_days` | `7` | How many days of logs to keep. Old files are removed when the daemon starts. Restart. |
 
@@ -134,11 +137,11 @@ The daemon reads these from its own environment, for example when you run `anyco
 
 ## The daily update check
 
-A few minutes after it starts, and then about once a day, the daemon asks `https://anycon.ai/releases.json` whether a newer release exists. If there is one, you see it in `anycon doctor`, under **Updates** in **Node settings → About**, and in the daemon's log. It never downloads or installs anything. [Install the daemon](/docs/install#update) explains how to update.
+A few minutes after it starts, and then about once a day, the daemon asks `https://anycon.ai/releases.json` whether a newer release exists. If there is one, you see it in `anycon doctor`, under **Updates** in **Node settings → About**, and in the daemon's log. The check only reports the new version. The daemon installs it by itself only if you turn on `update.auto`. [Install the daemon](/docs/install#update) explains how to update, and which installations can update themselves.
 
 The request carries only a `User-Agent` with the version, OS, and architecture, such as `anycon/0.4.6 (macos; aarch64)`. It carries no account, device, or node identifier and no session content. anycon.ai's server and the network provider in front of it see the request's IP address and time. The project keeps these requests in an access log for at most 30 days, uses them to count active daemons by country, version, and platform, and afterwards keeps only the counts.
 
-Only the daemon makes this request. The other `anycon` commands, `anycon mcp`, and the SDK never contact anycon.ai. If the check fails, nothing else is affected.
+Only the daemon makes this request on a schedule. `anycon update` makes the same request when you run it and the daemon is not running. The other `anycon` commands, `anycon mcp`, and the SDK never contact anycon.ai. If the check fails, nothing else is affected.
 
 To turn it off:
 
@@ -146,4 +149,4 @@ To turn it off:
 anycon config set update.check false
 ```
 
-This applies right away. You can also set `ANYCON_UPDATE_CHECK=0` in the daemon's environment. Paired devices can't change this setting remotely. See [Privacy and security](/docs/privacy#the-daily-update-check) and the [privacy policy](/privacy).
+This applies right away. You can also set `ANYCON_UPDATE_CHECK=0` in the daemon's environment. Paired devices can't change `update.check`, `update.auto`, or `update.remote` remotely: they can only be changed on the machine. See [Privacy and security](/docs/privacy#the-daily-update-check) and the [privacy policy](/privacy).
