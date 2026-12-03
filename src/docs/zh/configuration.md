@@ -18,6 +18,7 @@ daemon 的所有东西都在一个目录里：macOS 和 Linux 上是 `~/.anycon/
 ├── peers.json           和这个节点配对的设备
 ├── logs/                daemon 的日志，每天一个文件
 ├── update-check.json    上一次更新检查的结果
+├── update-install.json  daemon 上一次安装更新的进度
 ├── client/              这台机器的 CLI 连别的节点时用的密钥
 └── daemon.sock          anycon 命令找到 daemon 的通道
 ```
@@ -115,6 +116,8 @@ anycon service restart
 | `preview.allow_ports` | `[]` | 不是会话打开的、也允许预览的端口，比如 `'[3000]'`。 |
 | `notify.turn_finished` | `when_unwatched` | 一轮结束时什么情况下通知你：`always`、`when_unwatched` 或 `never`。见[通知](/zh/docs/notifications)。 |
 | `update.check` | `true` | [每天一次的更新检查](#每天一次的更新检查)。 |
+| `update.auto` | `false` | 每日检查发现新版本时自己安装。只对[能自己更新的安装](/zh/docs/install#升级)有效。 |
+| `update.remote` | `true` | 允许已配对的设备在节点设置里用**立即更新**开始更新。 |
 | `log.level` | `info` | 日志的详细程度：`error`、`warn`、`info`、`debug` 或 `trace`。 |
 | `log.retention_days` | `7` | 日志保留几天。旧文件在 daemon 启动时清理。要重启。 |
 
@@ -134,11 +137,11 @@ daemon 从它自己的进程环境里读这些变量，比如你在终端或容�
 
 ## 每天一次的更新检查
 
-daemon 启动几分钟后，以及之后大约每天一次，会问 `https://anycon.ai/releases.json` 有没有新版本。有的话，你会在 `anycon doctor`、**节点设置 → 关于**的**更新**一栏，以及 daemon 的日志里看到。它从不下载、也不安装任何东西。怎么升级见[安装 daemon](/zh/docs/install#升级)。
+daemon 启动几分钟后，以及之后大约每天一次，会问 `https://anycon.ai/releases.json` 有没有新版本。有的话，你会在 `anycon doctor`、**节点设置 → 关于**的**更新**一栏，以及 daemon 的日志里看到。检查只提示新版本，只有打开了 `update.auto`，daemon 才会自己安装。怎么升级、哪些安装能自己更新，见[安装 daemon](/zh/docs/install#升级)。
 
 请求里只有一个 `User-Agent`，写着版本、系统和架构，比如 `anycon/0.4.6 (macos; aarch64)`；没有账号、设备或节点的标识，也没有会话内容。anycon.ai 的服务器和它前面的网络服务商看得到请求的 IP 地址和时间。项目把这些请求记在访问日志里最多 30 天，用来按国家、版本和平台统计活跃的 daemon 数量，之后只保留计数。
 
-只有 daemon 发这个请求。`anycon` 的其他命令、`anycon mcp` 和 SDK 都不联系 anycon.ai。检查失败也不影响别的功能。
+只有 daemon 定期发这个请求。你运行 `anycon update` 而 daemon 没在跑时，它也会发同样的请求。`anycon` 的其他命令、`anycon mcp` 和 SDK 都不联系 anycon.ai。检查失败也不影响别的功能。
 
 关掉它：
 
@@ -146,4 +149,4 @@ daemon 启动几分钟后，以及之后大约每天一次，会问 `https://any
 anycon config set update.check false
 ```
 
-马上生效。也可以在 daemon 的环境里设 `ANYCON_UPDATE_CHECK=0`。已配对的设备不能远程修改这个设置。详见[隐私与安全](/zh/docs/privacy#每天一次的更新检查)和[隐私政策](/zh/privacy)。
+马上生效。也可以在 daemon 的环境里设 `ANYCON_UPDATE_CHECK=0`。已配对的设备不能远程修改 `update.check`、`update.auto` 和 `update.remote`，它们只能在机器上改。详见[隐私与安全](/zh/docs/privacy#每天一次的更新检查)和[隐私政策](/zh/privacy)。

@@ -20,13 +20,7 @@ daemon 和命令行工具是同一个程序 `anycon`，每台机器装一次。
 
 ## 安装
 
-### Homebrew（macOS、Linux）
-
-```bash
-brew install anycon-ai/tap/anycon
-```
-
-### 安装脚本（macOS、Linux）
+### 安装脚本（macOS、Linux，推荐）
 
 ```bash
 curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
@@ -34,11 +28,21 @@ curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.
 
 脚本会校验下载文件的 SHA-256，把 `anycon` 装到 `~/.local/bin`，不需要 `sudo`。这个目录不在 `PATH` 里的话，脚本会提示，并打印要加进 shell 配置文件的那一行。
 
+只有这样装的 daemon 能[自己更新](#升级)：脚本会在程序旁边放一个小的标记文件 `.anycon-install`，daemon 只替换带这个标记的程序。
+
 要装指定版本或装到别的目录，把环境变量设在管道里 `sh` 的那一侧：
 
 ```bash
 curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | ANYCON_VERSION=0.4.6 ANYCON_INSTALL_DIR=/opt/anycon/bin sh
 ```
+
+### Homebrew（macOS、Linux）
+
+```bash
+brew install anycon-ai/tap/anycon
+```
+
+这样装的由 Homebrew 管理，用 `brew upgrade anycon` 升级，daemon 不能自己更新。
 
 ### Windows（PowerShell）
 
@@ -46,7 +50,7 @@ curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.
 irm https://github.com/anycon-ai/anycon/releases/latest/download/install.ps1 | iex
 ```
 
-它会校验 SHA-256，装到 `%LOCALAPPDATA%\Programs\anycon\bin`，并把这个目录加进用户的 `PATH`，不需要管理员权限。装完新开一个终端，新的 `PATH` 才生效。要装指定版本，先运行 `$env:ANYCON_VERSION = '0.4.6'`。
+它会校验 SHA-256，装到 `%LOCALAPPDATA%\Programs\anycon\bin`，并把这个目录加进用户的 `PATH`，不需要管理员权限。装完新开一个终端，新的 `PATH` 才生效。要装指定版本，先运行 `$env:ANYCON_VERSION = '0.4.6'`。Windows 上 daemon 不能自己更新，升级时再运行一遍同样的命令。
 
 ### 从源码构建
 
@@ -61,6 +65,8 @@ Windows 上还要装服务用的小启动器，让 daemon 不带控制台窗口�
 ```powershell
 cargo install --path crates/windows-launcher --locked
 ```
+
+从源码构建的不能自己更新。升级时更新克隆，再运行一遍同样的命令。
 
 ### 确认装好了
 
@@ -152,17 +158,56 @@ anycon doctor
 
 ## 升级
 
-daemon 每天检查一次有没有新版本。有的话，`anycon doctor`、Web UI 的节点设置和 daemon 日志里都会提示。它从不自己下载或安装任何东西。检查时发送了什么、怎么关掉，见[隐私与安全](/zh/docs/privacy#每天一次的更新检查)。
+daemon 每天检查一次有没有新版本。有的话，`anycon doctor`、Web UI 的节点设置和 daemon 日志里都会提示。检查时发送了什么、怎么关掉，见[隐私与安全](/zh/docs/privacy#每天一次的更新检查)。
 
-升级步骤：
+怎么升级取决于你当初怎么装的 `anycon`。
+
+### 用安装脚本装的（macOS、Linux）
+
+daemon 可以自己安装更新。下面几种方式都能开始：
+
+- 在机器上运行：
+
+  ```bash
+  anycon update
+  ```
+
+  它检查最新版本，请你确认后安装。`anycon update --check` 只显示有没有新版本，`-y` 跳过确认。
+- 在 Web UI 里打开节点设置，进入**关于**标签，选**立即更新**。已配对的设备可以这样安装每日检查发现的那个版本。不想让设备这样做，在机器上运行 `anycon config set update.remote false`。
+- 在机器上打开自动安装。它默认是关的：
+
+  ```bash
+  anycon config set update.auto true
+  ```
+
+  之后每日检查发现新版本时，daemon 会自己安装。这需要更新检查是开着的。
+
+daemon 从 GitHub 下载发布文件，安装之前先离线校验它的构建来源证明。它会等到没有会话在运行或在等你回应、也没有 agent 后台任务时才重启；`anycon update --now` 不等。新版本没能启动并达到健康状态的话，daemon 会放回旧程序，用升级前做的快照恢复数据库，再启动旧版本。那次失败启动期间写进数据库的内容会丢失。这样回滚过的版本只能在机器上用 `anycon update` 重试。`anycon doctor` 和节点设置会显示进度，以及回滚的原因。
+
+如果你是用别的方式装的独立程序，比如把发布的压缩包解到一个你有写权限的目录里，它还没有标记。下次有新版本时，在机器上运行 `anycon update` 并确认。这次更新启动成功后，daemon 会写上标记，以后就能自己更新了。
+
+daemon 以 root 运行，或者 `anycon` 所在的目录只读时，不能自己更新。请用安装它的那个用户运行 daemon，或者手动升级。
+
+### 用 Homebrew 装的、Windows 上的、从源码构建的
 
 1. 备份 `~/.anycon/`。新版本可能会升级 daemon 的数据库，旧版本在升级过的数据上拒绝启动。想退回旧版本，只能恢复这份备份。
-2. 用当初安装的方式装新版本：`brew upgrade anycon`，或者重新运行安装脚本。
+2. 用当初安装的方式装新版本：`brew upgrade anycon`，在 Windows 上重新运行安装命令，或者从源码重新构建。
 3. 重启服务，让新的程序接手：
 
    ```bash
    anycon service restart
    ```
+
+想把 Homebrew 装的换成安装脚本装的，让它能自己更新：
+
+```bash
+brew uninstall anycon
+curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"    # ~/.local/bin 还不在 PATH 里的话
+anycon service install    # 让服务指向新的程序
+```
+
+`~/.anycon/` 里的配置、密钥和会话历史都不受影响。
 
 自建 hub 的话，先升级 hub，再升级各个节点。见[备份与升级](/zh/docs/hub-operations)。
 
@@ -174,6 +219,6 @@ daemon 每天检查一次有没有新版本。有的话，`anycon doctor`、Web 
    anycon service uninstall
    ```
 
-2. 删除程序：`brew uninstall anycon`，或者删掉 `~/.local/bin` 里的 `anycon`（Windows 上是 `%LOCALAPPDATA%\Programs\anycon` 文件夹）。
+2. 删除程序：删掉 `~/.local/bin` 里的 `anycon` 和它旁边的标记文件 `.anycon-install`；用 Homebrew 装的就运行 `brew uninstall anycon`。Windows 上删掉 `%LOCALAPPDATA%\Programs\anycon` 文件夹。
 3. 如果节点的数据也不要了，删掉 `~/.anycon/`。会话历史只存在这台机器上，删了就彻底没了。
 4. 把节点从账号里移除：在 Web UI 里打开这个节点的设置，选**移除节点**。hub 不再为它转发连接，并删掉它的所有配对。

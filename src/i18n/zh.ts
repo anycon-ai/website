@@ -267,7 +267,8 @@ export const zh: Dict = {
       {
         title: '安装 daemon 并发起配对',
         body: '在跑 agent 的那台机器上执行。hub 的首次设置页面也会按你的平台给出同样的命令。',
-        code: `brew install anycon-ai/tap/anycon
+        code: `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"    # 新机器上 ~/.local/bin 可能还不在 PATH 里
 anycon init --hub https://hub.anycon.ai --workspace ~/anycon --name mac-mini --yes
 anycon service install    # 在后台运行 daemon，登录时自动启动
 anycon pair               # 打印 16 位配对码和配对链接`,
@@ -299,7 +300,8 @@ docker logs anycon-hub    # 首次启动会打印一次管理员 token`,
       {
         title: '安装并配对 daemon',
         body: '在跑 agent 的那台机器上执行。',
-        code: `brew install anycon-ai/tap/anycon
+        code: `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"    # 新机器上 ~/.local/bin 可能还不在 PATH 里
 anycon init --hub https://hub.example.com --workspace ~/anycon --name mac-mini --yes
 anycon daemon             # 或 anycon service install
 anycon pair               # 打印 16 位配对码和配对链接`,

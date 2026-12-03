@@ -20,13 +20,7 @@ On other platforms, such as Linux with musl or an older glibc, [build from sourc
 
 ## Install
 
-### Homebrew (macOS, Linux)
-
-```bash
-brew install anycon-ai/tap/anycon
-```
-
-### Install script (macOS, Linux)
+### Install script (macOS, Linux, recommended)
 
 ```bash
 curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
@@ -34,11 +28,21 @@ curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.
 
 The script checks the download's SHA-256 checksum and puts `anycon` in `~/.local/bin`, without `sudo`. If that folder is not on your `PATH`, the script says so and prints the line to add to your shell profile.
 
+This is the only installation that can [update itself](#update): the script leaves a small `.anycon-install` marker file next to the binary, and the daemon only replaces binaries that carry it.
+
 To install a specific version or into another folder, set these on the `sh` side of the pipe:
 
 ```bash
 curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | ANYCON_VERSION=0.4.6 ANYCON_INSTALL_DIR=/opt/anycon/bin sh
 ```
+
+### Homebrew (macOS, Linux)
+
+```bash
+brew install anycon-ai/tap/anycon
+```
+
+Homebrew manages this installation, so you upgrade it with `brew upgrade anycon`. The daemon can't update itself.
 
 ### Windows (PowerShell)
 
@@ -46,7 +50,7 @@ curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.
 irm https://github.com/anycon-ai/anycon/releases/latest/download/install.ps1 | iex
 ```
 
-It checks the checksum, installs to `%LOCALAPPDATA%\Programs\anycon\bin`, and adds that folder to your user `PATH`. No administrator rights are needed. Open a new terminal afterwards so the new `PATH` takes effect. To pin a version, run `$env:ANYCON_VERSION = '0.4.6'` first.
+It checks the checksum, installs to `%LOCALAPPDATA%\Programs\anycon\bin`, and adds that folder to your user `PATH`. No administrator rights are needed. Open a new terminal afterwards so the new `PATH` takes effect. To pin a version, run `$env:ANYCON_VERSION = '0.4.6'` first. On Windows the daemon can't update itself: to upgrade, run the same command again.
 
 ### From source
 
@@ -61,6 +65,8 @@ On Windows, also install the small launcher the service uses to run without a co
 ```powershell
 cargo install --path crates/windows-launcher --locked
 ```
+
+A build from source can't update itself. To upgrade, update the clone and run the same commands again.
 
 ### Check the install
 
@@ -152,17 +158,56 @@ Next, pair a device: run `anycon pair` and enter the code in a browser. See [Pai
 
 ## Update
 
-Once a day the daemon checks whether a newer release exists. When there is one, `anycon doctor`, the node's settings in the Web UI, and the daemon log tell you. It never downloads or installs anything by itself. See [Privacy and security](/docs/privacy#the-daily-update-check) for what the check sends and how to turn it off.
+Once a day the daemon checks whether a newer release exists. When there is one, `anycon doctor`, the node's settings in the Web UI, and the daemon log tell you. See [Privacy and security](/docs/privacy#the-daily-update-check) for what the check sends and how to turn it off.
 
-To update:
+How you update depends on how you installed `anycon`.
+
+### Installed with the install script (macOS, Linux)
+
+The daemon can install the update itself. Start it in any of these ways:
+
+- On the machine, run:
+
+  ```bash
+  anycon update
+  ```
+
+  It checks for the latest release, asks you to confirm, and installs it. `anycon update --check` only shows what is available. `-y` skips the question.
+- In the Web UI, open the node's settings, go to the **About** tab, and choose **Update now**. A paired device can do this for the release the daily check found, unless you turn it off on the machine with `anycon config set update.remote false`.
+- Turn on automatic installation on the machine. It is off by default:
+
+  ```bash
+  anycon config set update.auto true
+  ```
+
+  The daemon then installs each new release that its daily check finds. This needs the update check to be on.
+
+The daemon downloads the release from GitHub and checks its build provenance offline before it installs anything. It waits until no session is running or waiting for you and no agent background task is left before it restarts. `anycon update --now` restarts without waiting. If the new version doesn't start and become healthy, the daemon puts the old binary back, restores its database from a snapshot taken before the upgrade, and starts the old version again. Anything written to the database during that failed start is lost. A version that was rolled back this way can only be retried with `anycon update` on the machine. `anycon doctor` and the node's settings show the progress and the reason for any rollback.
+
+If you installed `anycon` as a plain binary some other way, for example by unpacking a release archive into a folder you can write to, it has no marker yet. The next time a newer release is available, run `anycon update` on the machine and confirm. Once that update has started successfully, the daemon writes the marker and can update itself from then on.
+
+Self-update is not available when the daemon runs as root, or when the folder holding `anycon` is read-only. Run the daemon as the user who owns the installation, or upgrade by hand.
+
+### Installed with Homebrew, on Windows, or from source
 
 1. Back up `~/.anycon/`. A new version may upgrade the daemon's database, and an older version refuses to start on the upgraded data. Going back means restoring this backup.
-2. Install the new version the same way you installed it: `brew upgrade anycon`, or run the install script again.
+2. Install the new version the same way you installed it: `brew upgrade anycon`, run the Windows install command again, or rebuild from source.
 3. Restart the service so the new binary takes over:
 
    ```bash
    anycon service restart
    ```
+
+To move a Homebrew installation to the install script, so that it can update itself:
+
+```bash
+brew uninstall anycon
+curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"    # if ~/.local/bin is not on PATH yet
+anycon service install    # point the service at the new binary
+```
+
+Your configuration, keys, and session history in `~/.anycon/` stay where they are.
 
 If you run your own hub, upgrade the hub first, then the nodes. See [Backups and upgrades](/docs/hub-operations).
 
@@ -174,6 +219,6 @@ If you run your own hub, upgrade the hub first, then the nodes. See [Backups and
    anycon service uninstall
    ```
 
-2. Remove the binary: `brew uninstall anycon`, or delete `anycon` from `~/.local/bin` (on Windows, the `%LOCALAPPDATA%\Programs\anycon` folder).
+2. Remove the binary: delete `anycon` and the `.anycon-install` marker next to it from `~/.local/bin`, or run `brew uninstall anycon` if you installed with Homebrew. On Windows, delete the `%LOCALAPPDATA%\Programs\anycon` folder.
 3. If you also want to delete the node's data, delete `~/.anycon/`. This deletes the session history for good, because it is stored only on this machine.
 4. Remove the node from your account: in the Web UI, open the node's settings and choose **Remove node**. The hub stops routing to it and drops all of its pairings.

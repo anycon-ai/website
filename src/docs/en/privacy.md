@@ -13,7 +13,7 @@ This page explains what stays on your machine, what the hub can see, and which s
 - Pairing codes are generated on the daemon and never sent to the hub. The default 16-character code holds up against offline guessing even by a malicious hub.
 - **Dev server previews** run on a separate domain and travel through their own Noise tunnel to the daemon. The hub sees that a preview is open and how much traffic it carries, not the pages. The preview loader is also served by the hub, so the same trust caveat as the Web UI applies.
 - **What agents can do through Anycon is limited by guardrails, not isolation.** `anycon mcp`, to-dos, rules, and Twin each restrict what an agent may do (none of them can approve a permission request), but an agent with a shell can work around most of those limits.
-- **The daemon checks for updates once a day, unless you turn it off.** The request to `anycon.ai` carries the version, OS, and architecture, and no account, device, or node identifier.
+- **The daemon checks for updates once a day, unless you turn it off.** The request to `anycon.ai` carries the version, OS, and architecture, and no account, device, or node identifier. Installing an update downloads it from GitHub; automatic installation is off by default.
 
 ## Choose a setup
 
@@ -77,7 +77,7 @@ A dev server preview reaches your machine through its own end-to-end encrypted t
 
 ## The daily update check
 
-Once a day the daemon asks `https://anycon.ai/releases.json` whether a newer release exists and shows a notice in `anycon doctor` and in the node settings. It never downloads or installs anything.
+Once a day the daemon asks `https://anycon.ai/releases.json` whether a newer release exists and shows a notice in `anycon doctor` and in the node settings. The check itself downloads nothing; installing an update is a separate step, described below.
 
 The request carries only a `User-Agent` with the version, OS, and architecture. anycon.ai's server and the network provider in front of it see the request's IP address and time. The project keeps these requests in an access log for at most 30 days and uses them to count active daemons by country, version, and platform. Afterwards only the counts are kept.
 
@@ -88,6 +88,15 @@ anycon config set update.check false
 ```
 
 Or set `ANYCON_UPDATE_CHECK=0` in the daemon's environment. Paired devices cannot turn it back on remotely.
+
+### Installing an update
+
+Only a daemon installed with the install script on macOS or Linux installs updates itself. Automatic installation is off by default. The daemon downloads a release when you turn on `update.auto` and its check finds a newer release, when you run `anycon update` on the machine, or when a paired device chooses **Update now** (allowed unless you set `update.remote` to `false` on the machine). If the daemon isn't running, `anycon update` downloads it instead.
+
+- The release is downloaded from GitHub. GitHub and its download hosts see the request's IP address, time, and the version requested.
+- Before installing, the daemon checks the release's build provenance offline, with trust roots built into the binary. It doesn't contact the Sigstore transparency log or refresh those roots over the network. The check trusts the Anycon repository's release workflow and the people who can change it or push release tags, GitHub Actions, and Sigstore's public-good instance.
+- A compromised anycon.ai can hide an update or announce a version that doesn't exist, which makes the daemon try a download. It can't make the daemon install anything that fails verification or isn't newer than what runs now. With `update.auto` on, it can make the node install an existing newer release that passes verification.
+- A compromised paired device can start the installation of the newest release the node already knows about, while `update.remote` is on. It can't change `update.auto`, `update.remote`, or `update.check`: those can only be changed on the machine. A paired device can also open a session and have an agent run commands as the node's user.
 
 ## Report a security problem
 

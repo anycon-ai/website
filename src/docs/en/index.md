@@ -31,9 +31,10 @@ On the machine that runs your agents, install the `anycon` binary. It is both th
 
 | Platform | Command |
 | --- | --- |
-| macOS (Homebrew) | `brew install anycon-ai/tap/anycon` |
 | macOS, Linux | `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh \| sh` |
 | Windows (PowerShell) | `irm https://github.com/anycon-ai/anycon/releases/latest/download/install.ps1 \| iex` |
+
+On macOS and Linux, use the install script: that installation can update itself. You can also install with Homebrew (`brew install anycon-ai/tap/anycon`), but then you upgrade with `brew upgrade anycon` and the daemon can't update itself.
 
 Check that it is on your `PATH`:
 
@@ -41,7 +42,7 @@ Check that it is on your `PATH`:
 anycon version
 ```
 
-If the command is not found, open a new terminal. [Install the daemon](/docs/install) covers supported platforms, install locations, and building from source.
+The install script puts `anycon` in `~/.local/bin`. If that folder is not on your `PATH`, the script prints the line to add to your shell profile. On Windows, open a new terminal so the new `PATH` takes effect. [Install the daemon](/docs/install) covers supported platforms, install locations, and building from source.
 
 ## 3. Connect it to the hub
 

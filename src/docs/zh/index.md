@@ -31,9 +31,10 @@ Anycon 让你的 coding agent 在你离开电脑后继续干活。agent 跑在�
 
 | 平台 | 命令 |
 | --- | --- |
-| macOS（Homebrew） | `brew install anycon-ai/tap/anycon` |
 | macOS、Linux | `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh \| sh` |
 | Windows（PowerShell） | `irm https://github.com/anycon-ai/anycon/releases/latest/download/install.ps1 \| iex` |
+
+macOS 和 Linux 上请用安装脚本：这样装的 daemon 能自己更新。也可以用 Homebrew 安装（`brew install anycon-ai/tap/anycon`），但之后要用 `brew upgrade anycon` 升级，daemon 不能自己更新。
 
 确认它在 `PATH` 里：
 
@@ -41,7 +42,7 @@ Anycon 让你的 coding agent 在你离开电脑后继续干活。agent 跑在�
 anycon version
 ```
 
-提示找不到命令的话，新开一个终端再试。支持的平台、安装位置和从源码构建见[安装 daemon](/zh/docs/install)。
+安装脚本把 `anycon` 装到 `~/.local/bin`。这个目录不在 `PATH` 里的话，脚本会打印要加进 shell 配置文件的那一行。Windows 上要新开一个终端，新的 `PATH` 才生效。支持的平台、安装位置和从源码构建见[安装 daemon](/zh/docs/install)。
 
 ## 3. 接到 hub 上
 

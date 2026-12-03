@@ -109,15 +109,24 @@ A restart disconnects everyone for a few seconds. Devices and browsers reconnect
 
 ### 3. Upgrade each node
 
-On each machine, upgrade the binary the way you installed it, then restart the daemon so it runs the new version:
+On a node installed with the install script, the daemon updates itself. Run this on the machine, or choose **Update now** in the node's settings in the Web UI:
 
 ```bash
-brew upgrade anycon
+anycon update
+anycon doctor
+```
+
+The daemon restarts into the new version once it is idle, and goes back to the old version if the new one doesn't start. See [Install the daemon](/docs/install#update).
+
+On a node installed with Homebrew, on Windows, or from source, upgrade the binary the way you installed it, then restart the daemon so it runs the new version:
+
+```bash
+brew upgrade anycon      # or run the Windows install command again, or rebuild from source
 anycon service restart
 anycon doctor
 ```
 
-Without Homebrew, run the install command from [Install the daemon](/docs/install) again instead of `brew upgrade anycon`.
+A node with automatic installation on (`update.auto`) installs a new release as soon as its daily check finds it, which may be before you have upgraded your hub. To keep the order, leave `update.auto` off on nodes that connect to your own hub and run `anycon update` after the hub is upgraded.
 
 ### Go back to an older version
 

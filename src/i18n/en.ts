@@ -288,7 +288,8 @@ export const en = {
       {
         title: 'Install the daemon and start pairing',
         body: 'On the machine that runs your agents. The hub’s setup page shows the same commands for your platform.',
-        code: `brew install anycon-ai/tap/anycon
+        code: `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"    # ~/.local/bin may not be on PATH yet
 anycon init --hub https://hub.anycon.ai --workspace ~/anycon --name mac-mini --yes
 anycon service install    # runs the daemon in the background and at login
 anycon pair               # prints a 16-character code and a pairing link`,
@@ -321,7 +322,8 @@ docker logs anycon-hub    # prints a one-time admin token on first start`,
       {
         title: 'Install and pair the daemon',
         body: 'On the machine that runs your agents.',
-        code: `brew install anycon-ai/tap/anycon
+        code: `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"    # ~/.local/bin may not be on PATH yet
 anycon init --hub https://hub.example.com --workspace ~/anycon --name mac-mini --yes
 anycon daemon             # or: anycon service install
 anycon pair               # prints a 16-character code and a pairing link`,
