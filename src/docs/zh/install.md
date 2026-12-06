@@ -78,21 +78,39 @@ anycon version
 
 ## 接到 hub 上
 
-`anycon init` 写入 daemon 的配置并生成密钥：
+`anycon init` 把这台机器设成一个节点：
 
 ```bash
-anycon init --hub https://hub.anycon.ai --workspace ~/anycon --name mac-mini
+anycon init
 ```
+
+在终端里运行时，它逐项询问，每项附一句说明和一个默认值，按回车就是用默认值：
+
+1. **Hub**：这个节点连哪个 hub。默认是公共 hub `https://hub.anycon.ai`。用自己运营的 hub 的话，输入它的地址。地址无效时会再问一次。
+2. **工作区**：放项目的文件夹，默认 `~/anycon`。它下面的每个一级文件夹都会显示成一个项目。文件夹不存在会自动创建。
+3. **节点名**：节点在 Web UI 里显示的名字，默认是机器的主机名。
+
+接着它列出你的选择，确认之后才写入配置和密钥。然后它问要不要现在启动 daemon 并在每次登录时自动启动（和 [`anycon service install`](#作为服务运行推荐) 一样），并等 daemon 连上 hub。最后它问要不要配对一个浏览器：显示短码和配对链接并等待，和 `anycon pair` 一样。这两步都可以选否，之后再运行对应的命令。
+
+选项会跳过对应的问题：
 
 | 选项 | 作用 |
 | --- | --- |
 | `--hub` | 这个节点连哪个 hub：公共 hub 填 `https://hub.anycon.ai`，自建的填你的 hub 地址。 |
-| `--workspace` | 放项目的文件夹，默认 `~/anycon`。里面的每个文件夹都会显示成一个项目。 |
+| `--workspace` | 放项目的文件夹，默认 `~/anycon`。它下面的每个一级文件夹都会显示成一个项目。 |
 | `--name` | 节点在 Web UI 里显示的名字，默认是机器的主机名。 |
-| `--yes`、`-y` | 不提问，没给的都用默认值。 |
+| `--yes`、`-y` | 什么都不问，也什么都不启动。工作区和节点名用默认值；不给 `--hub` 就不配置 hub。 |
 | `--force` | 在已经初始化过的机器上重新初始化。 |
 
-不带 `--yes` 时，`init` 会问你没给的那些项。一次粘贴好几条命令时请带上 `--yes`，免得下一行命令被当成回答读进去。
+比如 `anycon init --hub https://hub.example.com` 只问工作区和节点名，然后问要不要启动 daemon、要不要配对。`--hub`、`--workspace`、`--name` 三个都给了的话，`init` 什么都不问，也什么都不启动。输入不是终端时，`init` 的行为和带了 `--yes` 一样。
+
+交互式的 `anycon init` 后面不要在同一段里接着粘贴别的命令：终端会把它们当成回答喂给它。写脚本，或者想一次粘贴全部命令的话，把每个值都给上并加 `--yes`，再分别用各自的命令启动 daemon 和配对：
+
+```bash
+anycon init --hub https://hub.anycon.ai --workspace ~/anycon --name mac-mini --yes
+anycon service install
+anycon pair
+```
 
 配置、密钥和会话历史都放在 `~/.anycon/`（Windows 上是 `%USERPROFILE%\.anycon\`）。想换个目录就设 `ANYCON_HOME`。见[配置](/zh/docs/configuration)。
 
@@ -101,6 +119,8 @@ anycon init --hub https://hub.anycon.ai --workspace ~/anycon --name mac-mini
 想把项目放在不止一个地方（比如外接硬盘上），见[项目](/zh/docs/projects)。
 
 ## 运行 daemon
+
+`anycon init` 在设置的最后会问要不要把 daemon 作为服务启动。当时选了否，或者用的是 `--yes`，就用下面的命令。
 
 ### 作为服务运行（推荐）
 
@@ -154,7 +174,7 @@ anycon doctor
 
 `anycon doctor` 逐项检查，哪一项不通过就给出修复办法：配置和密钥、hub 是否连得上、daemon 是否在跑、workspace 文件夹、每个 agent 以及它是否登录、服务、睡眠设置，以及有没有新版本。有检查不通过时退出码不为 0。在 Web UI 里，节点设置的**关于**标签显示它的版本，以及有没有新版本。
 
-接下来配对一台设备：运行 `anycon pair`，在浏览器里输入短码。见[配对浏览器和手机](/zh/docs/devices)。
+接下来配对一台设备（如果在 `anycon init` 里还没配对）：运行 `anycon pair`，在浏览器里输入短码。见[配对浏览器和手机](/zh/docs/devices)。
 
 ## 升级
 

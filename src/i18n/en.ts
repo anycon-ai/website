@@ -282,17 +282,15 @@ export const en = {
         code: null,
       },
       {
-        title: 'Install the daemon and start pairing',
-        body: 'On the machine that runs your agents. The hub’s setup page shows the same commands for your platform.',
+        title: 'Install and set up the daemon',
+        body: 'On the machine that runs your agents. anycon init asks for the hub (the public hub is the default), a workspace folder, and a name for the machine; press Enter to accept each default. It then offers to start the daemon in the background and at login, and to print a pairing code. The hub’s setup page shows the commands for your platform.',
         code: `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"    # ~/.local/bin may not be on PATH yet
-anycon init --hub https://hub.anycon.ai --workspace ~/anycon --name mac-mini --yes
-anycon service install    # runs the daemon in the background and at login
-anycon pair               # prints a 16-character code and a pairing link`,
+anycon init               # guided setup: hub, workspace, name, daemon, pairing code`,
       },
       {
         title: 'Enter the code',
-        body: 'Back in the browser, enter the pairing code or open the pairing link. Every folder under ~/anycon/ is now a project you can work in from anywhere. Pair your phone and other browsers the same way.',
+        body: 'Back in the browser, enter the 16-character pairing code that anycon init printed, or open the pairing link. Every folder under ~/anycon/ is now a project you can work in from anywhere. Pair your phone and other browsers the same way.',
         code: null,
       },
     ],
@@ -317,11 +315,11 @@ docker logs anycon-hub    # prints a one-time admin token on first start`,
       },
       {
         title: 'Install and pair the daemon',
-        body: 'On the machine that runs your agents.',
+        body: 'On the machine that runs your agents. Or run plain anycon init and enter your hub’s address at the hub step.',
         code: `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"    # ~/.local/bin may not be on PATH yet
 anycon init --hub https://hub.example.com --workspace ~/anycon --name mac-mini --yes
-anycon daemon             # or: anycon service install
+anycon service install    # runs the daemon in the background and at login
 anycon pair               # prints a 16-character code and a pairing link`,
       },
       {

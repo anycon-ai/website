@@ -88,7 +88,7 @@ To let other people in, or to sign in with email or GitHub, see [Sign-in and acc
 
 ## 5. Connect your machine
 
-On the machine that runs your agents, follow [Getting started](/docs) from step 2, with your hub's address as `--hub`:
+On the machine that runs your agents, follow [Getting started](/docs) from step 2. When `anycon init` asks for the hub, type your hub's address instead of accepting the public hub. To paste the whole setup at once, pass the values as options instead:
 
 ```bash
 anycon init --hub https://hub.example.com --workspace ~/anycon --name mac-mini --yes
@@ -96,7 +96,7 @@ anycon service install
 anycon pair
 ```
 
-Use exactly the address you open in the browser: the pairing link that `anycon pair` prints is built from it. Then enter the pairing code in the browser as described in [Getting started](/docs).
+Use exactly the address you open in the browser: the pairing link that `anycon init` and `anycon pair` print is built from it. Then enter the pairing code in the browser as described in [Getting started](/docs).
 
 ## Run it with Docker Compose
 

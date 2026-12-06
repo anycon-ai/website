@@ -179,7 +179,7 @@ hub 对每台设备只允许一条连接，而每条经过 hub 的 CLI 命令都
 
 | 命令 | 作用 |
 | --- | --- |
-| `anycon init` | 生成配置、密钥和 workspace 文件夹。见[安装 daemon](/zh/docs/install) |
+| `anycon init` | 把这台机器设成节点：询问 hub、workspace 和名字，生成配置、密钥和 workspace 文件夹，然后问要不要启动 daemon、配对浏览器。见[安装 daemon](/zh/docs/install) |
 | `anycon daemon` | 在前台运行 daemon |
 | `anycon service` | 后台服务的 `install`、`uninstall`、`start`、`stop`、`restart`、`status` |
 | `anycon doctor` | 检查 daemon、hub 连接、agent 和服务，并给出修复办法。见[故障排查](/zh/docs/troubleshooting) |

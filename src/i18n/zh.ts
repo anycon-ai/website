@@ -261,17 +261,15 @@ export const zh: Dict = {
         code: null,
       },
       {
-        title: '安装 daemon 并发起配对',
-        body: '在跑 agent 的那台机器上执行。hub 的首次设置页面也会按你的平台给出同样的命令。',
+        title: '安装并设置 daemon',
+        body: '在跑 agent 的那台机器上执行。anycon init 会问 hub（默认就是公共 hub）、工作区文件夹和这台机器的名字，每项按回车就用默认值。然后它问要不要在后台启动 daemon 并在登录时自动启动，以及要不要打印配对码。hub 的首次设置页面也会按你的平台给出命令。',
         code: `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"    # 新机器上 ~/.local/bin 可能还不在 PATH 里
-anycon init --hub https://hub.anycon.ai --workspace ~/anycon --name mac-mini --yes
-anycon service install    # 在后台运行 daemon，登录时自动启动
-anycon pair               # 打印 16 位配对码和配对链接`,
+anycon init               # 引导设置：hub、工作区、名字、daemon、配对码`,
       },
       {
         title: '输入配对码',
-        body: '回到浏览器，输入配对码或打开配对链接。~/anycon/ 下的每个文件夹现在都是一个可以在任何地方操作的项目。手机和其他浏览器也用同样的方式配对。',
+        body: '回到浏览器，输入 anycon init 打印的 16 位配对码，或打开配对链接。~/anycon/ 下的每个文件夹现在都是一个可以在任何地方操作的项目。手机和其他浏览器也用同样的方式配对。',
         code: null,
       },
     ],
@@ -295,11 +293,11 @@ docker logs anycon-hub    # 首次启动会打印一次管理员 token`,
       },
       {
         title: '安装并配对 daemon',
-        body: '在跑 agent 的那台机器上执行。',
+        body: '在跑 agent 的那台机器上执行。也可以只运行 anycon init，在问 hub 的那一步输入你的 hub 地址。',
         code: `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"    # 新机器上 ~/.local/bin 可能还不在 PATH 里
 anycon init --hub https://hub.example.com --workspace ~/anycon --name mac-mini --yes
-anycon daemon             # 或 anycon service install
+anycon service install    # 在后台运行 daemon，登录时自动启动
 anycon pair               # 打印 16 位配对码和配对链接`,
       },
       {

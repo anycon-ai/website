@@ -25,7 +25,7 @@ Everything the daemon keeps is in one folder: `~/.anycon/` on macOS and Linux, `
 
 On Windows there is no `daemon.sock`. The command reaches the daemon over a named pipe instead.
 
-Your projects are not in this folder. They live in the workspace you chose with `anycon init --workspace`, `~/anycon` by default.
+Your projects are not in this folder. They live in the workspace you chose when you ran `anycon init`, `~/anycon` by default.
 
 > Session history exists only in this folder, not on the hub, so back the folder up. Keep it private too: `keys/` holds the node's private key, and `daemon.db` holds your conversations in plain text. [Use the CLI](/docs/cli) covers `anycon export` for backing up and moving session history.
 

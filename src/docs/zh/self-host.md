@@ -88,7 +88,7 @@ curl https://hub.example.com/healthz
 
 ## 5. 接上你的机器
 
-在跑 agent 的机器上，从[开始使用](/zh/docs)的第 2 步做起，`--hub` 填你自己 hub 的地址：
+在跑 agent 的机器上，从[开始使用](/zh/docs)的第 2 步做起。`anycon init` 问 hub 的时候，输入你自己 hub 的地址，不要用默认的公共 hub。想一次粘贴全部命令的话，改用选项把值直接给上：
 
 ```bash
 anycon init --hub https://hub.example.com --workspace ~/anycon --name mac-mini --yes
@@ -96,7 +96,7 @@ anycon service install
 anycon pair
 ```
 
-这里的地址要和你在浏览器里打开的完全一致：`anycon pair` 打印的配对链接就是用它拼出来的。然后按[开始使用](/zh/docs)里说的，在浏览器里输入配对短码。
+这里的地址要和你在浏览器里打开的完全一致：`anycon init` 和 `anycon pair` 打印的配对链接就是用它拼出来的。然后按[开始使用](/zh/docs)里说的，在浏览器里输入配对短码。
 
 ## 用 Docker Compose 跑
 

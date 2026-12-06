@@ -25,7 +25,7 @@ daemon 的所有东西都在一个目录里：macOS 和 Linux 上是 `~/.anycon/
 
 Windows 上没有 `daemon.sock`，命令改走命名管道。
 
-你的项目不在这个目录里，而是在 `anycon init --workspace` 选的 workspace 里，默认是 `~/anycon`。
+你的项目不在这个目录里，而是在运行 `anycon init` 时选的 workspace 里，默认是 `~/anycon`。
 
 > 会话历史只存在这个目录里，hub 上没有，所以要备份它。也要把它当私密文件看待：`keys/` 里是节点的私钥，`daemon.db` 里是明文的对话。备份和搬迁会话历史用的 `anycon export` 见[使用 CLI](/zh/docs/cli)。
 

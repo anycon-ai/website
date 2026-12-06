@@ -23,11 +23,13 @@ anycon service install
 anycon pair
 ```
 
+Plain `anycon init` asks for these values instead: enter your hub's address at the hub step and the new name at the name step, and it offers to start the daemon and print the pairing code.
+
 Give each node a name you can tell apart on a small screen.
 
 ### 2. Pair it from a browser you already use
 
-Open the node menu at the top of the sidebar and choose **Pair another node**. Type the code from `anycon pair` into **Pairing code** and press **Pair**.
+Open the node menu at the top of the sidebar and choose **Pair another node**. Type the pairing code the new machine printed into **Pairing code** and press **Pair**.
 
 You should see `work-pc` open, and it now appears in the node menu.
 
