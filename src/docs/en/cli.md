@@ -179,7 +179,7 @@ Run remote commands one after another instead: start with `anycon new --no-wait`
 
 | Command | What it does |
 | --- | --- |
-| `anycon init` | Create the config, keys, and workspace folder. See [Install the daemon](/docs/install) |
+| `anycon init` | Set up this machine as a node: ask for the hub, workspace, and name, create the config, keys, and workspace folder, then offer to start the daemon and pair a browser. See [Install the daemon](/docs/install) |
 | `anycon daemon` | Run the daemon in the foreground |
 | `anycon service` | `install`, `uninstall`, `start`, `stop`, `restart`, or `status` the background service |
 | `anycon doctor` | Check the daemon, hub connection, agents, and service, with fixes. See [Troubleshooting](/docs/troubleshooting) |

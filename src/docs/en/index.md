@@ -21,7 +21,7 @@ You don't need a public IP address, a VPN, or port forwarding. [How Anycon works
 
 Open [hub.anycon.ai](https://hub.anycon.ai) and enter your email address. The hub emails you a 6-digit code. Enter it, and your first sign-in creates your account.
 
-Because you have no machine connected yet, the hub opens a setup page. It shows the commands from the next three steps, already filled in with the hub's address, and a field for the pairing code. Keep this tab open.
+Because you have no machine connected yet, the hub opens a setup page. It shows the commands for the next steps and a field for the pairing code. Keep this tab open.
 
 The free plan on the public hub has one node (a machine running the Anycon daemon) per account.
 
@@ -44,34 +44,33 @@ anycon version
 
 The install script puts `anycon` in `~/.local/bin`. If that folder is not on your `PATH`, the script prints the line to add to your shell profile. On Windows, open a new terminal so the new `PATH` takes effect. [Install the daemon](/docs/install) covers supported platforms, install locations, and building from source.
 
-## 3. Connect it to the hub
+## 3. Set up the node
 
 ```bash
-anycon init --hub https://hub.anycon.ai --workspace ~/anycon --name mac-mini --yes
+anycon init
 ```
 
-- `--hub` is the hub this machine connects to.
-- `--workspace` is the folder your projects live in. Every folder inside it is a project you can work in from the browser. Anycon creates it if it doesn't exist.
-- `--name` is how this machine appears in the Web UI. Use something you will recognize on a small screen.
-- `--yes` accepts the defaults without asking questions.
+`anycon init` turns this machine into a node. It asks three questions, each with a short explanation and a default you accept by pressing Enter:
 
-## 4. Start the daemon
+- **Hub**: the hub this machine connects to. The default is the public hub, `https://hub.anycon.ai`, which is the one you just signed in to. If the address you type isn't valid, it asks again.
+- **Workspace**: the folder your projects live in, `~/anycon` by default. Every folder directly inside it is a project you can work in from the browser. Anycon creates the folder if it doesn't exist.
+- **Node name**: how this machine appears in the Web UI. The default is the machine's hostname. Use something you will recognize on a small screen.
 
-```bash
-anycon service install
-```
+It then shows a summary and writes nothing until you confirm. Once you confirm, it creates the node's configuration and keys.
 
-This starts the daemon in the background now and every time you log in. On macOS it is a launchd agent, on Linux a systemd user service, and on Windows a scheduled task. None of them need administrator rights.
+Next it offers to start the daemon now and every time you log in. Answer yes. On macOS this is a launchd agent, on Linux a systemd user service, and on Windows a scheduled task. None of them need administrator rights. `init` waits until the daemon has connected to the hub. If you decline, you can do the same later with `anycon service install`.
 
-If you only want to try Anycon for a few minutes, run `anycon daemon` in a separate terminal instead. It stops when you close that terminal.
+If you only want to try Anycon for a few minutes, decline and run `anycon daemon` in a separate terminal instead. It stops when you close that terminal.
 
-## 5. Pair your browser
+## 4. Pair your browser
+
+Last, `init` asks whether to pair a browser now. Answer yes. It prints a 16-character pairing code such as `7K3P-Q2MX-4FWD-H8RT` and a pairing link, then waits up to five minutes. Back in the browser, type the code into **Pairing code** and press **Pair**.
+
+If you skipped this question, or the code expired, run this on the machine for a new code:
 
 ```bash
 anycon pair
 ```
-
-The command prints a 16-character pairing code such as `7K3P-Q2MX-4FWD-H8RT` and a pairing link, then waits up to five minutes. Back in the browser, type the code into **Pairing code** and press **Pair**.
 
 You should see the connection diagram light up as the browser and your machine connect. The hub then asks two optional questions before it opens the node:
 
@@ -80,7 +79,7 @@ You should see the connection diagram light up as the browser and your machine c
 
 You can change both later. The pairing code is generated on your machine and never sent to the hub. [Pair browsers and phones](/docs/devices) explains the other ways to add a device.
 
-## 6. Start your first session
+## 5. Start your first session
 
 Open the node. The projects you see are the folders in `~/anycon`. If the folder is empty, choose **New project** to create an empty project or clone a Git repository.
 
@@ -90,11 +89,11 @@ When the agent wants to run a command or edit a file, a permission request appea
 
 [Sessions and approvals](/docs/sessions) explains models, permission modes, attachments, and what happens when you close the tab.
 
-## 7. Add your phone
+## 6. Add your phone
 
 On your phone, open [hub.anycon.ai](https://hub.anycon.ai). On an iPhone or iPad, first tap Share, then Add to Home Screen, and open Anycon from the new icon: on iOS, only web apps on the home screen get push notifications.
 
-Sign in with the same email. Your account already has a node, so Anycon offers to unlock it. The easiest way is **Approve on a paired device**: the browser you paired in step 5 shows a request, you approve it there, and you type the 6-digit code it shows into the phone. If you set a node password, you can use it instead.
+Sign in with the same email. Your account already has a node, so Anycon offers to unlock it. The easiest way is **Approve on a paired device**: the browser you paired in step 4 shows a request, you approve it there, and you type the 6-digit code it shows into the phone. If you set a node password, you can use it instead.
 
 If you are at the machine, you can also pair the phone by scanning a QR code with its camera. The link opens in the phone's browser.
 

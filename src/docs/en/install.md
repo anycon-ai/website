@@ -78,21 +78,39 @@ Each [GitHub release](https://github.com/anycon-ai/anycon/releases) also has the
 
 ## Connect to a hub
 
-`anycon init` writes the daemon's configuration and creates its keys:
+`anycon init` sets the machine up as a node:
 
 ```bash
-anycon init --hub https://hub.anycon.ai --workspace ~/anycon --name mac-mini
+anycon init
 ```
+
+In a terminal, it asks for each value in turn, with a short explanation and a default you accept by pressing Enter:
+
+1. **Hub**: the hub this node connects to. The default is the public hub, `https://hub.anycon.ai`. To use a hub you run yourself, type its address. An address that isn't valid is asked again.
+2. **Workspace**: the folder that holds your projects, `~/anycon` by default. Every folder directly inside it shows up as a project. It is created if it doesn't exist.
+3. **Node name**: how the node appears in the Web UI. The default is the machine's hostname.
+
+It then shows a summary and writes the configuration and keys only after you confirm. Next it offers to start the daemon now and at every login, the same as [`anycon service install`](#as-a-service-recommended), and waits for the daemon to connect to the hub. Last, it offers to pair a browser: it prints a pairing code and link and waits, the same as `anycon pair`. You can decline either step and run the command later.
+
+Options skip the matching questions:
 
 | Option | What it does |
 | --- | --- |
 | `--hub` | The hub this node connects to: `https://hub.anycon.ai` for the public hub, or your own hub's address. |
-| `--workspace` | The folder that holds your projects. Default `~/anycon`. Every folder inside it shows up as a project. |
+| `--workspace` | The folder that holds your projects. Default `~/anycon`. Every folder directly inside it shows up as a project. |
 | `--name` | How the node appears in the Web UI. Default: the machine's hostname. |
-| `--yes`, `-y` | Don't ask questions. Use the defaults for anything you didn't pass. |
+| `--yes`, `-y` | Ask nothing and start nothing. The workspace and name fall back to their defaults; no hub is configured unless you pass `--hub`. |
 | `--force` | Initialize again on a machine that was already set up. |
 
-Without `--yes`, `init` asks for anything you left out. Use `--yes` when you paste several commands at once, so the next line isn't read as an answer.
+For example, `anycon init --hub https://hub.example.com` only asks for the workspace and the name, then offers to start the daemon and pair. When you pass `--hub`, `--workspace`, and `--name` together, `init` asks nothing and starts nothing. When its input isn't a terminal, `init` behaves as if you had passed `--yes`.
+
+Don't paste other commands after an interactive `anycon init` in the same block: the terminal would feed them to it as answers. For a scripted setup, or to paste everything at once, pass every value and `--yes`, then start the daemon and pair with their own commands:
+
+```bash
+anycon init --hub https://hub.anycon.ai --workspace ~/anycon --name mac-mini --yes
+anycon service install
+anycon pair
+```
 
 Configuration, keys, and session history go into `~/.anycon/` (`%USERPROFILE%\.anycon\` on Windows). Set `ANYCON_HOME` to use another folder. See [Configuration](/docs/configuration).
 
@@ -101,6 +119,8 @@ Configuration, keys, and session history go into `~/.anycon/` (`%USERPROFILE%\.a
 To keep projects in more than one place, for example on an external disk, see [Projects](/docs/projects).
 
 ## Run the daemon
+
+`anycon init` offers to start the daemon as a service at the end of setup. If you declined, or set up with `--yes`, do it with the commands below.
 
 ### As a service (recommended)
 
@@ -154,7 +174,7 @@ anycon doctor
 
 `anycon doctor` runs its checks one by one and prints a fix for anything that fails: the configuration and keys, whether the hub is reachable, whether the daemon is running, the workspace folders, each agent and whether it is signed in, the service, the sleep setting, and whether a newer release exists. It exits with a non-zero code if a check fails. In the Web UI, the node's settings show its version and whether an update is available, in the **About** tab.
 
-Next, pair a device: run `anycon pair` and enter the code in a browser. See [Pair browsers and phones](/docs/devices).
+Next, pair a device, if you didn't during `anycon init`: run `anycon pair` and enter the code in a browser. See [Pair browsers and phones](/docs/devices).
 
 ## Update
 
