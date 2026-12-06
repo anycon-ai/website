@@ -180,6 +180,7 @@ export const zh: Dict = {
     caveat: {
       title: '最大的前提',
       body: 'Web UI 的代码由 hub 下发。恶意或被入侵的 hub 可以下发改过的 JavaScript，读走浏览器里的密钥和明文。用 Web UI 就是信任那个 hub 的运营者。隐私敏感的使用请自建 hub，或者用 CLI / SDK，它们的代码由你自己安装。',
+      link: '完整威胁模型和安全策略',
     },
     viz: {
       home: '家里',
@@ -313,42 +314,6 @@ anycon pair               # 打印 16 位配对码和配对链接`,
       },
     ],
     docsLink: '自建 hub 指南',
-  },
-  clients: {
-    heading: '四种客户端，一套协议',
-    items: [
-      {
-        title: 'Web UI',
-        body: '由 hub 提供，可安装为 PWA。流式 Markdown、工具调用渲染、diff、权限审批、每会话 worktree、文件附件、dev server 预览、全文搜索、只读文件浏览、Web Push。英文和中文。',
-      },
-      { title: 'CLI', body: '在任何终端里新建会话、实时看输出，权限请求直接在终端里答复。' },
-      { title: 'TypeScript SDK', body: '配对一次，之后从脚本和 CI 连接节点、驱动会话。' },
-      {
-        title: 'MCP server',
-        body: 'anycon mcp 在 stdio 上跑一个 MCP server，让别的 agent 查看、搜索、驱动你节点上的会话。它没有批准权限请求的工具，审批仍然在你手里。',
-      },
-    ],
-    cliCode: `anycon connect https://hub.example.com --code 7K3P-Q2MX-4FWD-H8RT
-anycon new --project my-app "run the tests and fix whatever fails"`,
-  },
-  privacy: {
-    heading: '隐私模型',
-    items: [
-      '会话历史存在你的机器（daemon）上，不在 hub 上。',
-      'daemon 和每个客户端之间是 Noise 端到端加密。hub 看到的是元数据：哪台设备和哪台设备通信、什么时候、多少字节，以及设备名、账号标识这类账号层数据。',
-      'Web UI 的代码由 hub 下发。恶意或被入侵的 hub 可以下发改过的 JavaScript，读走浏览器里的密钥和明文。用 Web UI 就是信任那个 hub 的运营者。隐私敏感的使用请自建 hub，或者用 CLI / SDK，它们的代码由你自己安装。',
-      '配对码在 daemon 上生成，不经过 hub。两端用 Argon2id 从配对码派生预共享密钥。',
-      'dev server 预览跑在单独的域名上，经自己的 Noise 隧道到 daemon。hub 看得到有一个预览开着、流量多大，看不到页面内容。预览的加载代码同样由 hub 下发，信任前提和 Web UI 一样。',
-      'Anycon 不是沙箱。',
-    ],
-    link: '完整威胁模型和安全策略',
-  },
-  publicHub: {
-    heading: '公共 hub',
-    badge: '已开放',
-    body:
-      'hub.anycon.ai 跑的是和所有自建 hub 相同的开源 release，让你在自建之前先试用 Anycon。隐私敏感的使用仍然建议自建：Web UI 的代码由 hub 下发，在公共 hub 上用 Web UI 就是信任它的运营者。在公共 hub 上做敏感的事，请用 CLI 或 SDK。',
-    link: '打开 hub.anycon.ai',
   },
   cta: {
     heading: '离开工位，agent 照样干活。',
