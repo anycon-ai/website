@@ -591,6 +591,7 @@ anycon agents    # lists the agents the daemon found`,
     security: 'Security',
     privacy: 'Privacy',
     terms: 'Terms',
+    press: 'Press kit',
     license: 'Apache-2.0',
   },
   docs: {
@@ -611,6 +612,156 @@ anycon agents    # lists the agents the daemon found`,
       automation: 'Terminal and scripts',
       selfHost: 'Self-hosting',
       reference: 'Reference',
+    },
+  },
+  press: {
+    metaTitle: 'Press kit · Anycon',
+    metaDescription: 'Descriptions, facts, privacy and trade-off wording, images and logos for writing about Anycon. Free to use, no permission needed.',
+    heading: 'Press kit',
+    intro:
+      'Everything on this page is free to use in articles and newsletters, and you don’t need to ask permission. If something is missing or looks wrong, open an issue on GitHub.',
+    issues: 'Open an issue on GitHub',
+    nav: {
+      describe: 'Descriptions',
+      facts: 'Fact sheet',
+      privacy: 'Privacy',
+      tradeoffs: 'Trade-offs',
+      media: 'Images',
+      names: 'Names',
+    },
+    describe: {
+      heading: 'Descriptions',
+      lead: 'Three lengths, ready to copy. Plain text, ready to copy.',
+      items: [
+        {
+          title: 'One sentence',
+          paragraphs: [
+            'Anycon keeps your coding agents working when you leave your desk: they run on your own machine, and you watch, approve, and hand out the next task from a phone browser, with nothing to install on the phone.',
+          ],
+        },
+        {
+          title: 'One paragraph',
+          paragraphs: [
+            'Anycon keeps your coding agents running on your own machine. The machine dials out to a small relay called the hub, and you open a web page on your phone to read what an agent did, approve or deny its requests, and start the next task. There is nothing to install on the phone, and you need no public IP, VPN, or port forwarding.',
+          ],
+        },
+        {
+          title: 'Three paragraphs',
+          paragraphs: [
+            'Anycon is for the moment an agent stops halfway through a task to ask whether it may run a command, and you are away from your desk. The agents (Claude Code and Codex natively, others through ACP) keep running on your own machine, in your real checkouts, with your local tools and credentials already in place. Anycon runs the agent CLIs you are already signed in to and doesn’t resell tokens. The code is Apache-2.0.',
+            'The machine that runs your agents (a Mac mini at home, a workstation, a server) runs the Anycon daemon and dials out to a small relay called the hub. You open the Web UI in any modern browser, pair it with a 16-character pairing code, then read sessions, approve or deny permission requests, reply, and start new work. A CLI and a TypeScript SDK do the same from a terminal or a script. The hub is one Docker image and one SQLite file, so you can run your own, or start on the public hub at hub.anycon.ai. Clients and the daemon talk over Noise end-to-end encryption, and the hub routes ciphertext and only sees metadata. The Web UI’s code is served by the hub, so using the Web UI means trusting that hub’s operator.',
+            'There is no isolation: agents run as your user on your machine, and workspace boundaries rely on the agent’s own permission prompts, not an OS sandbox. Your machine has to stay on, and keeping it online and backed up is up to you. The model API still sees your context: the Claude Code on your machine still sends prompts to its provider, and Anycon doesn’t change that. Anycon does not do terminals and remote shells, editors, issue tracking, or team collaboration.',
+          ],
+        },
+      ],
+    },
+    facts: {
+      heading: 'Fact sheet',
+      items: [
+        {
+          term: 'What it is',
+          desc: ['Software that lets you drive coding agents running on your own machine from a web page on a phone or laptop, a terminal, or a script.'],
+        },
+        { term: 'License', desc: ['Apache-2.0'] },
+        {
+          term: 'Current form',
+          desc: ['The daemon and the CLI are one binary (`anycon`), plus a hub relay and a Web UI. There is also a TypeScript SDK.'],
+        },
+        {
+          term: 'Daemon platforms',
+          desc: [
+            'macOS (Apple silicon and Intel)',
+            'Linux (x86_64 and arm64, glibc 2.35 or newer)',
+            'Windows (x64, Windows 10 1809 or newer)',
+          ],
+        },
+        {
+          term: 'Supported agents',
+          desc: [
+            'Claude Code: native adapter (bidirectional `stream-json`)',
+            'Codex: native adapter (`codex app-server`, `codex-cli` 0.157.0 or newer)',
+            'Antigravity CLI: native adapter (`agy acp`)',
+            'Gemini CLI: ACP v1 adapter. Personal users migrated to Antigravity CLI on June 18, 2026.',
+            'OpenCode, Goose, Kimi Code, Qwen Code, Cursor, GitHub Copilot, Pi: ACP v1 adapter. The command must already be on the daemon’s `PATH`. Nothing is fetched with `npx` / `uvx`.',
+            'Any other ACP agent: `anycon config set agents.acp.<name>.command "<command>"`',
+          ],
+        },
+        {
+          term: 'How the phone connects',
+          desc: ['It opens a web page in any modern browser. Nothing to install: no app store, no VPN app, no SSH client. Adding it to the home screen is optional.'],
+        },
+        {
+          term: 'How the machine connects',
+          desc: ['It dials out to the hub. You don’t need a public IP, a VPN, or port forwarding.'],
+        },
+        {
+          term: 'Public hub',
+          desc: ['hub.anycon.ai. It runs the same release as a self-hosted hub, and its free plan has one node (a machine running the daemon) per account. Its Web UI’s code is served by the hub, so using that Web UI means trusting its operator. For anything sensitive, run your own hub or use the CLI / SDK.'],
+        },
+        { term: 'Self-hosting', desc: ['The hub is one Docker image and one SQLite file.'] },
+      ],
+      repoTerm: 'Repository',
+      installHeading: 'Install the daemon and CLI',
+      installNote: 'The same binary is both. Run these on the machine that runs your agents.',
+      installMac: 'macOS, Linux',
+      installWin: 'Windows (PowerShell)',
+    },
+    privacy: {
+      heading: 'Privacy in brief',
+      lead: 'These are worded with care. Please keep them precise when you summarize them.',
+      items: [
+        'Session history is stored on your machine (the daemon), never on the hub. The daemon and every client talk over Noise end-to-end encryption. The hub sees metadata: which device talks to which, when, and how many bytes, plus account-level data like device names and account identifiers. The byte count of a compressed message also reflects how compressible its content is.',
+        'The Web UI’s code is served by the hub. Using the Web UI means trusting the operator of that hub. For sensitive use, self-host the hub, or use the CLI / SDK, whose code you install yourself.',
+        'A judgement backend is used only if you configure one. Once configured, Twin and rule extraction send to-do items, rules and session excerpts to it. With an api backend the daemon sends them over HTTPS straight to the model service you configured, not through the hub. With an agent backend your local agent CLI sends them to its own model service.',
+      ],
+      moreBefore: 'These are the key points. The full text is in ',
+      moreAfter: ': what accounts hold, what a hub’s admins can see and do, what the browser stores, pairing codes, dev server previews, which node settings a paired device can change, who the daemon contacts to check for and install updates, and the exact limits on MCP, to-dos, rules, Twin, and Twin links.',
+      threatBefore: 'The threat model is in ',
+      threatMid: ' and ',
+      threatAfter: '.',
+      threatNote: 'Both of those documents are written in Chinese.',
+    },
+    tradeoffs: {
+      heading: 'Trade-offs',
+      lead: 'Writers are welcome to quote these as they are.',
+      items: [
+        'No isolation. Agents run as your user on your machine. Workspace boundaries rely on the agent’s own permission prompts, not an OS sandbox.',
+        'Your machine has to stay on, and keeping it online and backed up is up to you.',
+        'The model API still sees your context. The Claude Code on your machine still sends prompts to its provider. Anycon doesn’t change that.',
+      ],
+      notInScope: 'Not in scope: terminals and remote shells, editors, issue tracking, team collaboration.',
+    },
+    media: {
+      heading: 'Images',
+      lead: 'Free to use with or without credit. Click an image to open the full-size file.',
+      imagesHeading: 'Screenshots and diagrams',
+      images: [
+        { file: 'hero.webp', caption: 'Animation: a request arrives, is allowed from a phone, and the agent fixes a failing test.', alt: 'Animation of a phone in front of the Anycon Web UI on a desktop: the inbox is empty, a permission request arrives, the session opens, Allow is tapped three times, and the agent fixes the failing test' },
+        { file: 'phone.webp', caption: 'On a phone: a finished session, a request waiting for approval, and the to-do list.', alt: 'Three phone screens: a finished session, a session waiting for approval of a command, and the to-do list' },
+        { file: 'session.webp', caption: 'A Claude Code session in the Web UI.', alt: 'A Claude Code session in the Web UI: the project tree on the left, and the conversation with an inline diff, tool calls, and approved requests' },
+        { file: 'changes.webp', caption: 'The Changes tab: what the agent changed on its own branch.', alt: 'The Changes tab of a session, showing the files the agent changed on its branch and the diff of one of them' },
+        { file: 'preview.webp', caption: 'Dev server preview opened next to a session.', alt: 'A session with the preview panel open, showing the storefront page served by the dev server the agent started' },
+        { file: 'inbox.webp', caption: 'The inbox: a command waiting for approval and a finished to-do to review.', alt: 'The inbox with a command waiting for approval, opened next to the list, and a finished to-do waiting for review' },
+        { file: 'cli.webp', caption: 'The CLI: `anycon new` streams a session into a terminal.', alt: 'A terminal running anycon new against a project, with the agent’s tool calls and its answer' },
+        { file: 'privacy.webp', caption: 'Privacy model: an encrypted channel between your devices and your machine, through the hub.', alt: 'Diagram: a Noise end-to-end encrypted channel runs between your devices (CLI, SDK, Web UI) and your machine (the daemon), passing through the hub. The hub routes ciphertext and sees metadata. Session history is stored on your machine. An arrow points from the hub to the Web UI: the Web UI’s code is served by the hub, so using it means trusting that hub’s operator, while the CLI and SDK are code you installed yourself' },
+      ],
+      logosHeading: 'Logos',
+      logos: [
+        { file: 'logo.svg', caption: 'Logo, color (SVG)', alt: 'Anycon logo, color', dark: false },
+        { file: 'logo-mono-black.svg', caption: 'Logo, black (SVG), for light backgrounds', alt: 'Anycon logo, black', dark: false },
+        { file: 'logo-mono-white.svg', caption: 'Logo, white (SVG), for dark backgrounds', alt: 'Anycon logo, white', dark: true },
+      ],
+    },
+    names: {
+      heading: 'Names and spelling',
+      items: [
+        { term: 'Anycon', body: 'Capital A, one word. Not “AnyCon” or “anycon” in prose. Use `anycon` in code style only for the binary and its commands.' },
+        { term: 'hub', body: 'Lowercase: “the hub”, “the public hub at hub.anycon.ai”. It is the small relay your machine and your browser both reach.' },
+        { term: 'daemon', body: 'The part that runs on your machine and starts the agents. It is the same binary as the CLI.' },
+        { term: 'CLI, Web UI, TypeScript SDK', body: 'The three ways to drive a session. The Web UI is a page in a browser, so nothing needs to be installed from an app store. Adding it to the home screen is optional.' },
+        { term: 'node', body: 'A machine running the daemon, as in “one node per account”.' },
+        { term: 'About privacy', body: 'Say “the hub only sees metadata” and “the Web UI’s code is served by the hub”. Please don’t write that the hub can never see content.' },
+      ],
     },
   },
   notFound: {
