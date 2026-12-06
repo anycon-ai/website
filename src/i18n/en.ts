@@ -190,11 +190,6 @@ export const en = {
           'Animation: a prompt sent from the MacBook at the office travels to the Mac mini at home as ciphertext through the hub, and is saved into the session history on the Mac mini. The reply travels back the same way. The hub shows only metadata.',
       },
     ],
-    caveat: {
-      title: 'The one big caveat',
-      body: 'The Web UI’s code is served by the hub. A malicious or compromised hub could serve modified JavaScript and read keys and plaintext in your browser. Using the Web UI means trusting the operator of that hub. For sensitive use, self-host the hub, or use the CLI / SDK, whose code you install yourself.',
-      link: 'Full threat model and security policy',
-    },
     // 动画画面里的短标签
     viz: {
       home: 'home',
@@ -351,7 +346,7 @@ anycon pair               # prints a 16-character code and a pairing link`,
     // 「还需要装好并登录 <agent>」拆成两段，中间是 agent 名
     startNote: ['You also need ', ' installed and signed in on that machine. Run anycon agents to list the agents the daemon found.'],
     selfHost: 'Prefer your own hub? Self-host it',
-    securityHeading: 'End-to-end encrypted, with one caveat',
+    securityHeading: 'End-to-end encrypted',
     securityBody:
       'Session history stays on your machine. Your devices and the daemon talk over Noise end-to-end encryption, and the hub routes ciphertext and sees metadata: which device talks to which, when, and how many bytes.',
     securityLink: 'How the encryption works',
@@ -395,7 +390,7 @@ anycon pair               # prints a 16-character code and a pairing link`,
         },
         {
           q: 'Does my code go through the hub?',
-          a: 'Session history stays on your machine. Your devices and the daemon talk over Noise end-to-end encryption; the hub routes ciphertext and sees metadata. The one caveat: the Web UI’s code is served by the hub, so using it means trusting that hub’s operator. For sensitive work, self-host the hub or use the CLI / SDK.',
+          a: 'Session history stays on your machine. Your devices and the daemon talk over Noise end-to-end encryption; the hub routes ciphertext and sees metadata. For sensitive work, you can self-host the hub or use the CLI / SDK.',
         },
         {
           q: 'Does Claude Code still send my prompts to its provider?',
@@ -457,7 +452,7 @@ anycon pair               # prints a 16-character code and a pairing link`,
         },
         {
           q: 'Does my code go through the hub?',
-          a: 'Session history stays on your machine. Your devices and the daemon talk over Noise end-to-end encryption; the hub routes ciphertext and sees metadata. The one caveat: the Web UI’s code is served by the hub, so using it means trusting that hub’s operator. For sensitive work, self-host the hub or use the CLI / SDK.',
+          a: 'Session history stays on your machine. Your devices and the daemon talk over Noise end-to-end encryption; the hub routes ciphertext and sees metadata. For sensitive work, you can self-host the hub or use the CLI / SDK.',
         },
         {
           q: 'Does Codex still send my prompts to its provider?',
@@ -523,7 +518,7 @@ anycon pair               # prints a 16-character code and a pairing link`,
         },
         {
           q: 'Does my code go through the hub?',
-          a: 'Session history stays on your machine. Your devices and the daemon talk over Noise end-to-end encryption; the hub routes ciphertext and sees metadata. The one caveat: the Web UI’s code is served by the hub, so using it means trusting that hub’s operator. For sensitive work, self-host the hub or use the CLI / SDK.',
+          a: 'Session history stays on your machine. Your devices and the daemon talk over Noise end-to-end encryption; the hub routes ciphertext and sees metadata. For sensitive work, you can self-host the hub or use the CLI / SDK.',
         },
         {
           q: 'Does Antigravity still send my prompts to its provider?',

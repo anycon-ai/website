@@ -51,7 +51,7 @@ The daemon checks once a day whether a newer release exists, and anycon.ai uses 
 
 ### Who else can see my sessions?
 
-Only devices paired with your node can open its sessions. Being signed in to your account isn't enough: a new device has to be paired, or unlocked with a code, an approval from a paired device, or the node password. The Web UI caveat above still applies. See [Pair browsers and phones](/docs/devices).
+Only devices paired with your node can open its sessions. Being signed in to your account isn't enough: a new device has to be paired, or unlocked with a code, an approval from a paired device, or the node password. See [Pair browsers and phones](/docs/devices).
 
 ## Using Anycon
 

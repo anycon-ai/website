@@ -50,7 +50,7 @@ The cost is that the hub has to be reachable by both sides, and your machine has
 
 Every device that pairs with a node gets its own end-to-end encrypted channel to it (Noise). Prompts, replies, diffs, files, and approvals travel inside that channel and are decrypted only on the node and on your device. The hub sees metadata: which device talks to which, when, and how many bytes, plus account-level data like device names and account identifiers.
 
-There is one caveat. The Web UI's code is served by the hub, so using the Web UI means trusting the operator of that hub. The CLI and SDK don't have this caveat, because you install their code yourself. [Privacy and security](/docs/privacy) explains what this means in practice and when to run your own hub.
+The Web UI's code is served by the hub, so using the Web UI means trusting the operator of that hub. The CLI and SDK run code you install yourself. [Privacy and security](/docs/privacy) explains what this means in practice and when to run your own hub.
 
 ## When something is offline
 

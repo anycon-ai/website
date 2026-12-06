@@ -75,7 +75,7 @@ It opens in a new tab. The node serves files read-only from that project's folde
 
 Previews run on a separate domain (`*.aiplace.app` on the public hub), and each one uses its own Noise tunnel to the daemon. The hub sees that a preview is open and how much traffic it carries, not the pages.
 
-The small loader page that sets up the tunnel is served by the hub, so the same trust caveat as the Web UI applies: a malicious or compromised hub could serve a modified loader. See [Privacy and security](/docs/privacy).
+The small loader page that sets up the tunnel is served by the hub, like the Web UI. See [Privacy and security](/docs/privacy).
 
 ## On a self-hosted hub
 
