@@ -25,7 +25,7 @@
 - `src/components/demo/` 首屏的产品演示：照着 Web UI 画的界面（会话 / 审批 / 改动 / 命令行四个场景），按脚本播放。界面固定是暗色：`Demo.astro` 给画面挂 `.ui-dark`（`global.css` 里暗色的那套 token，和系统暗色时整页用的是同一份），不跟随系统，也不是 stage.css 的深色舞台；上面的标签在界面外面，跟着页面走。Twin 只在左栏底部露一个入口和状态，有意不单独做场景、不加标签，留给用户自己去发现。时间线在构建时由 `timeline.ts` 算好写进 `data-*`，`player.ts` 只负责播放和切标签；没有 JS 或减少动效时显示每个场景的终态。界面文案照抄 Web UI 的中英文案（agent 给的文字在 Web UI 里不翻译，这里也不翻译），分支名、CLI 输出格式、「让 agent 提交」发的消息都要和主仓库对得上，主仓库改了这边跟着改。
 - 客户端脚本只有两个：演示的 `player.ts` 和文档页的复制按钮（`DocPage.astro`）。线上 nginx 的 CSP 是 `script-src 'self'`（配置在 infra 仓库），所以脚本必须是 `/_astro/` 下的外部文件：`astro.config.mjs` 里 `assetsInlineLimit: 0` 不让 Astro 内联，不要写 `is:inline` 的脚本，也不要引别的来源的脚本。脚本被拦时页面不报错，只是演示停在终态、标签点不动。
 - `public/` 的 logo、图标从主仓库 `web/public/` 复制，改 logo 要两边同步。
-- `public/press/` 的截图是从主仓库 `docs/assets/readme/{en,zh}/` 复制来的，README 截图更新后要重新复制。
+- `public/press/` 的截图是从主仓库 `docs/assets/readme/{en,zh}/` 复制来的，README 截图更新后要重新复制。`public/press/{en,zh}/explainer.mp4` 和 `explainer-poster.jpg` 是讲解视频和它的封面，由营销仓库的 Remotion 工程渲染（合成 `ep01-en-neutral`、`ep01-zh-neutral`；封面取第 1 镜结尾的标题卡，缩到约 960px 宽的 JPEG）。必须用这个不点名的版本：社交平台用的 `ep01-en` / `ep01-zh` 第 2 镜写了竞品名字，不能放到官网。
 
 ## 风格
 
