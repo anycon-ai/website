@@ -193,6 +193,7 @@ export const en = {
     caveat: {
       title: 'The one big caveat',
       body: 'The Web UI’s code is served by the hub. A malicious or compromised hub could serve modified JavaScript and read keys and plaintext in your browser. Using the Web UI means trusting the operator of that hub. For sensitive use, self-host the hub, or use the CLI / SDK, whose code you install yourself.',
+      link: 'Full threat model and security policy',
     },
     // 动画画面里的短标签
     viz: {
@@ -335,48 +336,6 @@ anycon pair               # prints a 16-character code and a pairing link`,
       },
     ],
     docsLink: 'Self-hosting guide',
-  },
-  clients: {
-    heading: 'Four clients, one protocol',
-    items: [
-      {
-        title: 'Web UI',
-        body: 'Served by the hub and installable as a PWA. Streaming Markdown, tool-call rendering, diffs, permission approvals, per-session worktrees, file attachments, dev server previews, full-text search, a read-only file browser, Web Push. English and Chinese.',
-      },
-      {
-        title: 'CLI',
-        body: 'Create sessions and stream output from any terminal. Answer permission requests inline.',
-      },
-      {
-        title: 'TypeScript SDK',
-        body: 'Pair once, then connect to a node and drive sessions from scripts and CI.',
-      },
-      {
-        title: 'MCP server',
-        body: 'anycon mcp runs an MCP server on stdio, so another agent can list, read, search, and drive the sessions on your node. It has no tool to approve permission requests; those stay with you.',
-      },
-    ],
-    cliCode: `anycon connect https://hub.example.com --code 7K3P-Q2MX-4FWD-H8RT
-anycon new --project my-app "run the tests and fix whatever fails"`,
-  },
-  privacy: {
-    heading: 'Privacy model',
-    items: [
-      'Session history is stored on your machine (the daemon), never on the hub.',
-      'The daemon and every client talk over Noise end-to-end encryption. The hub sees metadata: which device talks to which, when, and how many bytes, plus account-level data like device names and account identifiers.',
-      'The Web UI’s code is served by the hub. A malicious or compromised hub could serve modified JavaScript and read keys and plaintext in your browser. Using the Web UI means trusting the operator of that hub. For sensitive use, self-host the hub, or use the CLI / SDK, whose code you install yourself.',
-      'Pairing codes are generated on the daemon and never sent to the hub. Both sides derive the pre-shared key from the code with Argon2id.',
-      'Dev server previews run on a separate domain and travel through their own Noise tunnel to the daemon. The hub sees that a preview is open and how much traffic it carries, not the pages. The preview loader is also served by the hub, so the same trust caveat as the Web UI applies.',
-      'Anycon is not a sandbox.',
-    ],
-    link: 'Full threat model and security policy',
-  },
-  publicHub: {
-    heading: 'Public hub',
-    badge: 'Open',
-    body:
-      'hub.anycon.ai runs the same open-source release as every self-hosted hub, so you can try Anycon before hosting your own. Self-hosting remains the recommended way to use Anycon for anything sensitive: the Web UI’s code is served by the hub, so using it on the public hub means trusting its operator. On the public hub, use the CLI or SDK for sensitive work.',
-    link: 'Open hub.anycon.ai',
   },
   // 页尾的主按钮横幅，首页和 agent 页共用
   cta: {
