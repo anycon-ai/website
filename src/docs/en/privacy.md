@@ -9,9 +9,9 @@ This page explains what stays on your machine, what the hub can see, and which s
 
 - Session history is stored **on your machine** (the daemon), never on the hub.
 - The daemon and every client talk over **Noise end-to-end encryption**. The hub sees metadata: which device talks to which, when, and how many bytes, plus account-level data like device names and account identifiers.
-- **The Web UI's code is served by the hub.** A malicious or compromised hub could serve modified JavaScript and read keys and plaintext in your browser. Using the Web UI therefore means trusting the operator of that hub. For sensitive use, **self-host the hub**, or use the **CLI / SDK**, whose code you install yourself.
+- **The Web UI's code is served by the hub.** Using the Web UI means trusting the operator of that hub. For sensitive use, **self-host the hub**, or use the **CLI / SDK**, whose code you install yourself.
 - Pairing codes are generated on the daemon and never sent to the hub. The default 16-character code holds up against offline guessing even by a malicious hub.
-- **Dev server previews** run on a separate domain and travel through their own Noise tunnel to the daemon. The hub sees that a preview is open and how much traffic it carries, not the pages. The preview loader is also served by the hub, so the same trust caveat as the Web UI applies.
+- **Dev server previews** run on a separate domain and travel through their own Noise tunnel to the daemon. The hub sees that a preview is open and how much traffic it carries, not the pages. The preview loader is also served by the hub, like the Web UI.
 - **What agents can do through Anycon is limited by guardrails, not isolation.** `anycon mcp`, to-dos, rules, and Twin each restrict what an agent may do (none of them can approve a permission request), but an agent with a shell can work around most of those limits.
 - **The daemon checks for updates once a day, unless you turn it off.** The request to `anycon.ai` carries the version, OS, and architecture, and no account, device, or node identifier. Installing an update downloads it from GitHub; automatic installation is off by default.
 
