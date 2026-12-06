@@ -1,0 +1,187 @@
+---
+// 媒体资料页：给写文章、做视频的人一处拿全素材。两种语言共用，文案按 lang 从字典取。
+// 全部是静态内容，零客户端 JS；文字块是普通可选中的文本，不做复制按钮。
+import { dicts, links, type Lang } from '../i18n'
+import Code from './Code.astro'
+import Inline from './Inline.astro'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = dicts[lang].press
+// 命令原样照搬主仓库 README，不翻译
+const installMac = 'curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh'
+const installWin = 'irm https://github.com/anycon-ai/anycon/releases/latest/download/install.ps1 | iex'
+const privacyFullName = lang === 'en' ? 'docs/privacy.md' : 'docs/privacy.zh-CN.md'
+const privacyFull = lang === 'en' ? links.privacyFull : links.privacyFullZh
+const nav = [
+  ['describe', t.nav.describe],
+  ['facts', t.nav.facts],
+  ['privacy', t.nav.privacy],
+  ['tradeoffs', t.nav.tradeoffs],
+  ['media', t.nav.media],
+  ['names', t.nav.names],
+] as const
+const h2 = 'text-2xl font-semibold tracking-tight'
+const link = 'text-accent-text hover:underline'
+---
+
+<section class="mx-auto max-w-5xl px-5 pt-14 pb-10 md:pt-20">
+  <h1 class="text-4xl font-semibold leading-tight tracking-tight md:text-5xl">{t.heading}</h1>
+  <p class="mt-6 max-w-3xl text-lg leading-relaxed text-fg-muted">{t.intro}</p>
+  <p class="mt-4 text-sm"><a href={links.issues} class={link}>{t.issues} →</a></p>
+  <nav class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-fg-muted">
+    {nav.map(([id, label]) => <a href={`#${id}`} class="hover:text-fg">{label}</a>)}
+  </nav>
+</section>
+
+<section id="describe" class="scroll-mt-16 border-t border-border bg-bg-subtle">
+  <div class="mx-auto max-w-5xl px-5 py-14">
+    <h2 class={h2}>{t.describe.heading}</h2>
+    <p class="mt-3 max-w-3xl text-fg-muted">{t.describe.lead}</p>
+    <div class="mt-8 space-y-6">
+      {
+        t.describe.items.map((it) => (
+          <div>
+            <h3 class="font-semibold">{it.title}</h3>
+            <div class="mt-2 max-w-3xl space-y-3 rounded-xl border border-border bg-surface p-5 leading-relaxed shadow-card">
+              {it.paragraphs.map((p) => <p>{p}</p>)}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section id="facts" class="scroll-mt-16 border-t border-border">
+  <div class="mx-auto max-w-5xl px-5 py-14">
+    <h2 class={h2}>{t.facts.heading}</h2>
+    <dl class="mt-8 divide-y divide-border border-y border-border">
+      {
+        t.facts.items.map((it) => (
+          <div class="grid gap-1 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6">
+            <dt class="font-semibold">{it.term}</dt>
+            <dd class="min-w-0 text-fg-muted">
+              {it.desc.length === 1 ? (
+                <p class="leading-relaxed"><Inline text={it.desc[0]} /></p>
+              ) : (
+                <ul class="list-disc space-y-1 pl-5 leading-relaxed">
+                  {it.desc.map((d) => <li><Inline text={d} /></li>)}
+                </ul>
+              )}
+            </dd>
+          </div>
+        ))
+      }
+      <div class="grid gap-1 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6">
+        <dt class="font-semibold">{t.facts.repoTerm}</dt>
+        <dd class="min-w-0 break-words"><a href={links.repo} class={link}>{links.repo}</a></dd>
+      </div>
+    </dl>
+    <h3 class="mt-10 font-semibold">{t.facts.installHeading}</h3>
+    <p class="mt-1 text-sm text-fg-muted">{t.facts.installNote}</p>
+    <div class="mt-4 space-y-4">
+      <div>
+        <p class="mb-1 text-sm text-fg-subtle">{t.facts.installMac}</p>
+        <Code code={installMac} />
+      </div>
+      <div>
+        <p class="mb-1 text-sm text-fg-subtle">{t.facts.installWin}</p>
+        <Code code={installWin} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" class="scroll-mt-16 border-t border-border bg-bg-subtle">
+  <div class="mx-auto max-w-5xl px-5 py-14">
+    <h2 class={h2}>{t.privacy.heading}</h2>
+    <p class="mt-3 max-w-3xl text-fg-muted">{t.privacy.lead}</p>
+    <ul class="mt-6 max-w-3xl list-disc space-y-3 pl-5 leading-relaxed text-fg-muted">
+      {t.privacy.items.map((s) => <li>{s}</li>)}
+    </ul>
+    <p class="mt-6 max-w-3xl text-sm leading-relaxed text-fg-muted">
+      {t.privacy.moreBefore}<a href={privacyFull} class={link}>{privacyFullName}</a>{t.privacy.moreAfter}
+      {t.privacy.threatBefore}<a href={links.architectureThreat} class={link}>docs/architecture.md § 5.6</a>{t.privacy.threatMid}<a
+        href={links.security}
+        class={link}>SECURITY.md</a
+      >{t.privacy.threatAfter}
+      {t.privacy.threatNote}
+    </p>
+  </div>
+</section>
+
+<section id="tradeoffs" class="scroll-mt-16 border-t border-border">
+  <div class="mx-auto max-w-5xl px-5 py-14">
+    <h2 class={h2}>{t.tradeoffs.heading}</h2>
+    <p class="mt-3 max-w-3xl text-fg-muted">{t.tradeoffs.lead}</p>
+    <ul class="mt-6 max-w-3xl list-disc space-y-3 pl-5 leading-relaxed text-fg-muted">
+      {t.tradeoffs.items.map((s) => <li>{s}</li>)}
+    </ul>
+    <p class="mt-4 max-w-3xl text-sm text-fg-subtle">{t.tradeoffs.notInScope}</p>
+  </div>
+</section>
+
+<section id="media" class="scroll-mt-16 border-t border-border bg-bg-subtle">
+  <div class="mx-auto max-w-5xl px-5 py-14">
+    <h2 class={h2}>{t.media.heading}</h2>
+    <p class="mt-3 max-w-3xl text-fg-muted">{t.media.lead}</p>
+
+    <h3 class="mt-8 font-semibold">{t.media.imagesHeading}</h3>
+    <ul class="mt-4 grid gap-6 sm:grid-cols-2">
+      {
+        t.media.images.map((it) => (
+          <li class="overflow-hidden rounded-xl border border-border bg-surface shadow-card">
+            <a href={`/press/${lang}/${it.file}`} class="block bg-bg-muted">
+              <img
+                src={`/press/${lang}/${it.file}`}
+                alt={it.alt}
+                loading="lazy"
+                decoding="async"
+                class="aspect-[16/10] w-full object-contain"
+              />
+            </a>
+            <p class="p-4 text-sm leading-relaxed text-fg-muted">
+              <Inline text={it.caption} />
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3 class="mt-12 font-semibold">{t.media.logosHeading}</h3>
+    <ul class="mt-4 grid gap-6 sm:grid-cols-3">
+      {
+        t.media.logos.map((it) => (
+          <li class="overflow-hidden rounded-xl border border-border bg-surface shadow-card">
+            <a
+              href={`/${it.file}`}
+              class:list={['flex items-center justify-center p-8', it.dark ? 'bg-[#17171c]' : 'bg-white']}
+            >
+              <img src={`/${it.file}`} alt={it.alt} width="96" height="96" class="h-24 w-24" />
+            </a>
+            <p class="p-4 text-sm leading-relaxed text-fg-muted">{it.caption}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section id="names" class="scroll-mt-16 border-t border-border">
+  <div class="mx-auto max-w-5xl px-5 py-14">
+    <h2 class={h2}>{t.names.heading}</h2>
+    <dl class="mt-8 divide-y divide-border border-y border-border">
+      {
+        t.names.items.map((it) => (
+          <div class="grid gap-1 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6">
+            <dt class="font-semibold">{it.term}</dt>
+            <dd class="min-w-0 leading-relaxed text-fg-muted"><Inline text={it.body} /></dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro'
+import Press from '../../components/Press.astro'
+import { dicts } from '../../i18n'
+
+const t = dicts.zh.press
+---
+
+<Base lang="zh" page="press" title={t.metaTitle} description={t.metaDescription}><Press lang="zh" /></Base>

@@ -1,0 +1,10 @@
+---
+// 行内文字：用反引号包住的片段渲染成等宽的 <code>，其余原样输出。
+interface Props {
+  text: string
+}
+const { text } = Astro.props
+const parts = text.split('`')
+---
+
+{parts.map((p, i) => (i % 2 === 1 ? <code class="rounded bg-bg-muted px-1 py-0.5 font-mono text-[0.875em] break-words">{p}</code> : p))}

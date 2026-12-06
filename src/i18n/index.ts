@@ -27,16 +27,21 @@ export const links = {
   security: 'https://github.com/anycon-ai/anycon/blob/main/SECURITY.md',
   releases: 'https://github.com/anycon-ai/anycon/releases',
   changelog: 'https://github.com/anycon-ai/anycon/blob/main/CHANGELOG.md',
+  issues: 'https://github.com/anycon-ai/anycon/issues',
+  privacyFull: 'https://github.com/anycon-ai/anycon/blob/main/docs/privacy.md',
+  architectureThreat: 'https://github.com/anycon-ai/anycon/blob/main/docs/architecture.md#56-威胁模型',
+  privacyFullZh: 'https://github.com/anycon-ai/anycon/blob/main/docs/privacy.zh-CN.md',
 } as const
 
 // 站内页面的路径：英文不带语言前缀，中文在 /zh/ 下。
 // 文档页写成 'docs'（文档首页）或 'docs/<slug>'，路径就是它本身。
-type FixedPage = 'home' | 'privacy' | 'terms' | 'notFound' | 'claudeCode' | 'codex' | 'antigravity' | 'agents'
+type FixedPage = 'home' | 'privacy' | 'terms' | 'press' | 'notFound' | 'claudeCode' | 'codex' | 'antigravity' | 'agents'
 type DocsPage = 'docs' | `docs/${string}`
 export type Page = FixedPage | DocsPage
 const slugs: Record<Exclude<FixedPage, 'home'>, string> = {
   privacy: 'privacy',
   terms: 'terms',
+  press: 'press',
   notFound: '404',
   claudeCode: 'claude-code',
   codex: 'codex',
