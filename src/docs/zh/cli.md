@@ -22,7 +22,7 @@ description: 在终端里开会话、看 agent 干活、批准它的请求，可
 
 ## 在另一台机器上用 CLI
 
-在那台机器上[安装 `anycon`](/zh/docs/install)。不需要 `anycon init`，也不需要跑 daemon：CLI 作为客户端设备和你的节点配对。前提是节点已经在你的账号下；照[开始使用](/zh/docs)配对过浏览器，就已经是了。
+在那台机器上[安装 `anycon`](/zh/docs/install/)。不需要 `anycon init`，也不需要跑 daemon：CLI 作为客户端设备和你的节点配对。前提是节点已经在你的账号下；照[开始使用](/zh/docs/)配对过浏览器，就已经是了。
 
 ### 用短码配对
 
@@ -57,7 +57,7 @@ CLI 会问你的邮箱，以及 hub 发到邮箱里的 6 位验证码。接着�
 | `code` | 输入接入码：来自已配对设备上的**添加设备**，或节点上的 `anycon pair --enroll`。 |
 | `password` | 输入节点口令（用 `anycon passwd` 设置）。 |
 
-想跳过这些提问，就一次给全：`anycon connect https://hub.anycon.ai --node mac-mini --via password --email you@example.com`。账号接入需要交互式终端，脚本里请用短码配对。登录只用于这一步：CLI 是一台设备，不会一直保持账号登录。如果你的 hub 只提供 GitHub 或 Google 登录，请用短码配对。接入码和节点口令的细节见[配对浏览器和手机](/zh/docs/devices)。
+想跳过这些提问，就一次给全：`anycon connect https://hub.anycon.ai --node mac-mini --via password --email you@example.com`。账号接入需要交互式终端，脚本里请用短码配对。登录只用于这一步：CLI 是一台设备，不会一直保持账号登录。如果你的 hub 只提供 GitHub 或 Google 登录，请用短码配对。接入码和节点口令的细节见[配对浏览器和手机](/zh/docs/devices/)。
 
 ### 查看和移除配对
 
@@ -91,7 +91,7 @@ CLI 先打印会话 id，然后把 agent 的回复流式输出到终端。每次
 
 - `--agent codex` 选 agent。只有不止一个 agent 就绪时才需要。
 - `--model`、`--thinking`、`--mode` 的值是 `anycon agents` 列出的 id。
-- `--worktree` 在新的 Git worktree 和分支里工作，`--here` 在项目目录本身工作。都不给就按节点的默认设置。见 [Worktree 与改动](/zh/docs/worktrees)。
+- `--worktree` 在新的 Git worktree 和分支里工作，`--here` 在项目目录本身工作。都不给就按节点的默认设置。见 [Worktree 与改动](/zh/docs/worktrees/)。
 - `--file report.pdf` 附一个文件，重复使用可以附多个。
 - 不给 `--project` 就是不属于任何项目的 scratch 会话。
 - `--no-wait` 只打印会话 id 就返回。
@@ -125,7 +125,7 @@ anycon cancel last
 
 `anycon ls` 列出最近的 20 个会话；`--all` 包括已归档的，`--status waiting` 只看等你处理的。凡是要给会话的地方，都可以给完整 id、不重复的 id 前缀，或者 `last`（最近的那个会话）。
 
-`send` 再发一条消息并流式输出回复。`attach` 先补上你错过的内容，再跟着会话往下看；Ctrl+C 只是断开，agent 继续干活。`cancel` 中断当前这一轮。`history` 打印整段对话。轮次、排队的消息和归档见[会话与审批](/zh/docs/sessions)。
+`send` 再发一条消息并流式输出回复。`attach` 先补上你错过的内容，再跟着会话往下看；Ctrl+C 只是断开，agent 继续干活。`cancel` 中断当前这一轮。`history` 打印整段对话。轮次、排队的消息和归档见[会话与审批](/zh/docs/sessions/)。
 
 ## 全局选项
 
@@ -179,11 +179,11 @@ hub 对每台设备只允许一条连接，而每条经过 hub 的 CLI 命令都
 
 | 命令 | 作用 |
 | --- | --- |
-| `anycon init` | 把这台机器设成节点：询问 hub、workspace 和名字，生成配置、密钥和 workspace 文件夹，然后问要不要启动 daemon、配对浏览器。见[安装 daemon](/zh/docs/install) |
+| `anycon init` | 把这台机器设成节点：询问 hub、workspace 和名字，生成配置、密钥和 workspace 文件夹，然后问要不要启动 daemon、配对浏览器。见[安装 daemon](/zh/docs/install/) |
 | `anycon daemon` | 在前台运行 daemon |
 | `anycon service` | 后台服务的 `install`、`uninstall`、`start`、`stop`、`restart`、`status` |
-| `anycon doctor` | 检查 daemon、hub 连接、agent 和服务，并给出修复办法。见[故障排查](/zh/docs/troubleshooting) |
-| `anycon config` | 读写 `config.toml`：`get`、`set`、`edit`，`path` 打印它的路径。见[配置](/zh/docs/configuration) |
+| `anycon doctor` | 检查 daemon、hub 连接、agent 和服务，并给出修复办法。见[故障排查](/zh/docs/troubleshooting/) |
+| `anycon config` | 读写 `config.toml`：`get`、`set`、`edit`，`path` 打印它的路径。见[配置](/zh/docs/configuration/) |
 | `anycon logs` | 显示 daemon 的日志，`-f` 持续跟随 |
 | `anycon stats` | 运行时长、会话数、磁盘占用和 hub 连接状态 |
 | `anycon version` | 版本和平台 |
@@ -193,7 +193,7 @@ hub 对每台设备只允许一条连接，而每条经过 hub 的 CLI 命令都
 
 | 命令 | 作用 |
 | --- | --- |
-| `anycon pair` | 为新设备生成短码；`--qr` 画二维码，`--enroll` 生成接入码。见[配对浏览器和手机](/zh/docs/devices) |
+| `anycon pair` | 为新设备生成短码；`--qr` 画二维码，`--enroll` 生成接入码。见[配对浏览器和手机](/zh/docs/devices/) |
 | `anycon passwd` | 设置、修改、停用或查看节点口令 |
 | `anycon devices` | 列出和这个节点配对的设备 |
 | `anycon revoke` | 吊销一台设备 |
@@ -207,7 +207,7 @@ hub 对每台设备只允许一条连接，而每条经过 hub 的 CLI 命令都
 | 命令 | 作用 |
 | --- | --- |
 | `anycon agents` | 列出 agent 及其模型和权限模式；`--refresh` 重新检测 |
-| `anycon projects` | 列出项目，或者 `create`、`clone`、`link`、`unlink`、`browse`、`rename`、`trash`。见[项目](/zh/docs/projects) |
+| `anycon projects` | 列出项目，或者 `create`、`clone`、`link`、`unlink`、`browse`、`rename`、`trash`。见[项目](/zh/docs/projects/) |
 
 ### 会话
 
@@ -232,7 +232,7 @@ hub 对每台设备只允许一条连接，而每条经过 hub 的 CLI 命令都
 
 | 命令 | 作用 |
 | --- | --- |
-| `anycon diff` | 查看会话的改动。见 [Worktree 与改动](/zh/docs/worktrees) |
+| `anycon diff` | 查看会话的改动。见 [Worktree 与改动](/zh/docs/worktrees/) |
 | `anycon sync` | 把 base 上的新提交合并进会话的分支 |
 | `anycon worktrees` | 列出 Anycon 建的 worktree，或者 `remove` 其中一个 |
 
@@ -248,7 +248,7 @@ hub 对每台设备只允许一条连接，而每条经过 hub 的 CLI 命令都
 
 | 命令 | 作用 |
 | --- | --- |
-| `anycon todo` | 添加、列出、关闭清单项，或者把它交给 agent。见[待处理与清单](/zh/docs/inbox-todos) |
-| `anycon rule` | 添加、确认和管理规则，告诉 agent 你希望怎么干活。见[规则](/zh/docs/rules) |
-| `anycon twin` | 配置 Twin，回答它的问题。见 [Twin](/zh/docs/twin) |
-| `anycon mcp` | 运行一个 MCP server，让别的 agent 操作会话。见[让别的 agent 操作会话](/zh/docs/mcp) |
+| `anycon todo` | 添加、列出、关闭清单项，或者把它交给 agent。见[待处理与清单](/zh/docs/inbox-todos/) |
+| `anycon rule` | 添加、确认和管理规则，告诉 agent 你希望怎么干活。见[规则](/zh/docs/rules/) |
+| `anycon twin` | 配置 Twin，回答它的问题。见 [Twin](/zh/docs/twin/) |
+| `anycon mcp` | 运行一个 MCP server，让别的 agent 操作会话。见[让别的 agent 操作会话](/zh/docs/mcp/) |

@@ -11,7 +11,7 @@ hub 是你的机器和各个设备共同连接的中继。这一页在你自己�
 - **没有节点数限制。** 自建 hub 默认没有配额，想接多少台机器、多少个设备都行。
 - **账号的元数据留在你手里。** hub 只看到元数据（哪个设备和哪个设备通信、什么时候、多少字节），自建时这些元数据也在你自己的服务器上。
 
-会话历史从来不在 hub 上，自建的和公共的都一样。几种用法的对比见[隐私与安全](/zh/docs/privacy)。
+会话历史从来不在 hub 上，自建的和公共的都一样。几种用法的对比见[隐私与安全](/zh/docs/privacy/)。
 
 ## 需要准备什么
 
@@ -84,11 +84,11 @@ curl https://hub.example.com/healthz
 
 打开 `https://hub.example.com`，把 token 粘进**访问 token**，点**登录**。之后这个浏览器会一直保持登录。账号下还没有接上任何机器，所以 hub 会打开引导页，下一步要用的命令已经填好了。
 
-想让别人也能用，或者用邮箱、GitHub 登录，见[登录与账号](/zh/docs/hub-accounts)。
+想让别人也能用，或者用邮箱、GitHub 登录，见[登录与账号](/zh/docs/hub-accounts/)。
 
 ## 5. 接上你的机器
 
-在跑 agent 的机器上，从[开始使用](/zh/docs)的第 2 步做起。`anycon init` 问 hub 的时候，输入你自己 hub 的地址，不要用默认的公共 hub。想一次粘贴全部命令的话，改用选项把值直接给上：
+在跑 agent 的机器上，从[开始使用](/zh/docs/)的第 2 步做起。`anycon init` 问 hub 的时候，输入你自己 hub 的地址，不要用默认的公共 hub。想一次粘贴全部命令的话，改用选项把值直接给上：
 
 ```bash
 anycon init --hub https://hub.example.com --workspace ~/anycon --name mac-mini --yes
@@ -96,7 +96,7 @@ anycon service install
 anycon pair
 ```
 
-这里的地址要和你在浏览器里打开的完全一致：`anycon init` 和 `anycon pair` 打印的配对链接就是用它拼出来的。然后按[开始使用](/zh/docs)里说的，在浏览器里输入配对短码。
+这里的地址要和你在浏览器里打开的完全一致：`anycon init` 和 `anycon pair` 打印的配对链接就是用它拼出来的。然后按[开始使用](/zh/docs/)里说的，在浏览器里输入配对短码。
 
 ## 用 Docker Compose 跑
 
@@ -141,7 +141,7 @@ docker compose up -d
 docker compose logs hub
 ```
 
-仓库里还有一份[带 Postgres 的 compose 文件](https://github.com/anycon-ai/anycon/blob/main/docker/compose.postgres.yml)。什么时候值得用它，见[备份与升级](/zh/docs/hub-operations)。
+仓库里还有一份[带 Postgres 的 compose 文件](https://github.com/anycon-ai/anycon/blob/main/docker/compose.postgres.yml)。什么时候值得用它，见[备份与升级](/zh/docs/hub-operations/)。
 
 ## 修改设置
 
@@ -161,7 +161,7 @@ docker rm anycon-hub
 | `ANYCON_PREVIEW_URL` | 开启 dev server 预览，见下文。 |
 | `ANYCON_VAPID_SUBJECT` | 可选，留给推送服务的联系方式，比如 `mailto:you@example.com`。 |
 
-登录相关的设置见[登录与账号](/zh/docs/hub-accounts)，存储、限额和日志见[备份与升级](/zh/docs/hub-operations)。全部变量见[部署指南](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md)。
+登录相关的设置见[登录与账号](/zh/docs/hub-accounts/)，存储、限额和日志见[备份与升级](/zh/docs/hub-operations/)。全部变量见[部署指南](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md)。
 
 ## hub 放在家里：局域网和公网地址
 
@@ -177,7 +177,7 @@ docker rm anycon-hub
 
 ## dev server 预览：预览域名
 
-[dev server 预览](/zh/docs/preview)需要另一个泛域名：每个预览开在 `https://<label>.<预览域名>` 上。没配的话，Web UI 会提示「这个 hub 没有开启预览。」需要准备：
+[dev server 预览](/zh/docs/preview/)需要另一个泛域名：每个预览开在 `https://<label>.<预览域名>` 上。没配的话，Web UI 会提示「这个 hub 没有开启预览。」需要准备：
 
 1. **一条泛域名 DNS 记录**：`*.<预览域名>` 指向 hub 所在的服务器。
 2. **一张泛域名证书**。Let's Encrypt 只通过 DNS 验证签发泛域名证书，所以 Caddy 要用带你的 DNS 服务商插件的构建。
@@ -188,7 +188,7 @@ docker rm anycon-hub
 
 ## 推送通知
 
-Web Push 不用配置。hub 第一次启动时生成密钥，存在卷里的 `/data/vapid.json`。记得备份这个文件：丢了的话，所有浏览器都要重新开启通知。推送需要 HTTPS 地址；iOS 上只有添加到主屏幕的网页应用才收得到。怎么开启见[通知](/zh/docs/notifications)。
+Web Push 不用配置。hub 第一次启动时生成密钥，存在卷里的 `/data/vapid.json`。记得备份这个文件：丢了的话，所有浏览器都要重新开启通知。推送需要 HTTPS 地址；iOS 上只有添加到主屏幕的网页应用才收得到。怎么开启见[通知](/zh/docs/notifications/)。
 
 ## 镜像标签和钉住版本
 
@@ -201,7 +201,7 @@ Web Push 不用配置。hub 第一次启动时生成密钥，存在卷里的 `/d
 | `latest` | 最新的正式版本。 |
 | `edge`、`sha-<提交>` | main 分支。不是正式版本；除非 daemon 也从同一个提交构建，否则别用。 |
 
-hub 搭好之后就钉住一个确切的版本：把 `latest` 换成[发布页](https://github.com/anycon-ai/anycon/releases)上的版本号。Web UI 的代码来自镜像，用会变的标签，浏览器里跑的代码可能在你不知道的时候就换了。升级要有意识地做，见[备份与升级](/zh/docs/hub-operations)。
+hub 搭好之后就钉住一个确切的版本：把 `latest` 换成[发布页](https://github.com/anycon-ai/anycon/releases)上的版本号。Web UI 的代码来自镜像，用会变的标签，浏览器里跑的代码可能在你不知道的时候就换了。升级要有意识地做，见[备份与升级](/zh/docs/hub-operations/)。
 
 ## 从公共 hub 搬过来
 
@@ -235,12 +235,12 @@ hub 搭好之后就钉住一个确切的版本：把 `latest` 换成[发布页](
    anycon pair
    ```
 
-6. 按[配对浏览器和手机](/zh/docs/devices)把手机和其他设备重新配对。在旧 hub 上建立的 [Twin](/zh/docs/twin) 连接会失效，要重新连。
+6. 按[配对浏览器和手机](/zh/docs/devices/)把手机和其他设备重新配对。在旧 hub 上建立的 [Twin](/zh/docs/twin/) 连接会失效，要重新连。
 
-一切正常之后，可以在公共 hub 的**账号设置 → 个人资料 → 删除账号…**里删掉那边的账号。daemon 连不上的话，运行 `anycon doctor`，再看[故障排查](/zh/docs/troubleshooting)。
+一切正常之后，可以在公共 hub 的**账号设置 → 个人资料 → 删除账号…**里删掉那边的账号。daemon 连不上的话，运行 `anycon doctor`，再看[故障排查](/zh/docs/troubleshooting/)。
 
 ## 接下来
 
-- [登录与账号](/zh/docs/hub-accounts)：邀请别人，用邮箱、GitHub 或 Google 登录，开放注册。
-- [备份与升级](/zh/docs/hub-operations)：备份什么、怎么升级、怎么盯着 hub。
-- [隐私与安全](/zh/docs/privacy)：在你的 hub 和公共 hub 上，谁看得到什么。
+- [登录与账号](/zh/docs/hub-accounts/)：邀请别人，用邮箱、GitHub 或 Google 登录，开放注册。
+- [备份与升级](/zh/docs/hub-operations/)：备份什么、怎么升级、怎么盯着 hub。
+- [隐私与安全](/zh/docs/privacy/)：在你的 hub 和公共 hub 上，谁看得到什么。

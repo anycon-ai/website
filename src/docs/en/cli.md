@@ -22,7 +22,7 @@ When a client command targets the daemon on the same machine, the CLI skips the 
 
 ## Use the CLI from another machine
 
-[Install `anycon`](/docs/install) on the other machine. You don't need `anycon init` or a daemon there: the CLI pairs with your node as a client device. The node must already belong to your account, which it does once you have paired a browser with it as in [Getting started](/docs).
+[Install `anycon`](/docs/install/) on the other machine. You don't need `anycon init` or a daemon there: the CLI pairs with your node as a client device. The node must already belong to your account, which it does once you have paired a browser with it as in [Getting started](/docs/).
 
 ### Pair with a code
 
@@ -57,7 +57,7 @@ The CLI asks for your email address and the 6-digit code the hub emails you. The
 | `code` | Type an access code from **Add device** on a paired device, or from `anycon pair --enroll` on the node. |
 | `password` | Type the node password, set with `anycon passwd`. |
 
-To skip the questions, pass them up front: `anycon connect https://hub.anycon.ai --node mac-mini --via password --email you@example.com`. Joining needs an interactive terminal; in scripts, use a pairing code. The sign-in only lasts for this step: the CLI is a device, not a signed-in account. If your hub only offers GitHub or Google sign-in, use a pairing code. [Pair browsers and phones](/docs/devices) explains access codes and node passwords.
+To skip the questions, pass them up front: `anycon connect https://hub.anycon.ai --node mac-mini --via password --email you@example.com`. Joining needs an interactive terminal; in scripts, use a pairing code. The sign-in only lasts for this step: the CLI is a device, not a signed-in account. If your hub only offers GitHub or Google sign-in, use a pairing code. [Pair browsers and phones](/docs/devices/) explains access codes and node passwords.
 
 ### See and remove pairings
 
@@ -91,7 +91,7 @@ The CLI prints the session id and streams the agent's reply into the terminal. E
 
 - `--agent codex` picks the agent. You only need it when more than one agent is ready.
 - `--model`, `--thinking`, and `--mode` take the ids that `anycon agents` lists.
-- `--worktree` works in a new Git worktree and branch, `--here` in the project directory itself. Without either, the node's default applies. See [Worktrees and changes](/docs/worktrees).
+- `--worktree` works in a new Git worktree and branch, `--here` in the project directory itself. Without either, the node's default applies. See [Worktrees and changes](/docs/worktrees/).
 - `--file report.pdf` attaches a file. Repeat it for more files.
 - Leave out `--project` for a scratch session that isn't tied to a project.
 - `--no-wait` prints only the session id and returns.
@@ -125,7 +125,7 @@ anycon cancel last
 
 `anycon ls` shows the 20 most recent sessions; `--all` includes archived ones, and `--status waiting` shows the ones waiting for you. Wherever a command takes a session, you can give its id, a unique prefix of it, or `last` for the most recent session.
 
-`send` sends another message and streams the reply. `attach` replays what you missed and follows the session; Ctrl+C detaches, and the agent keeps working. `cancel` interrupts the current turn. `history` prints the whole conversation. [Sessions and approvals](/docs/sessions) explains turns, queued messages, and archiving.
+`send` sends another message and streams the reply. `attach` replays what you missed and follows the session; Ctrl+C detaches, and the agent keeps working. `cancel` interrupts the current turn. `history` prints the whole conversation. [Sessions and approvals](/docs/sessions/) explains turns, queued messages, and archiving.
 
 ## Global options
 
@@ -179,11 +179,11 @@ Run remote commands one after another instead: start with `anycon new --no-wait`
 
 | Command | What it does |
 | --- | --- |
-| `anycon init` | Set up this machine as a node: ask for the hub, workspace, and name, create the config, keys, and workspace folder, then offer to start the daemon and pair a browser. See [Install the daemon](/docs/install) |
+| `anycon init` | Set up this machine as a node: ask for the hub, workspace, and name, create the config, keys, and workspace folder, then offer to start the daemon and pair a browser. See [Install the daemon](/docs/install/) |
 | `anycon daemon` | Run the daemon in the foreground |
 | `anycon service` | `install`, `uninstall`, `start`, `stop`, `restart`, or `status` the background service |
-| `anycon doctor` | Check the daemon, hub connection, agents, and service, with fixes. See [Troubleshooting](/docs/troubleshooting) |
-| `anycon config` | `get`, `set`, `edit`, or print the `path` of `config.toml`. See [Configuration](/docs/configuration) |
+| `anycon doctor` | Check the daemon, hub connection, agents, and service, with fixes. See [Troubleshooting](/docs/troubleshooting/) |
+| `anycon config` | `get`, `set`, `edit`, or print the `path` of `config.toml`. See [Configuration](/docs/configuration/) |
 | `anycon logs` | Show the daemon's log; `-f` keeps following it |
 | `anycon stats` | Uptime, session count, disk use, and hub connection |
 | `anycon version` | Version and platform |
@@ -193,7 +193,7 @@ Run remote commands one after another instead: start with `anycon new --no-wait`
 
 | Command | What it does |
 | --- | --- |
-| `anycon pair` | Print a pairing code for a new device; `--qr` draws a QR code, `--enroll` makes an access code. See [Pair browsers and phones](/docs/devices) |
+| `anycon pair` | Print a pairing code for a new device; `--qr` draws a QR code, `--enroll` makes an access code. See [Pair browsers and phones](/docs/devices/) |
 | `anycon passwd` | Set, change, turn off, or check the node password |
 | `anycon devices` | List the devices paired with this node |
 | `anycon revoke` | Revoke a device |
@@ -207,7 +207,7 @@ Run remote commands one after another instead: start with `anycon new --no-wait`
 | Command | What it does |
 | --- | --- |
 | `anycon agents` | List agents with their models and permission modes; `--refresh` checks again |
-| `anycon projects` | List projects, or `create`, `clone`, `link`, `unlink`, `browse`, `rename`, and `trash` them. See [Projects](/docs/projects) |
+| `anycon projects` | List projects, or `create`, `clone`, `link`, `unlink`, `browse`, `rename`, and `trash` them. See [Projects](/docs/projects/) |
 
 ### Sessions
 
@@ -232,7 +232,7 @@ Run remote commands one after another instead: start with `anycon new --no-wait`
 
 | Command | What it does |
 | --- | --- |
-| `anycon diff` | Show a session's changes. See [Worktrees and changes](/docs/worktrees) |
+| `anycon diff` | Show a session's changes. See [Worktrees and changes](/docs/worktrees/) |
 | `anycon sync` | Merge new commits from the base into the session's branch |
 | `anycon worktrees` | List the worktrees Anycon created, or `remove` one |
 
@@ -248,7 +248,7 @@ Run remote commands one after another instead: start with `anycon new --no-wait`
 
 | Command | What it does |
 | --- | --- |
-| `anycon todo` | Add, list, close, and hand out to-do items. See [Inbox and to-dos](/docs/inbox-todos) |
-| `anycon rule` | Add, confirm, and manage rules for how agents work. See [Rules](/docs/rules) |
-| `anycon twin` | Configure Twin and answer its questions. See [Twin](/docs/twin) |
-| `anycon mcp` | Run an MCP server so other agents can drive sessions. See [Let other agents drive sessions](/docs/mcp) |
+| `anycon todo` | Add, list, close, and hand out to-do items. See [Inbox and to-dos](/docs/inbox-todos/) |
+| `anycon rule` | Add, confirm, and manage rules for how agents work. See [Rules](/docs/rules/) |
+| `anycon twin` | Configure Twin and answer its questions. See [Twin](/docs/twin/) |
+| `anycon mcp` | Run an MCP server so other agents can drive sessions. See [Let other agents drive sessions](/docs/mcp/) |

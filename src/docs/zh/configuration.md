@@ -27,7 +27,7 @@ Windows 上没有 `daemon.sock`，命令改走命名管道。
 
 你的项目不在这个目录里，而是在运行 `anycon init` 时选的 workspace 里，默认是 `~/anycon`。
 
-> 会话历史只存在这个目录里，hub 上没有，所以要备份它。也要把它当私密文件看待：`keys/` 里是节点的私钥，`daemon.db` 里是明文的对话。备份和搬迁会话历史用的 `anycon export` 见[使用 CLI](/zh/docs/cli)。
+> 会话历史只存在这个目录里，hub 上没有，所以要备份它。也要把它当私密文件看待：`keys/` 里是节点的私钥，`daemon.db` 里是明文的对话。备份和搬迁会话历史用的 `anycon export` 见[使用 CLI](/zh/docs/cli/)。
 
 ### 换一个目录
 
@@ -69,7 +69,7 @@ anycon config edit
 
 有几个保护机器的开关在那里只能关、不能开：危险权限模式、开发服务器预览和 Twin。要重新打开，得在那台机器上用 `anycon config set`。agent 的命令、目录和 hub 地址只能在机器上改。
 
-每个 agent 自己的设置在**节点设置 → Agent** 里，见 [Agent](/zh/docs/agents)。
+每个 agent 自己的设置在**节点设置 → Agent** 里，见 [Agent](/zh/docs/agents/)。
 
 ### 需要重启的设置
 
@@ -94,9 +94,9 @@ anycon service restart
 | --- | --- | --- |
 | `hub.url` | `anycon init` 时设定 | 这个节点连哪个 hub。要重启。 |
 | `hub.name` | 机器名 | 节点在 Web UI 里显示的名字。要重启。 |
-| `hub.group` | 空 | 这个节点属于哪个[空间](/zh/docs/spaces)。 |
+| `hub.group` | 空 | 这个节点属于哪个[空间](/zh/docs/spaces/)。 |
 | `workspace.root` | `~/anycon` | 放项目的主目录。要重启。 |
-| `workspace.extra_roots` | `[]` | 另外几个目录，它们的子文件夹同样是项目，比如 `'["/Volumes/work/projects"]'`。要重启。见[项目](/zh/docs/projects)。 |
+| `workspace.extra_roots` | `[]` | 另外几个目录，它们的子文件夹同样是项目，比如 `'["/Volumes/work/projects"]'`。要重启。见[项目](/zh/docs/projects/)。 |
 | `workspace.link_roots` | `["~"]` | 可以把哪些范围里的已有目录关联为项目。`[]` 表示不允许关联。 |
 | `workspace.trash_retention_days` | `30` | 删掉的项目在回收站里留多久。要重启。 |
 | `sessions.max_concurrent` | `6` | 同时最多几个会话在跑。其余的排队。 |
@@ -108,20 +108,20 @@ anycon service restart
 | `agents.<id>.enabled` | `true` | 打开或关掉一个 agent。ACP agent 是 `agents.acp.<id>.enabled`。 |
 | `agents.<id>.command` | 常用的命令 | 运行哪个程序，比如写完整路径。除 ACP agent 外要重启。 |
 | `agents.<id>.start_timeout` | `2m` | 会话等 agent 第一段输出的时间，10 秒到 1 小时。 |
-| `worktree.default` | `worktree` | git 项目里的新会话是在自己的 [worktree](/zh/docs/worktrees) 里开始，还是直接在项目目录里（`local`）。 |
+| `worktree.default` | `worktree` | git 项目里的新会话是在自己的 [worktree](/zh/docs/worktrees/) 里开始，还是直接在项目目录里（`local`）。 |
 | `worktree.branch_prefix` | `anycon` | 新 worktree 的分支名是 `anycon/<名字>`。 |
-| `enroll.approval` | `true` | 允许同一账号的新设备用扫码或接入码加入。见[配对浏览器和手机](/zh/docs/devices)。 |
+| `enroll.approval` | `true` | 允许同一账号的新设备用扫码或接入码加入。见[配对浏览器和手机](/zh/docs/devices/)。 |
 | `enroll.password` | `true` | 设了节点口令时，允许新设备用口令加入。 |
-| `preview.enabled` | `true` | 允许 [dev server 预览](/zh/docs/preview)。设为 `false` 也会断开已经打开的预览。 |
+| `preview.enabled` | `true` | 允许 [dev server 预览](/zh/docs/preview/)。设为 `false` 也会断开已经打开的预览。 |
 | `preview.allow_ports` | `[]` | 不是会话打开的、也允许预览的端口，比如 `'[3000]'`。 |
-| `notify.turn_finished` | `when_unwatched` | 一轮结束时什么情况下通知你：`always`、`when_unwatched` 或 `never`。见[通知](/zh/docs/notifications)。 |
+| `notify.turn_finished` | `when_unwatched` | 一轮结束时什么情况下通知你：`always`、`when_unwatched` 或 `never`。见[通知](/zh/docs/notifications/)。 |
 | `update.check` | `true` | [每天一次的更新检查](#每天一次的更新检查)。 |
-| `update.auto` | `false` | 每日检查发现新版本时自己安装。只对[能自己更新的安装](/zh/docs/install#升级)有效。 |
+| `update.auto` | `false` | 每日检查发现新版本时自己安装。只对[能自己更新的安装](/zh/docs/install/#升级)有效。 |
 | `update.remote` | `true` | 允许已配对的设备在节点设置里用**立即更新**开始更新。 |
 | `log.level` | `info` | 日志的详细程度：`error`、`warn`、`info`、`debug` 或 `trace`。 |
 | `log.retention_days` | `7` | 日志保留几天。旧文件在 daemon 启动时清理。要重启。 |
 
-规则、判断后端和 Twin 的设置分别见[规则](/zh/docs/rules)和 [Twin](/zh/docs/twin)。`anycon init` 生成的 `config.toml` 里还有更多设置和注释，全部设置的说明见 [daemon 规格](https://github.com/anycon-ai/anycon/blob/main/docs/spec/daemon.md)。
+规则、判断后端和 Twin 的设置分别见[规则](/zh/docs/rules/)和 [Twin](/zh/docs/twin/)。`anycon init` 生成的 `config.toml` 里还有更多设置和注释，全部设置的说明见 [daemon 规格](https://github.com/anycon-ai/anycon/blob/main/docs/spec/daemon.md)。
 
 ## 环境变量
 
@@ -133,11 +133,11 @@ anycon service restart
 | `ANYCON_<段>__<键>` | 覆盖任何一个设置，各部分之间用两个下划线：`ANYCON_SESSIONS__MAX_CONCURRENT=2`。列表按 TOML 写。键名里带连字符的（比如 `agents.claude-code.*`）不能这样设。 |
 | `NO_COLOR` | CLI 输出不带颜色。 |
 
-daemon 从它自己的进程环境里读这些变量，比如你在终端或容器里运行 `anycon daemon` 的时候。作为服务运行时，它看不到你在 shell 配置文件里 export 的变量；只有 `ANYCON_HOME` 例外，`anycon service install` 会把它记下来。服务的话请改用 `anycon config set`。agent 则不同，它们拿到的是你登录 shell 的环境，见 [Agent](/zh/docs/agents#服务用的不是终端里的-path)。被环境变量覆盖的设置在 Web UI 里是只读的。
+daemon 从它自己的进程环境里读这些变量，比如你在终端或容器里运行 `anycon daemon` 的时候。作为服务运行时，它看不到你在 shell 配置文件里 export 的变量；只有 `ANYCON_HOME` 例外，`anycon service install` 会把它记下来。服务的话请改用 `anycon config set`。agent 则不同，它们拿到的是你登录 shell 的环境，见 [Agent](/zh/docs/agents/#服务用的不是终端里的-path)。被环境变量覆盖的设置在 Web UI 里是只读的。
 
 ## 每天一次的更新检查
 
-daemon 启动几分钟后，以及之后大约每天一次，会问 `https://anycon.ai/releases.json` 有没有新版本。有的话，你会在 `anycon doctor`、**节点设置 → 关于**的**更新**一栏，以及 daemon 的日志里看到。检查只提示新版本，只有打开了 `update.auto`，daemon 才会自己安装。怎么升级、哪些安装能自己更新，见[安装 daemon](/zh/docs/install#升级)。
+daemon 启动几分钟后，以及之后大约每天一次，会问 `https://anycon.ai/releases.json` 有没有新版本。有的话，你会在 `anycon doctor`、**节点设置 → 关于**的**更新**一栏，以及 daemon 的日志里看到。检查只提示新版本，只有打开了 `update.auto`，daemon 才会自己安装。怎么升级、哪些安装能自己更新，见[安装 daemon](/zh/docs/install/#升级)。
 
 请求里只有一个 `User-Agent`，写着版本、系统和架构，比如 `anycon/0.4.6 (macos; aarch64)`；没有账号、设备或节点的标识，也没有会话内容。anycon.ai 的服务器和它前面的网络服务商看得到请求的 IP 地址和时间。项目把这些请求记在访问日志里最多 30 天，用来按国家、版本和平台统计活跃的 daemon 数量，之后只保留计数。
 
@@ -149,4 +149,4 @@ daemon 启动几分钟后，以及之后大约每天一次，会问 `https://any
 anycon config set update.check false
 ```
 
-马上生效。也可以在 daemon 的环境里设 `ANYCON_UPDATE_CHECK=0`。已配对的设备不能远程修改 `update.check`、`update.auto` 和 `update.remote`，它们只能在机器上改。详见[隐私与安全](/zh/docs/privacy#每天一次的更新检查)和[隐私政策](/zh/privacy)。
+马上生效。也可以在 daemon 的环境里设 `ANYCON_UPDATE_CHECK=0`。已配对的设备不能远程修改 `update.check`、`update.auto` 和 `update.remote`，它们只能在机器上改。详见[隐私与安全](/zh/docs/privacy/#每天一次的更新检查)和[隐私政策](/zh/privacy/)。

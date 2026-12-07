@@ -22,7 +22,7 @@ Anycon 自己不带 agent。daemon 运行的是那台机器上已经装好、登
 | Pi | `pi` | ACP | `pi-acp`，用 `npm i -g pi-acp` 安装 |
 | 别的 ACP agent | 你起的名字 | ACP | 见[添加别的 ACP agent](#添加别的-acp-agent) |
 
-**原生 adapter** 直接用 agent 自己的接口。[ACP](https://agentclientprotocol.com)（Agent Client Protocol）是很多 agent 都支持的开放协议，Anycon 用的是它的 v1。会话能做什么取决于 agent 本身，比如[规则](/zh/docs/rules)只送得到接受系统提示词的 agent，通用的 ACP agent 不接受。
+**原生 adapter** 直接用 agent 自己的接口。[ACP](https://agentclientprotocol.com)（Agent Client Protocol）是很多 agent 都支持的开放协议，Anycon 用的是它的 v1。会话能做什么取决于 agent 本身，比如[规则](/zh/docs/rules/)只送得到接受系统提示词的 agent，通用的 ACP agent 不接受。
 
 Gemini CLI 仍然可以经 ACP 使用，不过个人用户已经在 2026 年 6 月 18 日迁到了 Antigravity CLI。如果你也在其中，请改装 Antigravity CLI。
 
@@ -154,4 +154,4 @@ anycon config set permissions.allow_dangerous_modes false
 
 节点会记住新会话的默认选项。在**节点设置 → Agent** 里，每个 agent 都有**新会话的默认选项**，选好后点**保存为节点默认**，你所有设备上的新会话都会用它。
 
-怎么给一个会话选这些、之后怎么改，见[会话与审批](/zh/docs/sessions)。agent 不见了或者起不来，见[故障排查](/zh/docs/troubleshooting#agent)。
+怎么给一个会话选这些、之后怎么改，见[会话与审批](/zh/docs/sessions/)。agent 不见了或者起不来，见[故障排查](/zh/docs/troubleshooting/#agent)。

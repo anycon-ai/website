@@ -18,12 +18,27 @@ export async function docsByLang(lang: Lang): Promise<Map<DocSlug, DocEntry>> {
     if (missing.length > 0) throw new Error(`docs: src/docs/${l}/ is missing ${missing.join(', ')}`)
     if (extra.length > 0) throw new Error(`docs: src/docs/${l}/ has pages not in src/docs/nav.ts: ${extra.join(', ')}`)
   }
+  for (const e of all) {
+    const bad = slashlessLinks(e.body ?? '')
+    if (bad.length > 0) throw new Error(`docs: src/docs/${e.id}.md links to ${bad.join(', ')}; end site paths with / (e.g. /docs/install/)`)
+  }
   const map = new Map<DocSlug, DocEntry>()
   for (const slug of docOrder) {
     const entry = all.find((e) => e.id === `${lang}/${slug}`)
     if (entry) map.set(slug, entry)
   }
   return map
+}
+
+// 站内链接要以 / 结尾：页面构建成 <slug>/index.html，线上不带 / 的地址会 301 过去，
+// 搜索引擎会把这些链接记成「网页会自动重定向」。最后一段带扩展名的（文件）不算。
+function slashlessLinks(body: string): string[] {
+  const out: string[] = []
+  for (const m of body.matchAll(/\]\((\/[^)\s?#]*)[^)\s]*\)/g)) {
+    const path = m[1] ?? ''
+    if (!path.endsWith('/') && !path.slice(path.lastIndexOf('/') + 1).includes('.')) out.push(path)
+  }
+  return out
 }
 
 // [...slug] 路由的参数：文档首页没有 slug

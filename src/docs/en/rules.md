@@ -3,11 +3,11 @@ title: Rules
 description: Write down how you want work done, so the sessions you hand to-dos to start with it in their system prompt. Rules an agent proposes do nothing until you confirm them.
 ---
 
-A rule is one or two sentences about how you want agents to work, such as "Write the failing test first, then the fix" or "Don't add dependencies without asking me". Anycon puts your active rules into the system prompt of the sessions you hand [to-dos](/docs/inbox-todos) to, so you don't have to repeat yourself in every task.
+A rule is one or two sentences about how you want agents to work, such as "Write the failing test first, then the fix" or "Don't add dependencies without asking me". Anycon puts your active rules into the system prompt of the sessions you hand [to-dos](/docs/inbox-todos/) to, so you don't have to repeat yourself in every task.
 
 ## Where rules apply
 
-- **Sessions opened for a to-do.** Every session started with **Let an agent handle it**, `anycon todo run`, or by [Twin](/docs/twin) gets the active rules in its system prompt. Twin also reads your active rules when it decides what to do.
+- **Sessions opened for a to-do.** Every session started with **Let an agent handle it**, `anycon todo run`, or by [Twin](/docs/twin/) gets the active rules in its system prompt. Twin also reads your active rules when it decides what to do.
 - **Sessions you start yourself** get them only if you turn on **Rules in sessions you start yourself** in **Node settings → Limits**. It is off by default.
 - **Agents without a system prompt**, such as generic ACP agents, don't get rules. The dispatch dialog tells you before you hand a to-do over.
 
@@ -17,7 +17,7 @@ Rules never change permissions. They don't approve or deny requests, don't chang
 
 ## Scope and limits
 
-- **Per node.** Each node keeps its own rules. A rule for all projects can also be kept in step across the nodes of a [space](/docs/spaces): set **Sync scope** to **Group nodes** when you save it, and use **Align group nodes** on the Rules page to compare the copies.
+- **Per node.** Each node keeps its own rules. A rule for all projects can also be kept in step across the nodes of a [space](/docs/spaces/): set **Sync scope** to **Group nodes** when you save it, and use **Align group nodes** on the Rules page to compare the copies.
 - **Per project.** **Applies to** is either **All projects** on the node or one project. A session gets the rules for all projects plus the rules for its own project.
 - **Size.** A session gets at most 4096 bytes of rules, including a fixed opening line. Chinese and other non-Latin text take more bytes per character. A change that would go over is refused when the rule would take effect, so nothing is ever cut off silently. Merge or disable a few rules first.
 - **Stale rules.** An active rule that no session or Twin decision has used for 60 days becomes **Stale**. It is no longer given to agents and doesn't count toward the size limit. **Restore** brings it back.
@@ -36,7 +36,7 @@ There are three other ways to get a rule:
 
 - **Record as a rule.** On a permission request or question card, **Record as a rule** sits next to the answer buttons. It opens the editor with a sentence filled in from the request and your choice. It doesn't answer the request, and you have to change the text into your own words before you can save it.
 - **Always do this.** When you answer an agent's question or a Twin question, tick **Always do this**. After the answer goes through, the same editor opens.
-- **Extract rules.** In a session's **More** menu, **Extract rules** sends the decisions you made in that session (your answers, interjections and what you said after cancelling, with a little of the agent's text around them) to the judgment backend you configured, which suggests rules. They arrive as rules to review. It needs a judgment backend in `config.toml`, see [Configuration](/docs/configuration). Automatic extraction is off unless you turn on **Extract rules automatically**.
+- **Extract rules.** In a session's **More** menu, **Extract rules** sends the decisions you made in that session (your answers, interjections and what you said after cancelling, with a little of the agent's text around them) to the judgment backend you configured, which suggests rules. They arrive as rules to review. It needs a judgment backend in `config.toml`, see [Configuration](/docs/configuration/). Automatic extraction is off unless you turn on **Extract rules automatically**.
 
 ## Review rules an agent proposes
 
@@ -81,11 +81,11 @@ Inside an agent session that Anycon started, `anycon rule add` only proposes, an
 
 ## What rules can't do
 
-> Rules are text the agent may ignore, not a defense against prompt injection. The "proposed by an agent" mark is self-reported, so an agent with a shell can still write a rule that is active at once. What really protects you is that you read and confirm proposed rules, and the size limit. See [Privacy and security](/docs/privacy#agents-and-anycons-guardrails).
+> Rules are text the agent may ignore, not a defense against prompt injection. The "proposed by an agent" mark is self-reported, so an agent with a shell can still write a rule that is active at once. What really protects you is that you read and confirm proposed rules, and the size limit. See [Privacy and security](/docs/privacy/#agents-and-anycons-guardrails).
 
 ## Where to next
 
-- [Inbox and to-dos](/docs/inbox-todos): hand a to-do to an agent and see the rules it gets.
-- [Twin](/docs/twin): Twin's decisions follow your rules too.
-- [Configuration](/docs/configuration): judgment backends for extracting rules.
-- [Several machines and spaces](/docs/spaces): sync rules across the nodes of a space.
+- [Inbox and to-dos](/docs/inbox-todos/): hand a to-do to an agent and see the rules it gets.
+- [Twin](/docs/twin/): Twin's decisions follow your rules too.
+- [Configuration](/docs/configuration/): judgment backends for extracting rules.
+- [Several machines and spaces](/docs/spaces/): sync rules across the nodes of a space.

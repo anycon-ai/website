@@ -2,7 +2,7 @@
 updated: '2026-11-01'
 ---
 
-These Terms govern your use of the public Anycon hub at **hub.anycon.ai** (the "Service"). By creating an account or using the Service, you agree to these Terms and to the [Privacy Policy](/privacy). If you do not agree, do not use the Service.
+These Terms govern your use of the public Anycon hub at **hub.anycon.ai** (the "Service"). By creating an account or using the Service, you agree to these Terms and to the [Privacy Policy](/privacy/). If you do not agree, do not use the Service.
 
 ## 1. Who we are
 

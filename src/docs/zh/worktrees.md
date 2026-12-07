@@ -117,10 +117,10 @@ Codex 用 Workspace 模式时，在 worktree 里 `git commit` 会请求审批。
 | 删除会话，连同 worktree 和分支 | `anycon delete last --remove-worktree --delete-branch` |
 | 列出或删掉留下的 worktree | `anycon worktrees`、`anycon worktrees remove <id>` |
 
-`--branch <名字>` 指定分支名。`--worktree` 和 `--here` 都不给时，`anycon new` 按节点的**新会话的工作位置**来，开不了 worktree 就退回项目目录。见[使用 CLI](/zh/docs/cli)。
+`--branch <名字>` 指定分支名。`--worktree` 和 `--here` 都不给时，`anycon new` 按节点的**新会话的工作位置**来，开不了 worktree 就退回项目目录。见[使用 CLI](/zh/docs/cli/)。
 
 ## 接下来
 
-- [会话与审批](/zh/docs/sessions)：模型、权限模式，以及怎么回答请求。
-- [dev server 预览](/zh/docs/preview)：打开 agent 在 worktree 里跑起来的应用。
-- [待处理与清单](/zh/docs/inbox-todos)：把清单里的一项交给 agent，它会在自己的 worktree 里开工。
+- [会话与审批](/zh/docs/sessions/)：模型、权限模式，以及怎么回答请求。
+- [dev server 预览](/zh/docs/preview/)：打开 agent 在 worktree 里跑起来的应用。
+- [待处理与清单](/zh/docs/inbox-todos/)：把清单里的一项交给 agent，它会在自己的 worktree 里开工。

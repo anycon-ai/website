@@ -42,7 +42,7 @@ FAIL sleep              the machine sleeps after 10 min; it cannot receive messa
 | `blobs` | 附件，以及磁盘是否还剩至少 1 GiB。 |
 | `update` | 有没有新版本。这一项永远不算失败。 |
 
-如果你给[规则](/zh/docs/rules)或 [Twin](/zh/docs/twin) 配了判断后端，还有一行 `judge` 检查它，有问题时显示 `warn`。
+如果你给[规则](/zh/docs/rules/)或 [Twin](/zh/docs/twin/) 配了判断后端，还有一行 `judge` 检查它，有问题时显示 `warn`。
 
 daemon 没在运行时 `anycon doctor` 照样能用，它会自己检查能查的那些项。
 
@@ -87,7 +87,7 @@ daemon 不会把你的对话写进日志，但日志里可能有路径、项目�
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 ```
 
-Windows 上，安装程序会把 `%LOCALAPPDATA%\Programs\anycon\bin` 加进用户的 `PATH`，新开一个 PowerShell 窗口就行。见[安装 daemon](/zh/docs/install)。
+Windows 上，安装程序会把 `%LOCALAPPDATA%\Programs\anycon\bin` 加进用户的 `PATH`，新开一个 PowerShell 窗口就行。见[安装 daemon](/zh/docs/install/)。
 
 ### daemon 没在运行
 
@@ -110,7 +110,7 @@ the data in … was written by a newer version of anycon (database migration …
 
 新版本可能会升级 daemon 的数据库，旧版本读不了升级后的数据。0.4 之前的版本提示的是 *migration … was previously applied but is missing in the resolved migrations*。
 
-要么重新装回新版本；要么运行 `anycon service stop`，把升级前备份的 `~/.anycon/` 放回去，再运行 `anycon service start`。备份之后节点上发生的事都会丢。怎么安全地升级见[安装 daemon](/zh/docs/install#升级)。
+要么重新装回新版本；要么运行 `anycon service stop`，把升级前备份的 `~/.anycon/` 放回去，再运行 `anycon service start`。备份之后节点上发生的事都会丢。怎么安全地升级见[安装 daemon](/zh/docs/install/#升级)。
 
 ### 注销之后 daemon 就停了
 
@@ -166,7 +166,7 @@ sudo pmset -a sleep 0
 
 1. 装好 agent 之后马上再查一次：`anycon agents --refresh`，或者在**节点设置 → Agent** 里点**重新检测**。
 2. 看 `anycon agents` 给它打印的 `issue:` 和 `hint:` 两行。
-3. agent 在终端里能用、在 Anycon 里不行，是服务用的 `PATH` 不一样，见[服务用的不是终端里的 PATH](/zh/docs/agents#服务用的不是终端里的-path)。
+3. agent 在终端里能用、在 Anycon 里不行，是服务用的 `PATH` 不一样，见[服务用的不是终端里的 PATH](/zh/docs/agents/#服务用的不是终端里的-path)。
 4. 显示**已禁用**的话，把它打开：`anycon config set agents.<id>.enabled true`。
 
 OpenCode、Goose 这类 ACP agent 要等命令装好之后才会出现。Anycon 从不替你下载 agent。
@@ -192,7 +192,7 @@ npm i -g @openai/codex@latest
 
 这一轮以 *agent did not respond within 2 minutes* 结束：在启动超时之内，agent 一点输出都没有。对话很长时更容易出现，因为模型开始回答要更久。
 
-再发一次。如果总是这样，就在**节点设置 → Agent** 里调大这个 agent 的启动超时，或者运行 `anycon config set agents.<id>.start_timeout 5m`，见 [Agent](/zh/docs/agents#启动超时)。agent 一直不回应的话，在机器的终端里试试它，再看看 `anycon logs`。
+再发一次。如果总是这样，就在**节点设置 → Agent** 里调大这个 agent 的启动超时，或者运行 `anycon config set agents.<id>.start_timeout 5m`，见 [Agent](/zh/docs/agents/#启动超时)。agent 一直不回应的话，在机器的终端里试试它，再看看 `anycon logs`。
 
 ### 少了某个权限模式
 
@@ -256,7 +256,7 @@ anycon config set permissions.allow_dangerous_modes true
 
 ## 收不到通知
 
-确认这个浏览器开了通知；iOS 上还要确认你是从主屏幕上的图标打开 Anycon 的。默认情况下，只有没有任何设备正在看那个会话时，一轮结束才会通知你。各平台的设置步骤见[通知](/zh/docs/notifications)。
+确认这个浏览器开了通知；iOS 上还要确认你是从主屏幕上的图标打开 Anycon 的。默认情况下，只有没有任何设备正在看那个会话时，一轮结束才会通知你。各平台的设置步骤见[通知](/zh/docs/notifications/)。
 
 ## 报告 bug 或安全问题
 

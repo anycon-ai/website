@@ -75,14 +75,14 @@ agent 经常把报告写成项目里的 HTML 文件，比如测试覆盖率页�
 
 预览跑在单独的域名上（公共 hub 用的是 `*.aiplace.app`），每个预览经它自己的 Noise 隧道到 daemon。hub 看得到有一个预览开着、流量多大，看不到页面内容。
 
-建立隧道的那个加载页由 hub 下发，和 Web UI 一样。见[隐私与安全](/zh/docs/privacy)。
+建立隧道的那个加载页由 hub 下发，和 Web UI 一样。见[隐私与安全](/zh/docs/privacy/)。
 
 ## 在自建 hub 上
 
-预览需要一个专门的域名，配好泛域名解析和证书，由运行 hub 的人来设置。没有的话，**预览**视图不会出现。见[自建 hub](/zh/docs/self-host)。
+预览需要一个专门的域名，配好泛域名解析和证书，由运行 hub 的人来设置。没有的话，**预览**视图不会出现。见[自建 hub](/zh/docs/self-host/)。
 
 ## 接下来
 
-- [会话与审批](/zh/docs/sessions)：让 agent 启动服务，跟着看它在做什么。
-- [Worktree 与改动](/zh/docs/worktrees)：同一个应用的几个分支并排跑起来。
-- [配置](/zh/docs/configuration)：所有 `preview.*` 设置。
+- [会话与审批](/zh/docs/sessions/)：让 agent 启动服务，跟着看它在做什么。
+- [Worktree 与改动](/zh/docs/worktrees/)：同一个应用的几个分支并排跑起来。
+- [配置](/zh/docs/configuration/)：所有 `preview.*` 设置。

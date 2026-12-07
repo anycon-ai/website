@@ -25,7 +25,7 @@ description: 哪些东西留在你的机器上，hub 看得到什么，用 Web U
 | 公共 hub + CLI 或 SDK | 你自己装的代码。hub 转发密文，看得到元数据 | 留在公共 hub 上做敏感的工作 |
 | 自建 hub，任何客户端 | 你自己，加上跑 hub 的环境：服务器，以及终止 TLS 的反向代理 | 在浏览器和手机上做敏感的工作 |
 
-可以先用公共 hub，以后再搬到自己的 hub 上，见[自建 hub](/zh/docs/self-host)。
+可以先用公共 hub，以后再搬到自己的 hub 上，见[自建 hub](/zh/docs/self-host/)。
 
 不管选哪种，agent 背后的模型提供方照样看得到 agent 发给它的内容。你机器上的 Claude Code 依然把提示发给它的模型提供方，Anycon 不改变这一点。
 
@@ -64,16 +64,16 @@ Anycon 不是沙箱。agent 以你的用户身份跑在你的机器上，能用�
 
 Anycon 有几个功能能让 agent 自己多做一些事。它们各有限制，而且都不能批准权限请求：
 
-- [`anycon mcp`](/zh/docs/mcp) 让别的 agent 列出、搜索和操作你的会话。它没有批准或拒绝权限请求的工具。
-- agent 可以往你的[清单](/zh/docs/inbox-todos)里加事项，但不能修改或删除。它加的事项会标明是 agent 加的。
-- agent 提议的[规则](/zh/docs/rules)在你确认之前不起作用。
-- [Twin](/zh/docs/twin) 只在你允许的项目里开会话，而且总是打开 agent 的「不 push、不开 PR」选项。
+- [`anycon mcp`](/zh/docs/mcp/) 让别的 agent 列出、搜索和操作你的会话。它没有批准或拒绝权限请求的工具。
+- agent 可以往你的[清单](/zh/docs/inbox-todos/)里加事项，但不能修改或删除。它加的事项会标明是 agent 加的。
+- agent 提议的[规则](/zh/docs/rules/)在你确认之前不起作用。
+- [Twin](/zh/docs/twin/) 只在你允许的项目里开会话，而且总是打开 agent 的「不 push、不开 PR」选项。
 
 这些都是 Anycon 自己接口上的护栏。能执行 shell 命令的 agent 绕得开其中大部分，比如直接运行 `anycon`。Twin 和规则提炼会把清单事项和会话片段发给你配置的判断后端，只有你配置了才会发。
 
 ## 预览和 HTML 报告
 
-dev server 预览经它自己的端到端加密隧道到你的机器，用的是和 Web UI 不同的域名。默认情况下 daemon 只转发 agent 会话打开的端口。同一条隧道也用来打开 agent 在项目里写的 HTML 报告。报告里的脚本能读项目里的其他文件并发到别处，和一个开发中的应用一样，所以只打开你有理由信任的报告。见 [dev server 预览](/zh/docs/preview)。
+dev server 预览经它自己的端到端加密隧道到你的机器，用的是和 Web UI 不同的域名。默认情况下 daemon 只转发 agent 会话打开的端口。同一条隧道也用来打开 agent 在项目里写的 HTML 报告。报告里的脚本能读项目里的其他文件并发到别处，和一个开发中的应用一样，所以只打开你有理由信任的报告。见 [dev server 预览](/zh/docs/preview/)。
 
 ## 每天一次的更新检查
 
@@ -102,4 +102,4 @@ anycon config set update.check false
 
 请不要开公开的 issue。通过 GitHub 私密报告（[Anycon 仓库](https://github.com/anycon-ai/anycon/security)里的 **Security → Report a vulnerability**），或者发邮件到 security@anycon.ai。[安全策略](https://github.com/anycon-ai/anycon/blob/main/SECURITY.md)写了范围和已知的限制。
 
-hub.anycon.ai 上的公共 hub 适用它的[隐私政策](/zh/privacy)和[服务条款](/zh/terms)。
+hub.anycon.ai 上的公共 hub 适用它的[隐私政策](/zh/privacy/)和[服务条款](/zh/terms/)。

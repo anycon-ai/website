@@ -27,7 +27,7 @@ On Windows there is no `daemon.sock`. The command reaches the daemon over a name
 
 Your projects are not in this folder. They live in the workspace you chose when you ran `anycon init`, `~/anycon` by default.
 
-> Session history exists only in this folder, not on the hub, so back the folder up. Keep it private too: `keys/` holds the node's private key, and `daemon.db` holds your conversations in plain text. [Use the CLI](/docs/cli) covers `anycon export` for backing up and moving session history.
+> Session history exists only in this folder, not on the hub, so back the folder up. Keep it private too: `keys/` holds the node's private key, and `daemon.db` holds your conversations in plain text. [Use the CLI](/docs/cli/) covers `anycon export` for backing up and moving session history.
 
 ### Use another folder
 
@@ -69,7 +69,7 @@ The daemon notices changes to the file within a second, whichever way you make t
 
 A few switches that protect the machine can only be turned off from there: dangerous permission modes, dev server preview, and Twin. Turning them back on takes `anycon config set` on the machine itself. Agent commands, folders, and the hub address can only be changed on the machine.
 
-Per-agent settings are under **Node settings → Agents**. See [Agents](/docs/agents).
+Per-agent settings are under **Node settings → Agents**. See [Agents](/docs/agents/).
 
 ### Settings that need a restart
 
@@ -94,9 +94,9 @@ These are the settings you are most likely to change. Durations are written like
 | --- | --- | --- |
 | `hub.url` | set by `anycon init` | The hub this node connects to. Restart. |
 | `hub.name` | the machine's name | How the node appears in the Web UI. Restart. |
-| `hub.group` | empty | The [space](/docs/spaces) this node belongs to. |
+| `hub.group` | empty | The [space](/docs/spaces/) this node belongs to. |
 | `workspace.root` | `~/anycon` | The main folder for projects. Restart. |
-| `workspace.extra_roots` | `[]` | More folders whose subfolders are projects, such as `'["/Volumes/work/projects"]'`. Restart. See [Projects](/docs/projects). |
+| `workspace.extra_roots` | `[]` | More folders whose subfolders are projects, such as `'["/Volumes/work/projects"]'`. Restart. See [Projects](/docs/projects/). |
 | `workspace.link_roots` | `["~"]` | Where you may link existing folders as projects. `[]` turns linking off. |
 | `workspace.trash_retention_days` | `30` | How long deleted projects stay in the trash. Restart. |
 | `sessions.max_concurrent` | `6` | How many sessions can run a turn at the same time. The rest wait in a queue. |
@@ -108,20 +108,20 @@ These are the settings you are most likely to change. Durations are written like
 | `agents.<id>.enabled` | `true` | Turn an agent off or on. ACP agents: `agents.acp.<id>.enabled`. |
 | `agents.<id>.command` | the usual command | Which program to run, for example a full path. Restart, except for ACP agents. |
 | `agents.<id>.start_timeout` | `2m` | How long a session waits for the agent's first output. 10 seconds to 1 hour. |
-| `worktree.default` | `worktree` | Whether new sessions in a git project start in their own [worktree](/docs/worktrees) or in the project folder (`local`). |
+| `worktree.default` | `worktree` | Whether new sessions in a git project start in their own [worktree](/docs/worktrees/) or in the project folder (`local`). |
 | `worktree.branch_prefix` | `anycon` | New worktree branches are named `anycon/<name>`. |
-| `enroll.approval` | `true` | Let new devices of your account join by QR code or access code. See [Pair browsers and phones](/docs/devices). |
+| `enroll.approval` | `true` | Let new devices of your account join by QR code or access code. See [Pair browsers and phones](/docs/devices/). |
 | `enroll.password` | `true` | Let new devices join with the node password, if one is set. |
-| `preview.enabled` | `true` | Allow [dev server previews](/docs/preview). `false` also closes open ones. |
+| `preview.enabled` | `true` | Allow [dev server previews](/docs/preview/). `false` also closes open ones. |
 | `preview.allow_ports` | `[]` | Ports you can preview even when no session opened them, such as `'[3000]'`. |
-| `notify.turn_finished` | `when_unwatched` | When to notify you that a turn finished: `always`, `when_unwatched`, or `never`. See [Notifications](/docs/notifications). |
+| `notify.turn_finished` | `when_unwatched` | When to notify you that a turn finished: `always`, `when_unwatched`, or `never`. See [Notifications](/docs/notifications/). |
 | `update.check` | `true` | The [daily update check](#the-daily-update-check). |
-| `update.auto` | `false` | Install a newer release by itself when the daily check finds one. Only for [installations that can update themselves](/docs/install#update). |
+| `update.auto` | `false` | Install a newer release by itself when the daily check finds one. Only for [installations that can update themselves](/docs/install/#update). |
 | `update.remote` | `true` | Let paired devices start an update with **Update now** in the node's settings. |
 | `log.level` | `info` | How much the daemon logs: `error`, `warn`, `info`, `debug`, or `trace`. |
 | `log.retention_days` | `7` | How many days of logs to keep. Old files are removed when the daemon starts. Restart. |
 
-Settings for rules, judgement backends, and Twin are explained on [Rules](/docs/rules) and [Twin](/docs/twin). The `config.toml` that `anycon init` wrote lists more settings with comments, and the [daemon specification](https://github.com/anycon-ai/anycon/blob/main/docs/spec/daemon.md) (in Chinese) describes all of them.
+Settings for rules, judgement backends, and Twin are explained on [Rules](/docs/rules/) and [Twin](/docs/twin/). The `config.toml` that `anycon init` wrote lists more settings with comments, and the [daemon specification](https://github.com/anycon-ai/anycon/blob/main/docs/spec/daemon.md) (in Chinese) describes all of them.
 
 ## Environment variables
 
@@ -133,11 +133,11 @@ Settings for rules, judgement backends, and Twin are explained on [Rules](/docs/
 | `ANYCON_<SECTION>__<KEY>` | Overrides any setting, with two underscores between the parts: `ANYCON_SESSIONS__MAX_CONCURRENT=2`. Lists are written as TOML. Keys with a hyphen, such as `agents.claude-code.*`, can't be set this way. |
 | `NO_COLOR` | Turns off colors in the CLI's output. |
 
-The daemon reads these from its own environment, for example when you run `anycon daemon` in a terminal or in a container. A service doesn't see what you export in your shell profile, except `ANYCON_HOME`, which `anycon service install` records. For a service, use `anycon config set` instead. Agents are different: they get your login shell's environment, as [Agents](/docs/agents#the-service-doesnt-use-your-terminals-path) explains. A setting overridden by an environment variable shows as read-only in the Web UI.
+The daemon reads these from its own environment, for example when you run `anycon daemon` in a terminal or in a container. A service doesn't see what you export in your shell profile, except `ANYCON_HOME`, which `anycon service install` records. For a service, use `anycon config set` instead. Agents are different: they get your login shell's environment, as [Agents](/docs/agents/#the-service-doesnt-use-your-terminals-path) explains. A setting overridden by an environment variable shows as read-only in the Web UI.
 
 ## The daily update check
 
-A few minutes after it starts, and then about once a day, the daemon asks `https://anycon.ai/releases.json` whether a newer release exists. If there is one, you see it in `anycon doctor`, under **Updates** in **Node settings → About**, and in the daemon's log. The check only reports the new version. The daemon installs it by itself only if you turn on `update.auto`. [Install the daemon](/docs/install#update) explains how to update, and which installations can update themselves.
+A few minutes after it starts, and then about once a day, the daemon asks `https://anycon.ai/releases.json` whether a newer release exists. If there is one, you see it in `anycon doctor`, under **Updates** in **Node settings → About**, and in the daemon's log. The check only reports the new version. The daemon installs it by itself only if you turn on `update.auto`. [Install the daemon](/docs/install/#update) explains how to update, and which installations can update themselves.
 
 The request carries only a `User-Agent` with the version, OS, and architecture, such as `anycon/0.4.6 (macos; aarch64)`. It carries no account, device, or node identifier and no session content. anycon.ai's server and the network provider in front of it see the request's IP address and time. The project keeps these requests in an access log for at most 30 days, uses them to count active daemons by country, version, and platform, and afterwards keeps only the counts.
 
@@ -149,4 +149,4 @@ To turn it off:
 anycon config set update.check false
 ```
 
-This applies right away. You can also set `ANYCON_UPDATE_CHECK=0` in the daemon's environment. Paired devices can't change `update.check`, `update.auto`, or `update.remote` remotely: they can only be changed on the machine. See [Privacy and security](/docs/privacy#the-daily-update-check) and the [privacy policy](/privacy).
+This applies right away. You can also set `ANYCON_UPDATE_CHECK=0` in the daemon's environment. Paired devices can't change `update.check`, `update.auto`, or `update.remote` remotely: they can only be changed on the machine. See [Privacy and security](/docs/privacy/#the-daily-update-check) and the [privacy policy](/privacy/).

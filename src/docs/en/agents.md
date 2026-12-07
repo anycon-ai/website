@@ -22,7 +22,7 @@ Anycon doesn't ship an agent. The daemon runs the agent CLIs that are already in
 | Pi | `pi` | ACP | `pi-acp`, installed with `npm i -g pi-acp` |
 | Any other ACP agent | a name you choose | ACP | see [Add another ACP agent](#add-another-acp-agent) |
 
-A **native adapter** speaks the agent's own interface. [ACP](https://agentclientprotocol.com) (Agent Client Protocol) is an open protocol that many agents support, and Anycon uses version 1 of it. What a session can do depends on the agent. For example, [rules](/docs/rules) only reach agents that accept a system prompt, which generic ACP agents don't.
+A **native adapter** speaks the agent's own interface. [ACP](https://agentclientprotocol.com) (Agent Client Protocol) is an open protocol that many agents support, and Anycon uses version 1 of it. What a session can do depends on the agent. For example, [rules](/docs/rules/) only reach agents that accept a system prompt, which generic ACP agents don't.
 
 Gemini CLI still works through ACP, but personal users were moved to Antigravity CLI on June 18, 2026. If that includes you, install Antigravity CLI instead.
 
@@ -154,4 +154,4 @@ You can also turn this off from any paired device under **Node settings → Limi
 
 The node keeps default choices for new sessions. Set them under **Node settings → Agents** in each agent's **Defaults for new sessions**, then press **Save as node default**. They apply to new sessions from all your devices.
 
-[Sessions and approvals](/docs/sessions) shows how to pick these for a session and change them later. If an agent is missing or won't start, see [Troubleshooting](/docs/troubleshooting#agents).
+[Sessions and approvals](/docs/sessions/) shows how to pick these for a session and change them later. If an agent is missing or won't start, see [Troubleshooting](/docs/troubleshooting/#agents).

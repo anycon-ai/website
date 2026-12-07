@@ -117,10 +117,10 @@ These are under **Node settings → Limits**, in the **Worktrees** section, and 
 | Delete with worktree and branch | `anycon delete last --remove-worktree --delete-branch` |
 | List or remove leftover worktrees | `anycon worktrees`, `anycon worktrees remove <id>` |
 
-`--branch <name>` sets the branch name. Without `--worktree` or `--here`, `anycon new` follows the node's **Where new sessions start** setting and falls back to the project folder when a worktree isn't possible. See [Use the CLI](/docs/cli).
+`--branch <name>` sets the branch name. Without `--worktree` or `--here`, `anycon new` follows the node's **Where new sessions start** setting and falls back to the project folder when a worktree isn't possible. See [Use the CLI](/docs/cli/).
 
 ## Where to next
 
-- [Sessions and approvals](/docs/sessions): models, permission modes and answering requests.
-- [Dev server preview](/docs/preview): open the app an agent is running in its worktree.
-- [Inbox and to-dos](/docs/inbox-todos): hand a to-do to an agent, which starts it in its own worktree.
+- [Sessions and approvals](/docs/sessions/): models, permission modes and answering requests.
+- [Dev server preview](/docs/preview/): open the app an agent is running in its worktree.
+- [Inbox and to-dos](/docs/inbox-todos/): hand a to-do to an agent, which starts it in its own worktree.

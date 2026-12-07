@@ -7,10 +7,10 @@ The **Inbox** is the Web UI's home page. It collects everything that waits for y
 
 ## Before you start
 
-- A node paired with your browser. If you don't have one yet, start with [Getting started](/docs).
-- To hand a to-do to an agent, the node needs a [project](/docs/projects) for the agent to work in. A Git repository with at least one commit lets the agent work in its own [worktree](/docs/worktrees), away from your working copy.
+- A node paired with your browser. If you don't have one yet, start with [Getting started](/docs/).
+- To hand a to-do to an agent, the node needs a [project](/docs/projects/) for the agent to work in. A Git repository with at least one commit lets the agent work in its own [worktree](/docs/worktrees/), away from your working copy.
 
-Your to-do list is stored on the node, in the daemon's database. Every device paired with that node sees the same list. If you have several nodes, each one has its own list. The Web UI can show them together, see [Several machines and spaces](/docs/spaces).
+Your to-do list is stored on the node, in the daemon's database. Every device paired with that node sees the same list. If you have several nodes, each one has its own list. The Web UI can show them together, see [Several machines and spaces](/docs/spaces/).
 
 ## The Inbox
 
@@ -18,9 +18,9 @@ The Inbox has three sections:
 
 | Section | What's in it | What you can do there |
 | --- | --- | --- |
-| **Now** | Permission requests, plans, questions (from agents and from [Twin](/docs/twin)), device requests, and sessions that failed in the last 7 days | Read the request and answer it, approve or deny a device, **Open** or **Archive** a failed session |
+| **Now** | Permission requests, plans, questions (from agents and from [Twin](/docs/twin/)), device requests, and sessions that failed in the last 7 days | Read the request and answer it, approve or deny a device, **Open** or **Archive** a failed session |
 | **To review** | To-dos an agent has finished | **Approve**, **Needs more work…**, **Open the changes** |
-| **Later** | To-dos an agent added and [rules](/docs/rules) an agent proposed | **Accept** or **Dismiss** a to-do; **Confirm**, **Edit, then confirm** or **Reject** a rule |
+| **Later** | To-dos an agent added and [rules](/docs/rules/) an agent proposed | **Accept** or **Dismiss** a to-do; **Confirm**, **Edit, then confirm** or **Reject** a rule |
 
 Only **Now** counts toward the number on the Inbox tab, the app badge and the browser tab title. **To review** and **Later** show their count on the section heading, because nothing is blocked while they wait. At the bottom, **In progress** lists sessions that are still running and to-dos an agent is working on.
 
@@ -33,7 +33,7 @@ Only **Now** counts toward the number on the Inbox tab, the app badge and the br
 
 When a new request moves into view, its buttons stay locked for a moment so a double tap doesn't answer the next item by accident. If a request is answered on another device while you read it, the Inbox doesn't pick the next one for you. It shows **No longer waiting for you** with a **Next** button.
 
-Tapping a [notification](/docs/notifications) opens the Inbox at that request. Items from an offline node are marked **Cached**: you can read them, and answer once the node is back.
+Tapping a [notification](/docs/notifications/) opens the Inbox at that request. Items from an offline node are marked **Cached**: you can read them, and answer once the node is back.
 
 ## Add a to-do
 
@@ -59,7 +59,7 @@ The node has to be online for this step.
 2. Pick the agent, model and permission mode, as for a new session. If the to-do has no project, choose one.
 3. Under **Where it works**, keep **In a new git worktree (isolated)** if you can. **Directly in the project directory** has no isolation: the agent's changes land in your working copy.
 4. Leave **No push, no pull request** ticked. The agent is told not to push or open pull requests, and Claude Code also blocks the `git push`, `gh pr create` and `gh pr merge` commands. That is a match on command patterns, so a script that pushes still gets through. Codex, Antigravity CLI and generic ACP agents can't block anything, so you have to untick the box to hand a to-do to them.
-5. Optionally open **Show the full first message**. The agent gets the title, the notes and a few lines Anycon adds, such as a request for a short report at the end. **Rules given to the agent** lists the [rules](/docs/rules) that go into its system prompt.
+5. Optionally open **Show the full first message**. The agent gets the title, the notes and a few lines Anycon adds, such as a request for a short report at the end. **Rules given to the agent** lists the [rules](/docs/rules/) that go into its system prompt.
 6. Choose **Hand over**.
 
 You should see a confirmation such as "Handed to Claude Code." with **Open the session**. The session belongs to the to-do from now on, and the to-do shows what the session is doing: **Agent is working**, **Waiting for your decision** (a permission request, a question, an error or a cancelled turn), or **Ready to review**.
@@ -94,15 +94,15 @@ Once you hand a to-do over, Anycon also shows what its session is doing (**Agent
 
 ## To-dos that agents add
 
-An agent in a session that Anycon started can add a to-do with `anycon todo add`, and any agent connected through [`anycon mcp`](/docs/mcp) can add one with its `add_todo` tool. These items are marked **Added by an agent** and wait in **Inbox** under **Later**. **Accept** puts the item on your list. **Dismiss** drops it, and you can still find it under **Closed**.
+An agent in a session that Anycon started can add a to-do with `anycon todo add`, and any agent connected through [`anycon mcp`](/docs/mcp/) can add one with its `add_todo` tool. These items are marked **Added by an agent** and wait in **Inbox** under **Later**. **Accept** puts the item on your list. **Dismiss** drops it, and you can still find it under **Closed**.
 
-Agents can only add items. They can't change, close, dispatch or delete them through these interfaces, and a node keeps at most 100 items that wait to be accepted. The "added by an agent" mark is a guardrail, not a boundary: a process that hides where it comes from, or any shell on a machine whose CLI is paired with the node, can add items that look like yours. See [Privacy and security](/docs/privacy#agents-and-anycons-guardrails).
+Agents can only add items. They can't change, close, dispatch or delete them through these interfaces, and a node keeps at most 100 items that wait to be accepted. The "added by an agent" mark is a guardrail, not a boundary: a process that hides where it comes from, or any shell on a machine whose CLI is paired with the node, can add items that look like yours. See [Privacy and security](/docs/privacy/#agents-and-anycons-guardrails).
 
 ## Repeating to-dos
 
 Set **Repeat** to **Every day**, **Weekdays** or **Every week** at a time, optionally every few minutes or hours within a window. The to-do becomes a template: at each time the node copies it into a new to-do. Times follow the node's clock. If the previous copy is still open, that time is skipped. **Run once now** makes a copy right away.
 
-You hand over the copies, not the template. To have every copy handled automatically, give the template to [Twin](/docs/twin).
+You hand over the copies, not the template. To have every copy handled automatically, give the template to [Twin](/docs/twin/).
 
 ## Use the CLI
 
@@ -125,12 +125,12 @@ A unique prefix of a to-do's id is enough. `anycon todo ls` shows the ids.
 | `anycon todo done` / `drop` / `reopen` / `rm <id>` | Close, reopen or delete a to-do |
 | `anycon todo assign <id> me\|twin` | Choose who handles it |
 
-Inside an agent session that Anycon started, `add`, `ls` and `history` work. Closing, reopening, deleting and handing over refuse there, because those are up to you. See [Use the CLI](/docs/cli) for the rest.
+Inside an agent session that Anycon started, `add`, `ls` and `history` work. Closing, reopening, deleting and handing over refuse there, because those are up to you. See [Use the CLI](/docs/cli/) for the rest.
 
 ## Where to next
 
-- [Twin](/docs/twin): give to-dos to Twin and let it decide what to do with each one.
-- [Rules](/docs/rules): write down how you want work done.
-- [Sessions and approvals](/docs/sessions): what permission requests, plans and questions look like.
-- [Worktrees and changes](/docs/worktrees): what happens to the branch an agent worked on.
-- [Notifications](/docs/notifications): get told when something lands in **Now**.
+- [Twin](/docs/twin/): give to-dos to Twin and let it decide what to do with each one.
+- [Rules](/docs/rules/): write down how you want work done.
+- [Sessions and approvals](/docs/sessions/): what permission requests, plans and questions look like.
+- [Worktrees and changes](/docs/worktrees/): what happens to the branch an agent worked on.
+- [Notifications](/docs/notifications/): get told when something lands in **Now**.

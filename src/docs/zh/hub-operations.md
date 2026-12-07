@@ -3,7 +3,7 @@ title: 备份与升级
 description: 自建 hub 和每个节点要备份什么，怎么安全地升级，怎么盯着健康状态、带宽和日志。
 ---
 
-这一页讲运营一个小 hub 的日常：备份、升级、确认它运行正常。例子沿用[自建 hub](/zh/docs/self-host)里 `docker run` 的部署方式。更深入的内容见[部署指南](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md)。
+这一页讲运营一个小 hub 的日常：备份、升级、确认它运行正常。例子沿用[自建 hub](/zh/docs/self-host/)里 `docker run` 的部署方式。更深入的内容见[部署指南](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md)。
 
 ## 要备份什么
 
@@ -73,7 +73,7 @@ anycon service start
 | `peers.json` | 已配对设备的公钥。 |
 | `logs/` | daemon 的日志，保留 7 天。 |
 
-只想把会话历史带到另一台机器上，用 `anycon export` 和 `anycon import`。导出的文件里不含密钥和已配对的设备。见[使用 CLI](/zh/docs/cli)。
+只想把会话历史带到另一台机器上，用 `anycon export` 和 `anycon import`。导出的文件里不含密钥和已配对的设备。见[使用 CLI](/zh/docs/cli/)。
 
 ## 升级
 
@@ -116,7 +116,7 @@ anycon update
 anycon doctor
 ```
 
-daemon 等空闲时换上新版本，新版本启动不了就退回旧版本。见[安装 daemon](/zh/docs/install#升级)。
+daemon 等空闲时换上新版本，新版本启动不了就退回旧版本。见[安装 daemon](/zh/docs/install/#升级)。
 
 用 Homebrew 装的、Windows 上的、从源码构建的节点，按当初安装的方式升级程序，然后重启 daemon，让它换上新版本：
 
@@ -188,4 +188,4 @@ services:
       options: { max-size: "10m", max-file: "5" }
 ```
 
-在每个节点上，daemon 把日志写在 `~/.anycon/logs/`，`anycon doctor` 会检查和 hub 的连接。常见问题见[故障排查](/zh/docs/troubleshooting)。
+在每个节点上，daemon 把日志写在 `~/.anycon/logs/`，`anycon doctor` 会检查和 hub 的连接。常见问题见[故障排查](/zh/docs/troubleshooting/)。

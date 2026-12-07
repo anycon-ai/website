@@ -75,14 +75,14 @@ It opens in a new tab. The node serves files read-only from that project's folde
 
 Previews run on a separate domain (`*.aiplace.app` on the public hub), and each one uses its own Noise tunnel to the daemon. The hub sees that a preview is open and how much traffic it carries, not the pages.
 
-The small loader page that sets up the tunnel is served by the hub, like the Web UI. See [Privacy and security](/docs/privacy).
+The small loader page that sets up the tunnel is served by the hub, like the Web UI. See [Privacy and security](/docs/privacy/).
 
 ## On a self-hosted hub
 
-Previews need a domain for previews, with a wildcard DNS record and certificate, set up by whoever runs the hub. Without one, the **Preview** view doesn't appear. See [Run your own hub](/docs/self-host).
+Previews need a domain for previews, with a wildcard DNS record and certificate, set up by whoever runs the hub. Without one, the **Preview** view doesn't appear. See [Run your own hub](/docs/self-host/).
 
 ## Where to next
 
-- [Sessions and approvals](/docs/sessions): ask the agent to start the server and follow what it does.
-- [Worktrees and changes](/docs/worktrees): run several branches of the same app side by side.
-- [Configuration](/docs/configuration): every `preview.*` setting.
+- [Sessions and approvals](/docs/sessions/): ask the agent to start the server and follow what it does.
+- [Worktrees and changes](/docs/worktrees/): run several branches of the same app side by side.
+- [Configuration](/docs/configuration/): every `preview.*` setting.

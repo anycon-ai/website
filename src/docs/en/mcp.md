@@ -10,8 +10,8 @@ Use it when you want one agent to hand work to others, for example to start a se
 
 ## Before you start
 
-- `anycon` installed on the machine where the MCP client runs. See [Install the daemon](/docs/install).
-- Either the daemon running on that same machine, or that machine's CLI paired with the node you want to reach. See [Use the CLI](/docs/cli).
+- `anycon` installed on the machine where the MCP client runs. See [Install the daemon](/docs/install/).
+- Either the daemon running on that same machine, or that machine's CLI paired with the node you want to reach. See [Use the CLI](/docs/cli/).
 - An MCP client that can start a server over stdio.
 
 ## Register the server
@@ -57,7 +57,7 @@ The calls then go through the hub, end-to-end encrypted like any other client, a
 | `send_message` | Send a message to a session |
 | `cancel_turn` | Interrupt a session's current turn |
 | `get_diff` | The files a session changed, or the patch for one file |
-| `list_todos` | Your [to-dos](/docs/inbox-todos) on the node |
+| `list_todos` | Your [to-dos](/docs/inbox-todos/) on the node |
 | `add_todo` | Add a to-do. It is marked as added by an agent and waits in **Inbox** under **Later** |
 
 `create_session` and `send_message` wait for the turn their message started, up to `timeout_seconds` (50 seconds by default, at most 600). The result says how it ended:
@@ -80,11 +80,11 @@ Both flags go after `mcp`, the same way as `--node` above. Add them only when yo
 
 ## Guardrails, not isolation
 
-> An agent wired to `anycon mcp` acts with the permissions of your CLI. The limits above sit on this interface, not around the agent: an agent can change its own environment and MCP configuration, and one that can run shell commands can run `anycon` itself. Every session it starts still asks you for permission the way the agent is set up to, so read those requests as carefully as any other. See [Privacy and security](/docs/privacy#agents-and-anycons-guardrails).
+> An agent wired to `anycon mcp` acts with the permissions of your CLI. The limits above sit on this interface, not around the agent: an agent can change its own environment and MCP configuration, and one that can run shell commands can run `anycon` itself. Every session it starts still asks you for permission the way the agent is set up to, so read those requests as carefully as any other. See [Privacy and security](/docs/privacy/#agents-and-anycons-guardrails).
 
 ## Where to next
 
-- [Use the CLI](/docs/cli): pair the CLI with a node and drive sessions from a terminal.
-- [TypeScript SDK](/docs/sdk): the same from a script.
-- [Sessions and approvals](/docs/sessions): what the agents you start this way ask you.
-- [Inbox and to-dos](/docs/inbox-todos): review the to-dos agents add.
+- [Use the CLI](/docs/cli/): pair the CLI with a node and drive sessions from a terminal.
+- [TypeScript SDK](/docs/sdk/): the same from a script.
+- [Sessions and approvals](/docs/sessions/): what the agents you start this way ask you.
+- [Inbox and to-dos](/docs/inbox-todos/): review the to-dos agents add.

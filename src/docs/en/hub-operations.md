@@ -3,7 +3,7 @@ title: Backups and upgrades
 description: What to back up on a self-hosted hub and on each node, how to upgrade safely, and how to keep an eye on health, bandwidth, and logs.
 ---
 
-This page covers the routine work of running a small hub: backups, upgrades, and checking that it is healthy. The examples assume the `docker run` setup from [Run your own hub](/docs/self-host). The [deployment guide](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md) goes into more depth.
+This page covers the routine work of running a small hub: backups, upgrades, and checking that it is healthy. The examples assume the `docker run` setup from [Run your own hub](/docs/self-host/). The [deployment guide](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md) goes into more depth.
 
 ## What to back up
 
@@ -73,7 +73,7 @@ What is in `~/.anycon/`:
 | `peers.json` | Public keys of paired devices. |
 | `logs/` | Daemon logs, kept for 7 days. |
 
-To take only the session history to another machine, use `anycon export` and `anycon import` instead. The export doesn't include keys or paired devices. See [Use the CLI](/docs/cli).
+To take only the session history to another machine, use `anycon export` and `anycon import` instead. The export doesn't include keys or paired devices. See [Use the CLI](/docs/cli/).
 
 ## Upgrade
 
@@ -116,7 +116,7 @@ anycon update
 anycon doctor
 ```
 
-The daemon restarts into the new version once it is idle, and goes back to the old version if the new one doesn't start. See [Install the daemon](/docs/install#update).
+The daemon restarts into the new version once it is idle, and goes back to the old version if the new one doesn't start. See [Install the daemon](/docs/install/#update).
 
 On a node installed with Homebrew, on Windows, or from source, upgrade the binary the way you installed it, then restart the daemon so it runs the new version:
 
@@ -188,4 +188,4 @@ services:
       options: { max-size: "10m", max-file: "5" }
 ```
 
-On each node, the daemon writes its logs to `~/.anycon/logs/`, and `anycon doctor` checks the connection to the hub. For common problems, see [Troubleshooting](/docs/troubleshooting).
+On each node, the daemon writes its logs to `~/.anycon/logs/`, and `anycon doctor` checks the connection to the hub. For common problems, see [Troubleshooting](/docs/troubleshooting/).

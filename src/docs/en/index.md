@@ -5,17 +5,17 @@ description: Go from nothing to your first Anycon session in about ten minutes, 
 
 Anycon keeps your coding agents working when you leave your desk. The agents run on your own machine. You watch them, approve what they ask for, and hand out the next task from a browser on any device, your phone included.
 
-This page takes you from nothing to your first session. It uses the public hub at [hub.anycon.ai](https://hub.anycon.ai), which is the quickest way to try Anycon. If you would rather run everything yourself, read [Run your own hub](/docs/self-host) first, then come back to step 2.
+This page takes you from nothing to your first session. It uses the public hub at [hub.anycon.ai](https://hub.anycon.ai), which is the quickest way to try Anycon. If you would rather run everything yourself, read [Run your own hub](/docs/self-host/) first, then come back to step 2.
 
 ## Before you start
 
 You need three things:
 
 - **A machine to run your agents.** macOS, Linux, or Windows. Pick the one that has your code, your tools, and your credentials: a Mac mini at home, a workstation, a server. It has to be on and online whenever you want to reach your agents.
-- **A coding agent on that machine**, installed and signed in. For example [Claude Code](https://claude.com/product/claude-code) or [Codex CLI](https://developers.openai.com/codex/cli). Anycon doesn't ship an agent. It runs the ones you already use, with your own subscription. See [Agents](/docs/agents) for the full list.
+- **A coding agent on that machine**, installed and signed in. For example [Claude Code](https://claude.com/product/claude-code) or [Codex CLI](https://developers.openai.com/codex/cli). Anycon doesn't ship an agent. It runs the ones you already use, with your own subscription. See [Agents](/docs/agents/) for the full list.
 - **A browser.** Any modern browser works, on a laptop or a phone. There is nothing to install on the phone.
 
-You don't need a public IP address, a VPN, or port forwarding. [How Anycon works](/docs/how-it-works) explains why.
+You don't need a public IP address, a VPN, or port forwarding. [How Anycon works](/docs/how-it-works/) explains why.
 
 ## 1. Create an account on the hub
 
@@ -42,7 +42,7 @@ Check that it is on your `PATH`:
 anycon version
 ```
 
-The install script puts `anycon` in `~/.local/bin`. If that folder is not on your `PATH`, the script prints the line to add to your shell profile. On Windows, open a new terminal so the new `PATH` takes effect. [Install the daemon](/docs/install) covers supported platforms, install locations, and building from source.
+The install script puts `anycon` in `~/.local/bin`. If that folder is not on your `PATH`, the script prints the line to add to your shell profile. On Windows, open a new terminal so the new `PATH` takes effect. [Install the daemon](/docs/install/) covers supported platforms, install locations, and building from source.
 
 ## 3. Set up the node
 
@@ -77,7 +77,7 @@ You should see the connection diagram light up as the browser and your machine c
 - **Set a node password?** We recommend it. With a node password you can unlock this machine from a new phone or a borrowed laptop, even when none of your paired devices is at hand.
 - **Turn on notifications?** The browser can tell you when a session needs your approval or has finished, even with the tab closed.
 
-You can change both later. The pairing code is generated on your machine and never sent to the hub. [Pair browsers and phones](/docs/devices) explains the other ways to add a device.
+You can change both later. The pairing code is generated on your machine and never sent to the hub. [Pair browsers and phones](/docs/devices/) explains the other ways to add a device.
 
 ## 5. Start your first session
 
@@ -87,7 +87,7 @@ Open a project, choose **New session**, pick an agent, and describe the task, fo
 
 When the agent wants to run a command or edit a file, a permission request appears as a card. Read what it wants to do and pick one of the answers the agent offers, such as allowing it once or denying it. The same card shows up on every paired device, so you can answer it on whichever one is in your hand.
 
-[Sessions and approvals](/docs/sessions) explains models, permission modes, attachments, and what happens when you close the tab.
+[Sessions and approvals](/docs/sessions/) explains models, permission modes, attachments, and what happens when you close the tab.
 
 ## 6. Add your phone
 
@@ -101,7 +101,7 @@ If you are at the machine, you can also pair the phone by scanning a QR code wit
 anycon pair --qr
 ```
 
-[Pair browsers and phones](/docs/devices) covers every way to add a device.
+[Pair browsers and phones](/docs/devices/) covers every way to add a device.
 
 ## Check that everything is healthy
 
@@ -112,13 +112,13 @@ anycon doctor
 anycon agents
 ```
 
-`anycon doctor` checks the daemon, the connection to the hub, and the agent CLIs. `anycon agents` lists the agents the daemon found. If an agent you expect is missing, see [Agents](/docs/agents). For anything else, see [Troubleshooting](/docs/troubleshooting).
+`anycon doctor` checks the daemon, the connection to the hub, and the agent CLIs. `anycon agents` lists the agents the daemon found. If an agent you expect is missing, see [Agents](/docs/agents/). For anything else, see [Troubleshooting](/docs/troubleshooting/).
 
 ## Where to next
 
-- [How Anycon works](/docs/how-it-works): the daemon, the hub, devices, and what is encrypted.
-- [Pair browsers and phones](/docs/devices): QR codes, node passwords, and approving a new device from one you already have.
-- [Worktrees and changes](/docs/worktrees): let several agents work on one repository, each on its own branch.
-- [Inbox and to-dos](/docs/inbox-todos): clear what waits for you without opening each session.
-- [Run your own hub](/docs/self-host): move off the public hub when you are ready.
-- [Privacy and security](/docs/privacy): what the hub sees, who you trust, and when to self-host.
+- [How Anycon works](/docs/how-it-works/): the daemon, the hub, devices, and what is encrypted.
+- [Pair browsers and phones](/docs/devices/): QR codes, node passwords, and approving a new device from one you already have.
+- [Worktrees and changes](/docs/worktrees/): let several agents work on one repository, each on its own branch.
+- [Inbox and to-dos](/docs/inbox-todos/): clear what waits for you without opening each session.
+- [Run your own hub](/docs/self-host/): move off the public hub when you are ready.
+- [Privacy and security](/docs/privacy/): what the hub sees, who you trust, and when to self-host.

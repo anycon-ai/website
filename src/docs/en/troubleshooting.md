@@ -42,7 +42,7 @@ FAIL sleep              the machine sleeps after 10 min; it cannot receive messa
 | `blobs` | Attachments, and whether at least 1 GiB of disk is free. |
 | `update` | Whether a newer release exists. This check never fails. |
 
-If you set up a judgement backend for [rules](/docs/rules) or [Twin](/docs/twin), a `judge` line checks it and shows `warn` when something is off.
+If you set up a judgement backend for [rules](/docs/rules/) or [Twin](/docs/twin/), a `judge` line checks it and shows `warn` when something is off.
 
 `anycon doctor` also works when the daemon isn't running. It then checks what it can by itself.
 
@@ -87,7 +87,7 @@ The install script puts `anycon` in `~/.local/bin`. If that folder isn't on your
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 ```
 
-On Windows, the installer adds `%LOCALAPPDATA%\Programs\anycon\bin` to your user `PATH`. Open a new PowerShell window. See [Install the daemon](/docs/install).
+On Windows, the installer adds `%LOCALAPPDATA%\Programs\anycon\bin` to your user `PATH`. Open a new PowerShell window. See [Install the daemon](/docs/install/).
 
 ### The daemon isn't running
 
@@ -110,7 +110,7 @@ the data in … was written by a newer version of anycon (database migration …
 
 A new release may upgrade the daemon's database, and older versions can't read the upgraded data. Versions before 0.4 say *migration … was previously applied but is missing in the resolved migrations* instead.
 
-Either install the newer version again, or run `anycon service stop`, put back the copy of `~/.anycon/` you made before the upgrade, and run `anycon service start`. Anything that happened on the node since that backup is lost. [Install the daemon](/docs/install#update) explains how to update safely.
+Either install the newer version again, or run `anycon service stop`, put back the copy of `~/.anycon/` you made before the upgrade, and run `anycon service start`. Anything that happened on the node since that backup is lost. [Install the daemon](/docs/install/#update) explains how to update safely.
 
 ### The daemon stops when you log out
 
@@ -166,7 +166,7 @@ Turning on **Wake for network access** also helps. A laptop also sleeps when you
 
 1. After installing an agent, check again right away: `anycon agents --refresh`, or **Re-detect** under **Node settings → Agents**.
 2. Read the `issue:` and `hint:` lines that `anycon agents` prints for it.
-3. If the agent works in your terminal but not in Anycon, the service is using a different `PATH`. See [The service doesn't use your terminal's PATH](/docs/agents#the-service-doesnt-use-your-terminals-path).
+3. If the agent works in your terminal but not in Anycon, the service is using a different `PATH`. See [The service doesn't use your terminal's PATH](/docs/agents/#the-service-doesnt-use-your-terminals-path).
 4. If it shows as **Disabled**, turn it on: `anycon config set agents.<id>.enabled true`.
 
 ACP agents such as OpenCode or Goose only appear once their command is installed. Anycon never downloads an agent for you.
@@ -192,7 +192,7 @@ If it still shows the old version, you probably have two copies installed. The `
 
 The turn ends with *agent did not respond within 2 minutes*. The agent didn't produce any output within its start timeout. This happens more often in long conversations, where the model takes longer to start answering.
 
-Send the message again. If it keeps happening, raise the agent's start timeout in **Node settings → Agents**, or with `anycon config set agents.<id>.start_timeout 5m`. See [Agents](/docs/agents#start-timeout). If the agent never answers, try it in a terminal on the machine and check `anycon logs`.
+Send the message again. If it keeps happening, raise the agent's start timeout in **Node settings → Agents**, or with `anycon config set agents.<id>.start_timeout 5m`. See [Agents](/docs/agents/#start-timeout). If the agent never answers, try it in a terminal on the machine and check `anycon logs`.
 
 ### A permission mode is missing
 
@@ -256,7 +256,7 @@ If the node shows *This node no longer recognizes this device*, it was reinstall
 
 ## Notifications don't arrive
 
-Check that notifications are turned on for this browser, and on iOS that you opened Anycon from its icon on the home screen. By default you only hear about a finished turn when no device is showing that session. [Notifications](/docs/notifications) walks through the setup for each platform.
+Check that notifications are turned on for this browser, and on iOS that you opened Anycon from its icon on the home screen. By default you only hear about a finished turn when no device is showing that session. [Notifications](/docs/notifications/) walks through the setup for each platform.
 
 ## Report a bug or a security problem
 

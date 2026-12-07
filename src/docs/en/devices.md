@@ -41,7 +41,7 @@ Where you type the code depends on the browser:
 
 Type or paste the code into **Pairing code** and press **Pair**. Dashes and case don't matter, and you can paste the whole pairing link. Before you press **Pair**, **Change name** sets how this browser appears in device lists.
 
-You should see the connection diagram light up, and then the node opens. In the terminal, `anycon pair` prints the new device's name and exits. If the page says the code is wrong or has expired, run `anycon pair` again for a new one. For other errors, see [Troubleshooting](/docs/troubleshooting).
+You should see the connection diagram light up, and then the node opens. In the terminal, `anycon pair` prints the new device's name and exits. If the page says the code is wrong or has expired, run `anycon pair` again for a new one. For other errors, see [Troubleshooting](/docs/troubleshooting/).
 
 ### 16 or 8 characters
 
@@ -65,7 +65,7 @@ The code sits in the part of the link after `#`, which browsers don't send to th
 
 If you are at a paired browser rather than at the node's terminal, open **Node settings → Devices → Add device**. It shows a code and a QR code on screen. Each new code replaces the previous one.
 
-**Add the phone to the home screen** if you want an app icon and push notifications. On iPhone and iPad this is the only way to get push. Do it before you pair, then sign in and pair from the home-screen app, because it may keep its own storage apart from the browser. See [Notifications](/docs/notifications#add-anycon-to-your-home-screen).
+**Add the phone to the home screen** if you want an app icon and push notifications. On iPhone and iPad this is the only way to get push. Do it before you pair, then sign in and pair from the home-screen app, because it may keep its own storage apart from the browser. See [Notifications](/docs/notifications/#add-anycon-to-your-home-screen).
 
 ## Add a device without a pairing code
 
@@ -116,7 +116,7 @@ Or press **Turn it back on** under **Node settings → Access**. If the failures
 
 ## Approve a new device from one you already have
 
-When a new device chooses **Approve on a paired device**, every paired device shows a blue banner, *A device wants to join mac-mini*, and a push notification if you [turned them on](/docs/notifications). Press **Review**. The dialog shows the name the new device reports (marked as not verified) and how much time is left.
+When a new device chooses **Approve on a paired device**, every paired device shows a blue banner, *A device wants to join mac-mini*, and a push notification if you [turned them on](/docs/notifications/). Press **Review**. The dialog shows the name the new device reports (marked as not verified) and how much time is left.
 
 1. Check that you just started this yourself, on the device in front of you. If not, press **Deny**.
 2. Press **Approve**. A 6-digit code appears with a countdown.
@@ -156,10 +156,10 @@ On a shared or borrowed computer, leave with **Sign out and remove this device**
 
 ## Security alerts
 
-Your paired devices show a short alert when something changes how devices reach a node: a new device joined through the unlock page, the node password was entered wrongly 3 times in a row, password unlock was locked, the password was changed or removed, or the access settings changed. Click the alert to open **Node settings → Access**, which also lists **Recent access activity**. The same alerts arrive as push notifications and emails under *Security alerts for a node*; see [Notifications](/docs/notifications).
+Your paired devices show a short alert when something changes how devices reach a node: a new device joined through the unlock page, the node password was entered wrongly 3 times in a row, password unlock was locked, the password was changed or removed, or the access settings changed. Click the alert to open **Node settings → Access**, which also lists **Recent access activity**. The same alerts arrive as push notifications and emails under *Security alerts for a node*; see [Notifications](/docs/notifications/).
 
 ## Related
 
-- [Use the CLI](/docs/cli): pair the `anycon` CLI on another computer with `anycon connect`.
-- [Several machines and spaces](/docs/spaces): pair more than one node.
-- [Privacy and security](/docs/privacy): what the hub can see during pairing, and what stays in your browser.
+- [Use the CLI](/docs/cli/): pair the `anycon` CLI on another computer with `anycon connect`.
+- [Several machines and spaces](/docs/spaces/): pair more than one node.
+- [Privacy and security](/docs/privacy/): what the hub can see during pairing, and what stays in your browser.

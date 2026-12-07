@@ -5,17 +5,17 @@ description: 用 hub.anycon.ai 上的公共 hub，大约十分钟从零走到第
 
 Anycon 让你的 coding agent 在你离开电脑后继续干活。agent 跑在你自己的机器上；你在任何设备的浏览器里看进展、批准它的请求、交代下一件事，手机也一样。
 
-这一页带你从零走到第一个会话。下面用 [hub.anycon.ai](https://hub.anycon.ai) 上的公共 hub，这是试用 Anycon 最快的办法。想全部自己来的话，先读[自建 hub](/zh/docs/self-host)，再回到第 2 步。
+这一页带你从零走到第一个会话。下面用 [hub.anycon.ai](https://hub.anycon.ai) 上的公共 hub，这是试用 Anycon 最快的办法。想全部自己来的话，先读[自建 hub](/zh/docs/self-host/)，再回到第 2 步。
 
 ## 开始之前
 
 需要三样东西：
 
 - **一台跑 agent 的机器**。macOS、Linux 或 Windows 都行。选放着你的代码、工具和各种凭据的那台：家里的 Mac mini、工作站、服务器。想连上 agent 的时候，它得开着并且联网。
-- **那台机器上装好并登录一个 coding agent**，比如 [Claude Code](https://claude.com/product/claude-code) 或 [Codex CLI](https://developers.openai.com/codex/cli)。Anycon 自己不带 agent，它运行的是你已经在用的那些，用的是你自己的订阅。完整的列表见 [Agent](/zh/docs/agents)。
+- **那台机器上装好并登录一个 coding agent**，比如 [Claude Code](https://claude.com/product/claude-code) 或 [Codex CLI](https://developers.openai.com/codex/cli)。Anycon 自己不带 agent，它运行的是你已经在用的那些，用的是你自己的订阅。完整的列表见 [Agent](/zh/docs/agents/)。
 - **一个浏览器**。任何现代浏览器都行，电脑或手机上都可以。手机上什么都不用装。
 
-不需要公网 IP、VPN，也不需要端口转发。原因见 [Anycon 是怎么工作的](/zh/docs/how-it-works)。
+不需要公网 IP、VPN，也不需要端口转发。原因见 [Anycon 是怎么工作的](/zh/docs/how-it-works/)。
 
 ## 1. 在 hub 上创建账号
 
@@ -42,7 +42,7 @@ macOS 和 Linux 上请用安装脚本：这样装的 daemon 能自己更新。�
 anycon version
 ```
 
-安装脚本把 `anycon` 装到 `~/.local/bin`。这个目录不在 `PATH` 里的话，脚本会打印要加进 shell 配置文件的那一行。Windows 上要新开一个终端，新的 `PATH` 才生效。支持的平台、安装位置和从源码构建见[安装 daemon](/zh/docs/install)。
+安装脚本把 `anycon` 装到 `~/.local/bin`。这个目录不在 `PATH` 里的话，脚本会打印要加进 shell 配置文件的那一行。Windows 上要新开一个终端，新的 `PATH` 才生效。支持的平台、安装位置和从源码构建见[安装 daemon](/zh/docs/install/)。
 
 ## 3. 设置节点
 
@@ -77,7 +77,7 @@ anycon pair
 - **给这台节点设一个口令？** 建议设。有了节点口令，换了新手机、用借来的电脑时，手边没有任何已配对设备也能解锁这台机器。
 - **要开启通知吗？** 会话需要你批准、或者做完了的时候，浏览器可以提醒你，标签页关着也行。
 
-两样以后都能改。短码是在你的机器上生成的，从不发给 hub。添加设备的其他办法见[配对浏览器和手机](/zh/docs/devices)。
+两样以后都能改。短码是在你的机器上生成的，从不发给 hub。添加设备的其他办法见[配对浏览器和手机](/zh/docs/devices/)。
 
 ## 5. 开始第一个会话
 
@@ -87,7 +87,7 @@ anycon pair
 
 agent 想执行命令或者改文件时，会出现一张权限请求卡片。看清它要做什么，在它给的选项里选一个，比如只允许这一次，或者拒绝。所有已配对的设备上都会出现同一张卡片，手里拿着哪台就在哪台上回答。
 
-模型、权限模式、附件，以及关掉标签页之后会怎样，见[会话与审批](/zh/docs/sessions)。
+模型、权限模式、附件，以及关掉标签页之后会怎样，见[会话与审批](/zh/docs/sessions/)。
 
 ## 6. 加上手机
 
@@ -101,7 +101,7 @@ agent 想执行命令或者改文件时，会出现一张权限请求卡片。�
 anycon pair --qr
 ```
 
-添加设备的所有办法见[配对浏览器和手机](/zh/docs/devices)。
+添加设备的所有办法见[配对浏览器和手机](/zh/docs/devices/)。
 
 ## 检查一切是否正常
 
@@ -112,13 +112,13 @@ anycon doctor
 anycon agents
 ```
 
-`anycon doctor` 检查 daemon、和 hub 的连接以及各个 agent CLI。`anycon agents` 列出 daemon 找到了哪些 agent。缺了你以为装好的 agent，见 [Agent](/zh/docs/agents)；其他问题见[故障排查](/zh/docs/troubleshooting)。
+`anycon doctor` 检查 daemon、和 hub 的连接以及各个 agent CLI。`anycon agents` 列出 daemon 找到了哪些 agent。缺了你以为装好的 agent，见 [Agent](/zh/docs/agents/)；其他问题见[故障排查](/zh/docs/troubleshooting/)。
 
 ## 接下来
 
-- [Anycon 是怎么工作的](/zh/docs/how-it-works)：daemon、hub、设备，以及哪些东西是加密的。
-- [配对浏览器和手机](/zh/docs/devices)：二维码、节点口令，以及在已有的设备上批准新设备。
-- [Worktree 与改动](/zh/docs/worktrees)：让几个 agent 在同一个仓库里各用各的分支干活。
-- [待处理与清单](/zh/docs/inbox-todos)：不用逐个打开会话，就能把等你的事处理完。
-- [自建 hub](/zh/docs/self-host)：准备好了就从公共 hub 搬走。
-- [隐私与安全](/zh/docs/privacy)：hub 看得到什么、你信任的是谁，什么时候该自建。
+- [Anycon 是怎么工作的](/zh/docs/how-it-works/)：daemon、hub、设备，以及哪些东西是加密的。
+- [配对浏览器和手机](/zh/docs/devices/)：二维码、节点口令，以及在已有的设备上批准新设备。
+- [Worktree 与改动](/zh/docs/worktrees/)：让几个 agent 在同一个仓库里各用各的分支干活。
+- [待处理与清单](/zh/docs/inbox-todos/)：不用逐个打开会话，就能把等你的事处理完。
+- [自建 hub](/zh/docs/self-host/)：准备好了就从公共 hub 搬走。
+- [隐私与安全](/zh/docs/privacy/)：hub 看得到什么、你信任的是谁，什么时候该自建。
