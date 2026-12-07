@@ -7,14 +7,14 @@ A session is one conversation with one agent, running in a project on your machi
 
 ## Before you start
 
-- A node that is online, with at least one agent ready. `anycon agents` on the machine lists them; [Agents](/docs/agents) helps if one is missing.
-- A project to work in, or none at all for a temporary session. See [Projects](/docs/projects).
+- A node that is online, with at least one agent ready. `anycon agents` on the machine lists them; [Agents](/docs/agents/) helps if one is missing.
+- A project to work in, or none at all for a temporary session. See [Projects](/docs/projects/).
 
 ## Start a session
 
 1. Open the project and choose **New session**. The sidebar has the same button.
 2. Under the input, set the options. On a phone they sit behind the ⚙ button.
-3. In a Git project, choose where the agent works: in a new worktree on its own branch, or in the project folder itself. See [Worktrees and changes](/docs/worktrees).
+3. In a Git project, choose where the agent works: in a new worktree on its own branch, or in the project folder itself. See [Worktrees and changes](/docs/worktrees/).
 4. Describe the task and press Enter (on a phone, tap **Send**).
 
 You should land on the session page with your message at the top and the agent's reply streaming in below it.
@@ -39,13 +39,13 @@ The agent is fixed for the life of a session. Model, thinking level, permission 
 - **Tool calls** are one-line rows: a command, a file read, a search. Expand a row for the full command and its output. File edits expand into a diff.
 - **Thinking** shows as **Thinking…** and folds into one line when it's done. To always expand or hide it, go to **Account settings → Appearance → Thinking blocks**.
 - **Plans** appear as a checklist card that updates in place as the agent works through it.
-- **Links to files** in the agent's text open in the Web UI's file browser. HTML reports open as a web page, see [Dev server preview](/docs/preview#open-html-reports-and-other-files-the-agent-wrote).
+- **Links to files** in the agent's text open in the Web UI's file browser. HTML reports open as a web page, see [Dev server preview](/docs/preview/#open-html-reports-and-other-files-the-agent-wrote).
 
 Each turn ends with a line such as "Took 3m 12s · 5 files changed", followed by the model, tokens and cost when the agent reports them.
 
 ## Answer permission requests
 
-When the agent wants to do something its permission mode doesn't allow on its own, the turn pauses and a card appears. It shows what the agent wants to do: the full command, the file path, or the diff. The session shows **Needs approval**, and your devices get a notification if you turned them on ([Notifications](/docs/notifications)).
+When the agent wants to do something its permission mode doesn't allow on its own, the turn pauses and a card appears. It shows what the agent wants to do: the full command, the file path, or the diff. The session shows **Needs approval**, and your devices get a notification if you turned them on ([Notifications](/docs/notifications/)).
 
 - **Pick one of the answers on the card.** The agent supplies them. Typically: allow this once, allow it for the rest of the session, or deny.
 - **Answer on any device.** The same card is on every paired device, and the first answer wins. The card then folds into one line, such as "Allowed by iPhone". A device that answers too late sees **Another device already answered this request.**
@@ -54,7 +54,7 @@ When the agent wants to do something its permission mode doesn't allow on its ow
 - A card marked **Dangerous** means the agent asks to switch to a mode in which it would act without asking you again.
 - If the node has an **Approval timeout** (off by default, under **Node settings → Limits**), the card counts down, and an unanswered request is denied when time runs out.
 
-[Inbox and to-dos](/docs/inbox-todos) collects the waiting requests from every session in one list.
+[Inbox and to-dos](/docs/inbox-todos/) collects the waiting requests from every session in one list.
 
 > The permission mode and your answers are what stand between the agent and your machine. Anycon is not a sandbox: the agent runs as your user and can do whatever you allow it to.
 
@@ -86,7 +86,7 @@ The agent runs on your machine, not in the browser. Close the tab, lock your pho
 
 ## Get notified when it finishes
 
-Choose the flag **Notify when done** in the session header. You get one notification when the session finishes, background work included, and then the flag clears. It works even when the node is set to notify only for sessions nobody is watching. See [Notifications](/docs/notifications).
+Choose the flag **Notify when done** in the session header. You get one notification when the session finishes, background work included, and then the flag clears. It works even when the node is set to notify only for sessions nobody is watching. See [Notifications](/docs/notifications/).
 
 ## See usage and cost
 
@@ -94,7 +94,7 @@ The session info panel shows the number of turns, the cost so far, and how full 
 
 ## Archive and delete
 
-**Archive** in the session info panel hides a finished session from the list. It isn't available while the agent is running or waiting for approval. Archived sessions appear under the **Archived** filter on the project page, and you need **Unarchive** before you can send to one again. Archiving a session that has its own worktree asks what to do with the worktree, see [Worktrees and changes](/docs/worktrees#clean-up).
+**Archive** in the session info panel hides a finished session from the list. It isn't available while the agent is running or waiting for approval. Archived sessions appear under the **Archived** filter on the project page, and you need **Unarchive** before you can send to one again. Archiving a session that has its own worktree asks what to do with the worktree, see [Worktrees and changes](/docs/worktrees/#clean-up).
 
 **Delete** removes the session's history and attachments from the node. The agent's own session files, such as Claude Code's, are left alone.
 
@@ -106,7 +106,7 @@ If the agent sends nothing back within 2 minutes of your message, the turn ends 
 anycon config set agents.claude-code.start_timeout 5m
 ```
 
-If the node is already running as many sessions as **Concurrent sessions** allows (6 by default), new turns wait as **Queued** instead. Other problems are covered in [Troubleshooting](/docs/troubleshooting).
+If the node is already running as many sessions as **Concurrent sessions** allows (6 by default), new turns wait as **Queued** instead. Other problems are covered in [Troubleshooting](/docs/troubleshooting/).
 
 ## From the CLI
 
@@ -119,10 +119,10 @@ If the node is already running as many sessions as **Concurrent sessions** allow
 | List and answer requests | `anycon pending`, `anycon approve <id>`, `anycon deny <id> -m "use the staging database"` |
 | Archive | `anycon archive last` |
 
-`anycon new` and `anycon send` take `--file <path>` for attachments. See [Use the CLI](/docs/cli) for the rest.
+`anycon new` and `anycon send` take `--file <path>` for attachments. See [Use the CLI](/docs/cli/) for the rest.
 
 ## Where to next
 
-- [Worktrees and changes](/docs/worktrees): give each session its own branch and review its diff.
-- [Inbox and to-dos](/docs/inbox-todos): answer requests from all sessions in one place.
-- [Agents](/docs/agents): which agents work, and their models and permission modes.
+- [Worktrees and changes](/docs/worktrees/): give each session its own branch and review its diff.
+- [Inbox and to-dos](/docs/inbox-todos/): answer requests from all sessions in one place.
+- [Agents](/docs/agents/): which agents work, and their models and permission modes.

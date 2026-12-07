@@ -4,7 +4,7 @@ description: Install anycon on the machine that runs your agents, connect it to 
 nav: Install
 ---
 
-The daemon is the part of Anycon that runs on the machine with your agents. This page covers installing it, connecting it to a hub, keeping it running, updating it, and removing it. If you followed [Getting started](/docs), you have done the basics already. Come back here when you need the details.
+The daemon is the part of Anycon that runs on the machine with your agents. This page covers installing it, connecting it to a hub, keeping it running, updating it, and removing it. If you followed [Getting started](/docs/), you have done the basics already. Come back here when you need the details.
 
 The daemon and the command-line tool are the same binary, `anycon`. You install it once per machine.
 
@@ -112,11 +112,11 @@ anycon service install
 anycon pair
 ```
 
-Configuration, keys, and session history go into `~/.anycon/` (`%USERPROFILE%\.anycon\` on Windows). Set `ANYCON_HOME` to use another folder. See [Configuration](/docs/configuration).
+Configuration, keys, and session history go into `~/.anycon/` (`%USERPROFILE%\.anycon\` on Windows). Set `ANYCON_HOME` to use another folder. See [Configuration](/docs/configuration/).
 
-> `anycon init --force` creates new keys and resets `config.toml` to the defaults. Every device paired with this node stops working and has to be paired again. Use it when you move the node to another hub, following [Move from the public hub](/docs/self-host#move-from-the-public-hub), not to fix a small mistake. To change a single setting, use `anycon config set` instead.
+> `anycon init --force` creates new keys and resets `config.toml` to the defaults. Every device paired with this node stops working and has to be paired again. Use it when you move the node to another hub, following [Move from the public hub](/docs/self-host/#move-from-the-public-hub), not to fix a small mistake. To change a single setting, use `anycon config set` instead.
 
-To keep projects in more than one place, for example on an external disk, see [Projects](/docs/projects).
+To keep projects in more than one place, for example on an external disk, see [Projects](/docs/projects/).
 
 ## Run the daemon
 
@@ -174,11 +174,11 @@ anycon doctor
 
 `anycon doctor` runs its checks one by one and prints a fix for anything that fails: the configuration and keys, whether the hub is reachable, whether the daemon is running, the workspace folders, each agent and whether it is signed in, the service, the sleep setting, and whether a newer release exists. It exits with a non-zero code if a check fails. In the Web UI, the node's settings show its version and whether an update is available, in the **About** tab.
 
-Next, pair a device, if you didn't during `anycon init`: run `anycon pair` and enter the code in a browser. See [Pair browsers and phones](/docs/devices).
+Next, pair a device, if you didn't during `anycon init`: run `anycon pair` and enter the code in a browser. See [Pair browsers and phones](/docs/devices/).
 
 ## Update
 
-Once a day the daemon checks whether a newer release exists. When there is one, `anycon doctor`, the node's settings in the Web UI, and the daemon log tell you. See [Privacy and security](/docs/privacy#the-daily-update-check) for what the check sends and how to turn it off.
+Once a day the daemon checks whether a newer release exists. When there is one, `anycon doctor`, the node's settings in the Web UI, and the daemon log tell you. See [Privacy and security](/docs/privacy/#the-daily-update-check) for what the check sends and how to turn it off.
 
 How you update depends on how you installed `anycon`.
 
@@ -229,7 +229,7 @@ anycon service install    # point the service at the new binary
 
 Your configuration, keys, and session history in `~/.anycon/` stay where they are.
 
-If you run your own hub, upgrade the hub first, then the nodes. See [Backups and upgrades](/docs/hub-operations).
+If you run your own hub, upgrade the hub first, then the nodes. See [Backups and upgrades](/docs/hub-operations/).
 
 ## Uninstall
 

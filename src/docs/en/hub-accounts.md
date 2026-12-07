@@ -3,9 +3,9 @@ title: Sign-in and accounts
 description: Choose who can use your hub, turn on email, GitHub, and Google sign-in, invite people or open sign-up, and manage accounts from the admin console.
 ---
 
-This page is for the person who runs a hub. It covers who can get an account, how they sign in, and what you can do with accounts as the hub's administrator. If you haven't set up a hub yet, start with [Run your own hub](/docs/self-host).
+This page is for the person who runs a hub. It covers who can get an account, how they sign in, and what you can do with accounts as the hub's administrator. If you haven't set up a hub yet, start with [Run your own hub](/docs/self-host/).
 
-All settings here are environment variables on the hub container. After you change one, recreate the container as described in [Change a setting](/docs/self-host#change-a-setting).
+All settings here are environment variables on the hub container. After you change one, recreate the container as described in [Change a setting](/docs/self-host/#change-a-setting).
 
 ## Single or multi mode
 
@@ -128,7 +128,7 @@ Sign in with the admin email; your first sign-in creates your account, and it is
 
 People see their usage under **Account settings → Quota**. When they reach a limit, new pairings or connections are refused; existing ones keep working.
 
-Opening sign-up makes you the operator other people trust: the Web UI's code is served by your hub. Set terms and a privacy policy, and a support address. On a `multi` hub, the [preview domain](/docs/self-host#dev-server-previews-a-preview-domain) must be a different domain from the hub's.
+Opening sign-up makes you the operator other people trust: the Web UI's code is served by your hub. Set terms and a privacy policy, and a support address. On a `multi` hub, the [preview domain](/docs/self-host/#dev-server-previews-a-preview-domain) must be a different domain from the hub's.
 
 ## The admin console
 
@@ -151,7 +151,7 @@ Open an account to see its **Overview**, **Devices**, **Quota** (`multi` only), 
 - Set a per-account **Quota** (`multi`). Lowering it doesn't disconnect anything; it only blocks new devices and connections.
 - **Delete** the account. This can't be undone.
 
-The console shows metadata only. An admin can't see session content or sign in as someone else. [Privacy and security](/docs/privacy) lists exactly what admins see.
+The console shows metadata only. An admin can't see session content or sign in as someone else. [Privacy and security](/docs/privacy/) lists exactly what admins see.
 
 ## Delete an account
 

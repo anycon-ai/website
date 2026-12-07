@@ -19,7 +19,7 @@ mkdir ~/anycon/my-app
 
 The project list shows each project's name, Git branch, whether it has uncommitted changes, when it was last modified, and how many sessions are running in it. Anycon reads all of this from the folder each time. Nothing is stored about it, so there are no stale entries.
 
-The node only watches the top level of the workspace folder: a folder that is added, removed or renamed. It doesn't watch the files inside a project. To see what an agent changed, use the session's **Changes** view (see [Worktrees and changes](/docs/worktrees)) or the project's **Files** button.
+The node only watches the top level of the workspace folder: a folder that is added, removed or renamed. It doesn't watch the files inside a project. To see what an agent changed, use the session's **Changes** view (see [Worktrees and changes](/docs/worktrees/)) or the project's **Files** button.
 
 Project names are unique on a node. On a case-insensitive disk, the default on macOS and Windows, `my-app` and `My-App` count as the same name.
 
@@ -52,7 +52,7 @@ You don't have to move code into the workspace folder. You can open a folder tha
 
 The project shows a **Linked** badge and its path. Anycon remembers the path only: nothing is moved or copied, and Anycon never moves or deletes your files in a linked folder. Its menu has **Remove from list** instead of **Move to trash**. Removing it doesn't touch the folder, and its sessions stay in your history: link the same folder again and they can continue.
 
-Which folders you can link is decided on the machine, by `workspace.link_roots` in its config. The default, `["~"]`, allows any folder in your home folder. Hidden folders can only be linked if they are listed there explicitly, and system or credentials folders such as `~/.ssh` can never be linked. Set it to `[]` to turn linking off. See [Configuration](/docs/configuration).
+Which folders you can link is decided on the machine, by `workspace.link_roots` in its config. The default, `["~"]`, allows any folder in your home folder. Hidden folders can only be linked if they are listed there explicitly, and system or credentials folders such as `~/.ssh` can never be linked. Set it to `[]` to turn linking off. See [Configuration](/docs/configuration/).
 
 If a linked folder is deleted or moved, its project shows **Folder not found** and you can't start new sessions in it. Put the folder back, or remove the project from the list.
 
@@ -94,7 +94,7 @@ The agent works in a fresh folder of its own inside the main workspace folder. I
 
 ## From the CLI
 
-The same operations are available from the `anycon` command. It talks to the local daemon, or to a node you paired the CLI with (see [Use the CLI](/docs/cli)).
+The same operations are available from the `anycon` command. It talks to the local daemon, or to a node you paired the CLI with (see [Use the CLI](/docs/cli/)).
 
 | Task | Command |
 | --- | --- |
@@ -112,6 +112,6 @@ The same operations are available from the `anycon` command. It talks to the loc
 
 ## Where to next
 
-- [Sessions and approvals](/docs/sessions): start an agent in a project and answer what it asks.
-- [Worktrees and changes](/docs/worktrees): run several agents in one repository, each on its own branch.
-- [Configuration](/docs/configuration): `workspace.root`, `workspace.extra_roots`, `workspace.link_roots` and the rest.
+- [Sessions and approvals](/docs/sessions/): start an agent in a project and answer what it asks.
+- [Worktrees and changes](/docs/worktrees/): run several agents in one repository, each on its own branch.
+- [Configuration](/docs/configuration/): `workspace.root`, `workspace.extra_roots`, `workspace.link_roots` and the rest.

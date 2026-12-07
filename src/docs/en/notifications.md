@@ -7,7 +7,7 @@ Sessions keep running after you close the tab. Notifications tell you when one n
 
 ## Before you start
 
-- **The browser is paired with a node.** Push belongs to a paired browser, so pair or unlock at least one node in it first. See [Pair browsers and phones](/docs/devices).
+- **The browser is paired with a node.** Push belongs to a paired browser, so pair or unlock at least one node in it first. See [Pair browsers and phones](/docs/devices/).
 - **The hub is served over https.** Browsers only allow push on secure pages. The public hub is.
 - **On iPhone and iPad, add Anycon to the home screen first.** Push only reaches web apps on the Home Screen there. See [Add Anycon to your home screen](#add-anycon-to-your-home-screen).
 - **Notifications come from your node.** The node decides when something happened and asks the hub to notify you. If the machine is asleep or offline, nothing is sent.
@@ -40,10 +40,10 @@ Where the system supports it, Android for example, long-press the icon for two s
 | --- | --- | --- | --- |
 | **A session needs your approval** | An agent asks before running a command or editing a file | On | On |
 | **A session hit an error** | A session stops with an error | On | On |
-| **A device asks to join a node** | A new device asks to be approved from a paired one ([Devices](/docs/devices#approve-a-new-device-from-one-you-already-have)) | On | On |
+| **A device asks to join a node** | A new device asks to be approved from a paired one ([Devices](/docs/devices/#approve-a-new-device-from-one-you-already-have)) | On | On |
 | **Security alerts for a node** | A device joined, the node password was mistyped 3 times, locked, or changed, or access settings changed | On | On |
 | **A session you asked to be notified about finished** | A session you marked [Notify when done](#get-notified-when-one-session-is-done) finished | On | — |
-| **Your twin has a question** | [Twin](/docs/twin) needs your answer | On | — |
+| **Your twin has a question** | [Twin](/docs/twin/) needs your answer | On | — |
 | **A turn finished** | An agent finished its reply | On | — |
 | **A session went idle** | A finished session sat unread for a while | Off | — |
 
@@ -75,7 +75,7 @@ For turns you are watching, **Account settings → Appearance** can also play **
 
 ## On a self-hosted hub
 
-A hub you run yourself sends push without extra setup as long as it is served over https; email needs SMTP settings. See [Run your own hub](/docs/self-host).
+A hub you run yourself sends push without extra setup as long as it is served over https; email needs SMTP settings. See [Run your own hub](/docs/self-host/).
 
 ## When notifications don't arrive
 
@@ -96,10 +96,10 @@ If the status is **On**, press **Send test push**:
 
 Right after you leave Anycon on an iPhone, notifications can be late: iOS freezes the app before it can tell the hub it has gone, and the hub starts pushing once that connection closes. Anycon also sends at most one notification per session and kind each minute.
 
-If none of this helps, see [Troubleshooting](/docs/troubleshooting).
+If none of this helps, see [Troubleshooting](/docs/troubleshooting/).
 
 ## Related
 
-- [Inbox and to-dos](/docs/inbox-todos): where approvals and other waiting items collect.
-- [Sessions and approvals](/docs/sessions): answering permission requests.
-- [Privacy and security](/docs/privacy): what the hub sees when it sends a notification.
+- [Inbox and to-dos](/docs/inbox-todos/): where approvals and other waiting items collect.
+- [Sessions and approvals](/docs/sessions/): answering permission requests.
+- [Privacy and security](/docs/privacy/): what the hub sees when it sends a notification.

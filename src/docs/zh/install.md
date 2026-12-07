@@ -4,7 +4,7 @@ description: 在跑 agent 的机器上安装 anycon，接到 hub 上，作为服
 nav: 安装
 ---
 
-daemon 是 Anycon 跑在 agent 所在机器上的那一部分。这一页讲怎么安装它、接到 hub 上、让它一直跑着、升级和卸载。照着[开始使用](/zh/docs)做过的话，基本的步骤你已经做完了，需要细节时再回来看。
+daemon 是 Anycon 跑在 agent 所在机器上的那一部分。这一页讲怎么安装它、接到 hub 上、让它一直跑着、升级和卸载。照着[开始使用](/zh/docs/)做过的话，基本的步骤你已经做完了，需要细节时再回来看。
 
 daemon 和命令行工具是同一个程序 `anycon`，每台机器装一次。
 
@@ -112,11 +112,11 @@ anycon service install
 anycon pair
 ```
 
-配置、密钥和会话历史都放在 `~/.anycon/`（Windows 上是 `%USERPROFILE%\.anycon\`）。想换个目录就设 `ANYCON_HOME`。见[配置](/zh/docs/configuration)。
+配置、密钥和会话历史都放在 `~/.anycon/`（Windows 上是 `%USERPROFILE%\.anycon\`）。想换个目录就设 `ANYCON_HOME`。见[配置](/zh/docs/configuration/)。
 
-> `anycon init --force` 会生成新的密钥，并把 `config.toml` 恢复成默认值，和这个节点配对过的所有设备都会失效，需要重新配对。把节点换到另一个 hub 时才用它（步骤见[从公共 hub 搬过来](/zh/docs/self-host#从公共-hub-搬过来)），不要拿它改小错误。只改某一项设置请用 `anycon config set`。
+> `anycon init --force` 会生成新的密钥，并把 `config.toml` 恢复成默认值，和这个节点配对过的所有设备都会失效，需要重新配对。把节点换到另一个 hub 时才用它（步骤见[从公共 hub 搬过来](/zh/docs/self-host/#从公共-hub-搬过来)），不要拿它改小错误。只改某一项设置请用 `anycon config set`。
 
-想把项目放在不止一个地方（比如外接硬盘上），见[项目](/zh/docs/projects)。
+想把项目放在不止一个地方（比如外接硬盘上），见[项目](/zh/docs/projects/)。
 
 ## 运行 daemon
 
@@ -174,11 +174,11 @@ anycon doctor
 
 `anycon doctor` 逐项检查，哪一项不通过就给出修复办法：配置和密钥、hub 是否连得上、daemon 是否在跑、workspace 文件夹、每个 agent 以及它是否登录、服务、睡眠设置，以及有没有新版本。有检查不通过时退出码不为 0。在 Web UI 里，节点设置的**关于**标签显示它的版本，以及有没有新版本。
 
-接下来配对一台设备（如果在 `anycon init` 里还没配对）：运行 `anycon pair`，在浏览器里输入短码。见[配对浏览器和手机](/zh/docs/devices)。
+接下来配对一台设备（如果在 `anycon init` 里还没配对）：运行 `anycon pair`，在浏览器里输入短码。见[配对浏览器和手机](/zh/docs/devices/)。
 
 ## 升级
 
-daemon 每天检查一次有没有新版本。有的话，`anycon doctor`、Web UI 的节点设置和 daemon 日志里都会提示。检查时发送了什么、怎么关掉，见[隐私与安全](/zh/docs/privacy#每天一次的更新检查)。
+daemon 每天检查一次有没有新版本。有的话，`anycon doctor`、Web UI 的节点设置和 daemon 日志里都会提示。检查时发送了什么、怎么关掉，见[隐私与安全](/zh/docs/privacy/#每天一次的更新检查)。
 
 怎么升级取决于你当初怎么装的 `anycon`。
 
@@ -229,7 +229,7 @@ anycon service install    # 让服务指向新的程序
 
 `~/.anycon/` 里的配置、密钥和会话历史都不受影响。
 
-自建 hub 的话，先升级 hub，再升级各个节点。见[备份与升级](/zh/docs/hub-operations)。
+自建 hub 的话，先升级 hub，再升级各个节点。见[备份与升级](/zh/docs/hub-operations/)。
 
 ## 卸载
 

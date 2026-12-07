@@ -10,8 +10,8 @@ nav: MCP
 
 ## 开始之前
 
-- 跑 MCP 客户端的那台机器上装了 `anycon`，见[安装 daemon](/zh/docs/install)。
-- 要么 daemon 就跑在这台机器上，要么这台机器的 CLI 已经和你要连的节点配过对，见[使用 CLI](/zh/docs/cli)。
+- 跑 MCP 客户端的那台机器上装了 `anycon`，见[安装 daemon](/zh/docs/install/)。
+- 要么 daemon 就跑在这台机器上，要么这台机器的 CLI 已经和你要连的节点配过对，见[使用 CLI](/zh/docs/cli/)。
 - 一个能通过 stdio 启动 server 的 MCP 客户端。
 
 ## 注册 server
@@ -57,7 +57,7 @@ claude mcp add mac-mini -- anycon mcp --node mac-mini
 | `send_message` | 给一个会话发消息 |
 | `cancel_turn` | 中断会话当前这一轮 |
 | `get_diff` | 会话改了哪些文件，或者某个文件的补丁 |
-| `list_todos` | 节点上的[清单](/zh/docs/inbox-todos) |
+| `list_todos` | 节点上的[清单](/zh/docs/inbox-todos/) |
 | `add_todo` | 记一项。它标着 agent 记的，先放在**待处理**的「稍后」段 |
 
 `create_session` 和 `send_message` 会等它们的消息开始的那一轮结束，最多等 `timeout_seconds`（缺省 50 秒，最多 600 秒）。结果里写明这一轮怎么结束的：
@@ -80,11 +80,11 @@ claude mcp add mac-mini -- anycon mcp --node mac-mini
 
 ## 护栏，不是隔离
 
-> 接上 `anycon mcp` 的 agent 拥有你的 CLI 的权限。上面这些限制在这个接口上，而不是套在 agent 外面：agent 能改自己的环境和 MCP 配置，能执行 shell 命令的 agent 也能直接运行 `anycon`。它开的每个会话仍然按 agent 的设置来问你要权限，像对待其他请求一样仔细看。见[隐私与安全](/zh/docs/privacy#agent-和-anycon-的护栏)。
+> 接上 `anycon mcp` 的 agent 拥有你的 CLI 的权限。上面这些限制在这个接口上，而不是套在 agent 外面：agent 能改自己的环境和 MCP 配置，能执行 shell 命令的 agent 也能直接运行 `anycon`。它开的每个会话仍然按 agent 的设置来问你要权限，像对待其他请求一样仔细看。见[隐私与安全](/zh/docs/privacy/#agent-和-anycon-的护栏)。
 
 ## 接下来
 
-- [使用 CLI](/zh/docs/cli)：把 CLI 和节点配对，在终端里操作会话。
-- [TypeScript SDK](/zh/docs/sdk)：在脚本里做同样的事。
-- [会话与审批](/zh/docs/sessions)：这样开出来的 agent 会问你什么。
-- [待处理与清单](/zh/docs/inbox-todos)：处理 agent 记的清单项。
+- [使用 CLI](/zh/docs/cli/)：把 CLI 和节点配对，在终端里操作会话。
+- [TypeScript SDK](/zh/docs/sdk/)：在脚本里做同样的事。
+- [会话与审批](/zh/docs/sessions/)：这样开出来的 agent 会问你什么。
+- [待处理与清单](/zh/docs/inbox-todos/)：处理 agent 记的清单项。

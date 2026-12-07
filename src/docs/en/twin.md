@@ -3,7 +3,7 @@ title: Twin
 description: Give to-dos to Twin, and it decides what to do with each one and starts agent sessions in the projects you allow. It can't approve permission requests.
 ---
 
-Twin runs inside the daemon on your node. You give it [to-dos](/docs/inbox-todos). Whenever something changes, it looks at them, decides what to do with each one, and starts agent sessions to do the work in the projects you allow. You still answer the permission requests and review what comes back.
+Twin runs inside the daemon on your node. You give it [to-dos](/docs/inbox-todos/). Whenever something changes, it looks at them, decides what to do with each one, and starts agent sessions to do the work in the projects you allow. You still answer the permission requests and review what comes back.
 
 Twin is not a chat window. To ask it for something, add a to-do and give it to Twin. To see what it is doing, look at the to-do and the Twin page.
 
@@ -60,7 +60,7 @@ agent = "claude-code"
 timeout = "10m"
 ```
 
-`daily_calls` caps the calls per day for all judgment tasks together. Each wake that has to-dos to look at uses at least one. The `[judge]` section takes effect without a restart. Run `anycon doctor`: the `judge` line should show the backend as ready. To call a model API directly instead, see [Configuration](/docs/configuration).
+`daily_calls` caps the calls per day for all judgment tasks together. Each wake that has to-dos to look at uses at least one. The `[judge]` section takes effect without a restart. Run `anycon doctor`: the `judge` line should show the backend as ready. To call a model API directly instead, see [Configuration](/docs/configuration/).
 
 ## 2. Choose where Twin may work
 
@@ -92,7 +92,7 @@ Open **Twin** at the bottom of the left sidebar (on a phone, in the menu). For e
 - **Look now** wakes Twin within about a minute.
 - **Try a dry run** shows what Twin would do now, and executes nothing.
 
-**Questions.** When Twin asks you something, it shows up in **Inbox** under **Now**, with a notification. Answer there, and Twin wakes again. Questions don't expire. If you tick **Always do this** before you answer, Anycon opens the editor to turn your answer into a [rule](/docs/rules).
+**Questions.** When Twin asks you something, it shows up in **Inbox** under **Now**, with a notification. Answer there, and Twin wakes again. Questions don't expire. If you tick **Always do this** before you answer, Anycon opens the editor to turn your answer into a [rule](/docs/rules/).
 
 **Taking over.** If you send a message in a session Twin started, the to-do shows **You took over** and becomes yours. Twin leaves it alone until you give it back.
 
@@ -105,7 +105,7 @@ Twin on one node (A) can add to-dos on another node (B) and start sessions there
 You need a browser paired with both nodes:
 
 1. Open **Node settings → Twin** for A. Under **Use other nodes**, choose **Add**.
-2. Pick B and choose **Connect**. If the two nodes are in different [spaces](/docs/spaces), you're asked to confirm, because work and to-do text will cross that line.
+2. Pick B and choose **Connect**. If the two nodes are in different [spaces](/docs/spaces/), you're asked to confirm, because work and to-do text will cross that line.
 3. Open **Node settings → Twin** for B. Under **Used by other nodes**, choose **Scope** next to A's Twin, open the projects it may use, and save.
 
 To stop, choose **Disconnect** on A, then revoke A's Twin device in the **Devices** tab of B. If B should never be used this way, run this on B:
@@ -131,13 +131,13 @@ From the CLI, run `anycon twin link-code` on B, then `anycon twin link <code> --
 
 ## Guardrails, not isolation
 
-> Twin's limits are guardrails, not a sandbox. "No push, no PR" matches command patterns, so a script that pushes gets through. Triage sends the to-dos you gave Twin, earlier results, its questions and your answers, and your active rules to the judgment backend: with an `agent` backend your local agent CLI sends them to its model provider, with an `api` backend the daemon sends them over HTTPS to the model service, outside the hub. Text injected into a to-do or a report can at most make Twin pick a wrong action for a to-do. It can't make Twin approve a permission request or change a to-do's text. See [Privacy and security](/docs/privacy#agents-and-anycons-guardrails).
+> Twin's limits are guardrails, not a sandbox. "No push, no PR" matches command patterns, so a script that pushes gets through. Triage sends the to-dos you gave Twin, earlier results, its questions and your answers, and your active rules to the judgment backend: with an `agent` backend your local agent CLI sends them to its model provider, with an `api` backend the daemon sends them over HTTPS to the model service, outside the hub. Text injected into a to-do or a report can at most make Twin pick a wrong action for a to-do. It can't make Twin approve a permission request or change a to-do's text. See [Privacy and security](/docs/privacy/#agents-and-anycons-guardrails).
 
 To switch Twin off on a machine entirely, set `twin.enabled` to `false` there with `anycon config set`. A paired device can turn it off remotely but not back on.
 
 ## Where to next
 
-- [Inbox and to-dos](/docs/inbox-todos): review what Twin's sessions produce.
-- [Rules](/docs/rules): tell Twin and its agents how you want work done.
-- [Configuration](/docs/configuration): judgment backends and the `[twin]` settings.
-- [Several machines and spaces](/docs/spaces): group your nodes before you connect them.
+- [Inbox and to-dos](/docs/inbox-todos/): review what Twin's sessions produce.
+- [Rules](/docs/rules/): tell Twin and its agents how you want work done.
+- [Configuration](/docs/configuration/): judgment backends and the `[twin]` settings.
+- [Several machines and spaces](/docs/spaces/): group your nodes before you connect them.

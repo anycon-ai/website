@@ -35,6 +35,8 @@ export const links = {
 
 // 站内页面的路径：英文不带语言前缀，中文在 /zh/ 下。
 // 文档页写成 'docs'（文档首页）或 'docs/<slug>'，路径就是它本身。
+// 路径一律以 / 结尾：页面构建成 <slug>/index.html，线上不带 / 的地址会 301 过去，
+// 链接和 hreflang 指向会重定向的地址，搜索引擎就把它们记成「网页会自动重定向」。
 type FixedPage = 'home' | 'privacy' | 'terms' | 'press' | 'notFound' | 'claudeCode' | 'codex' | 'antigravity' | 'agents'
 type DocsPage = 'docs' | `docs/${string}`
 export type Page = FixedPage | DocsPage
@@ -54,8 +56,8 @@ export function isDocsPage(page: Page): page is DocsPage {
 export function pagePath(lang: Lang, page: Page): string {
   const prefix = lang === 'en' ? '/' : '/zh/'
   if (page === 'home') return prefix
-  if (isDocsPage(page)) return `${prefix}${page}`
-  return `${prefix}${slugs[page]}`
+  if (isDocsPage(page)) return `${prefix}${page}/`
+  return `${prefix}${slugs[page]}/`
 }
 
 // 文档页的 Page：slug 'index' 是文档首页

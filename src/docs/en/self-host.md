@@ -11,7 +11,7 @@ The hub is the relay that your machine and your devices connect to. This page se
 - **No node limits.** By default your hub has no quotas: connect as many machines and devices as you like.
 - **Account metadata stays with you.** The hub only sees metadata (which device talks to which, when, and how much), but on your own hub that metadata sits on your server.
 
-Session history never lives on the hub, on yours or the public one. [Privacy and security](/docs/privacy) compares the setups.
+Session history never lives on the hub, on yours or the public one. [Privacy and security](/docs/privacy/) compares the setups.
 
 ## What you need
 
@@ -84,11 +84,11 @@ You should see `{"status":"ok","version":"0.4.6"}`. Whatever proxy you use, it m
 
 Open `https://hub.example.com`, paste the token into **Access token**, and press **Sign in**. This browser stays signed in. Because no machine is connected yet, the hub opens its setup page, with the commands for the next step already filled in.
 
-To let other people in, or to sign in with email or GitHub, see [Sign-in and accounts](/docs/hub-accounts).
+To let other people in, or to sign in with email or GitHub, see [Sign-in and accounts](/docs/hub-accounts/).
 
 ## 5. Connect your machine
 
-On the machine that runs your agents, follow [Getting started](/docs) from step 2. When `anycon init` asks for the hub, type your hub's address instead of accepting the public hub. To paste the whole setup at once, pass the values as options instead:
+On the machine that runs your agents, follow [Getting started](/docs/) from step 2. When `anycon init` asks for the hub, type your hub's address instead of accepting the public hub. To paste the whole setup at once, pass the values as options instead:
 
 ```bash
 anycon init --hub https://hub.example.com --workspace ~/anycon --name mac-mini --yes
@@ -96,7 +96,7 @@ anycon service install
 anycon pair
 ```
 
-Use exactly the address you open in the browser: the pairing link that `anycon init` and `anycon pair` print is built from it. Then enter the pairing code in the browser as described in [Getting started](/docs).
+Use exactly the address you open in the browser: the pairing link that `anycon init` and `anycon pair` print is built from it. Then enter the pairing code in the browser as described in [Getting started](/docs/).
 
 ## Run it with Docker Compose
 
@@ -141,7 +141,7 @@ docker compose up -d
 docker compose logs hub
 ```
 
-The repository has a [compose file with Postgres](https://github.com/anycon-ai/anycon/blob/main/docker/compose.postgres.yml) too. See [Backups and upgrades](/docs/hub-operations) for when that is worth it.
+The repository has a [compose file with Postgres](https://github.com/anycon-ai/anycon/blob/main/docker/compose.postgres.yml) too. See [Backups and upgrades](/docs/hub-operations/) for when that is worth it.
 
 ## Change a setting
 
@@ -161,7 +161,7 @@ With Compose, edit `environment:` and run `docker compose up -d`. The settings y
 | `ANYCON_PREVIEW_URL` | Turns on dev server previews. See below. |
 | `ANYCON_VAPID_SUBJECT` | Optional contact for push services, such as `mailto:you@example.com`. |
 
-Sign-in settings are in [Sign-in and accounts](/docs/hub-accounts), storage, limits, and logging in [Backups and upgrades](/docs/hub-operations). The [deployment guide](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md) lists every variable.
+Sign-in settings are in [Sign-in and accounts](/docs/hub-accounts/), storage, limits, and logging in [Backups and upgrades](/docs/hub-operations/). The [deployment guide](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md) lists every variable.
 
 ## A hub at home: LAN and public address
 
@@ -177,7 +177,7 @@ We recommend the public address as the only entry point, also at home. Keep the 
 
 ## Dev server previews: a preview domain
 
-[Dev server preview](/docs/preview) needs a second, wildcard domain: each preview opens at `https://<label>.<preview domain>`. Without one, the Web UI says *This hub has preview turned off.* You need:
+[Dev server preview](/docs/preview/) needs a second, wildcard domain: each preview opens at `https://<label>.<preview domain>`. Without one, the Web UI says *This hub has preview turned off.* You need:
 
 1. **A wildcard DNS record**, `*.<preview domain>`, pointing at the hub's server.
 2. **A wildcard certificate** for it. Let's Encrypt issues wildcard certificates only through a DNS challenge, so Caddy needs a build with your DNS provider's plugin.
@@ -188,7 +188,7 @@ The safest choice is a separate domain. A subdomain of a free dynamic DNS servic
 
 ## Push notifications
 
-Web Push works without configuration. The hub creates its keys on first start and saves them in the volume as `/data/vapid.json`. Back that file up: if it is lost, every browser has to turn notifications on again. Push needs the HTTPS address, and on iOS only web apps added to the home screen receive it. [Notifications](/docs/notifications) covers turning it on.
+Web Push works without configuration. The hub creates its keys on first start and saves them in the volume as `/data/vapid.json`. Back that file up: if it is lost, every browser has to turn notifications on again. Push needs the HTTPS address, and on iOS only web apps added to the home screen receive it. [Notifications](/docs/notifications/) covers turning it on.
 
 ## Image tags and pinning a version
 
@@ -201,7 +201,7 @@ The image `ghcr.io/anycon-ai/hub` has these tags:
 | `latest` | The newest release. |
 | `edge`, `sha-<commit>` | The main branch. Not a release; skip these unless you build the daemon from the same commit. |
 
-Pin an exact version once your hub is set up: replace `latest` with the version from the [releases page](https://github.com/anycon-ai/anycon/releases). The Web UI's code comes from the image, so a moving tag can change the code your browser runs without you noticing. Upgrade on purpose, as described in [Backups and upgrades](/docs/hub-operations).
+Pin an exact version once your hub is set up: replace `latest` with the version from the [releases page](https://github.com/anycon-ai/anycon/releases). The Web UI's code comes from the image, so a moving tag can change the code your browser runs without you noticing. Upgrade on purpose, as described in [Backups and upgrades](/docs/hub-operations/).
 
 ## Move from the public hub
 
@@ -235,12 +235,12 @@ A node belongs to one hub. To move it, you initialize it again for your hub and 
    anycon pair
    ```
 
-6. Pair your phone and any other devices again, as in [Pair browsers and phones](/docs/devices). [Twin](/docs/twin) connections made on the old hub stop working; connect those nodes again.
+6. Pair your phone and any other devices again, as in [Pair browsers and phones](/docs/devices/). [Twin](/docs/twin/) connections made on the old hub stop working; connect those nodes again.
 
-When everything works, you can delete your account on the public hub under **Account settings → Profile → Delete account…**. If the daemon doesn't connect, run `anycon doctor` and see [Troubleshooting](/docs/troubleshooting).
+When everything works, you can delete your account on the public hub under **Account settings → Profile → Delete account…**. If the daemon doesn't connect, run `anycon doctor` and see [Troubleshooting](/docs/troubleshooting/).
 
 ## Where to next
 
-- [Sign-in and accounts](/docs/hub-accounts): invite people, sign in with email, GitHub, or Google, and open sign-up.
-- [Backups and upgrades](/docs/hub-operations): what to back up, how to upgrade, and how to watch the hub.
-- [Privacy and security](/docs/privacy): who sees what, on your hub and on the public one.
+- [Sign-in and accounts](/docs/hub-accounts/): invite people, sign in with email, GitHub, or Google, and open sign-up.
+- [Backups and upgrades](/docs/hub-operations/): what to back up, how to upgrade, and how to watch the hub.
+- [Privacy and security](/docs/privacy/): who sees what, on your hub and on the public one.

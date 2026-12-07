@@ -25,7 +25,7 @@ Who you have to trust depends on which hub you use and which client you use it w
 | Public hub, CLI or SDK | The code you installed. The hub routes ciphertext and sees metadata | Sensitive work while you stay on the public hub |
 | Your own hub, any client | Yourself, plus whatever runs your hub: the server, and the reverse proxy that terminates TLS | Sensitive work in the browser and on your phone |
 
-You can start on the public hub and move to your own later. See [Run your own hub](/docs/self-host).
+You can start on the public hub and move to your own later. See [Run your own hub](/docs/self-host/).
 
 Whichever you pick, the model provider behind your agent still sees what the agent sends it. Claude Code on your machine still sends prompts to its provider. Anycon doesn't change that.
 
@@ -64,16 +64,16 @@ Anycon is not a sandbox. Agents run as your user on your machine, with your file
 
 Several Anycon features let agents do more on their own. Each has limits, and none of them can approve a permission request:
 
-- [`anycon mcp`](/docs/mcp) lets another agent list, search, and drive your sessions. It has no tool to approve or deny a permission request.
-- Agents can add items to your [to-do list](/docs/inbox-todos), but not change or delete them. Their items are marked as added by an agent.
-- A [rule](/docs/rules) an agent proposes does nothing until you confirm it.
-- [Twin](/docs/twin) starts sessions only in projects you allow, always with the agent's "no push, no PR" option on.
+- [`anycon mcp`](/docs/mcp/) lets another agent list, search, and drive your sessions. It has no tool to approve or deny a permission request.
+- Agents can add items to your [to-do list](/docs/inbox-todos/), but not change or delete them. Their items are marked as added by an agent.
+- A [rule](/docs/rules/) an agent proposes does nothing until you confirm it.
+- [Twin](/docs/twin/) starts sessions only in projects you allow, always with the agent's "no push, no PR" option on.
 
 These are guardrails on Anycon's own interfaces. An agent that can run shell commands can work around most of them, for example by running `anycon` itself. Twin and rule extraction send to-do items and session excerpts to the judgement backend you configure, and only if you configure one.
 
 ## Previews and HTML reports
 
-A dev server preview reaches your machine through its own end-to-end encrypted tunnel, on a domain separate from the Web UI. By default the daemon only forwards to ports that an agent session opened. The same tunnel opens HTML reports that an agent wrote inside a project. A report's scripts can read the project's other files and send them elsewhere, just like a dev app can, so only open reports you have reason to trust. See [Dev server preview](/docs/preview).
+A dev server preview reaches your machine through its own end-to-end encrypted tunnel, on a domain separate from the Web UI. By default the daemon only forwards to ports that an agent session opened. The same tunnel opens HTML reports that an agent wrote inside a project. A report's scripts can read the project's other files and send them elsewhere, just like a dev app can, so only open reports you have reason to trust. See [Dev server preview](/docs/preview/).
 
 ## The daily update check
 
@@ -102,4 +102,4 @@ Only a daemon installed with the install script on macOS or Linux installs updat
 
 Please don't open a public issue. Report it privately through GitHub (**Security → Report a vulnerability** in the [Anycon repository](https://github.com/anycon-ai/anycon/security)) or by email to security@anycon.ai. The [security policy](https://github.com/anycon-ai/anycon/blob/main/SECURITY.md) lists what is in scope and the known limitations.
 
-For the public hub at hub.anycon.ai, the [privacy policy](/privacy) and [terms of service](/terms) apply.
+For the public hub at hub.anycon.ai, the [privacy policy](/privacy/) and [terms of service](/terms/) apply.

@@ -10,7 +10,7 @@ The SDK is a client, like a browser. It pairs with your node as a device and tal
 ## Before you start
 
 - **Node.js 20 or newer**, or Bun. The package is ESM only: use `import`, not `require`.
-- **A node that already belongs to your account.** Pair a browser with it first, as in [Getting started](/docs). The hub puts a new SDK device into the node's account. A node that has never been paired has no account yet, so pairing the SDK with it fails with `forbidden`.
+- **A node that already belongs to your account.** Pair a browser with it first, as in [Getting started](/docs/). The hub puts a new SDK device into the node's account. A node that has never been paired has no account yet, so pairing the SDK with it fails with `forbidden`.
 - **Your hub's address**, for example `https://hub.anycon.ai`.
 
 ## Install
@@ -90,7 +90,7 @@ try {
 ```
 
 - `agent` is required. `await node.agents.list()` returns the agents with the valid ids for `settings: { model, thinking, mode }`.
-- Leave out `project` for a scratch session. The session works in the project directory. Unlike the CLI and the Web UI, the SDK doesn't apply the node's worktree default: pass `workspace: { mode: 'worktree' }` for a new worktree and branch. See [Worktrees and changes](/docs/worktrees).
+- Leave out `project` for a scratch session. The session works in the project directory. Unlike the CLI and the Web UI, the SDK doesn't apply the node's worktree default: pass `workspace: { mode: 'worktree' }` for a new worktree and branch. See [Worktrees and changes](/docs/worktrees/).
 - `send()` sends right away and the loop ends with the turn's `turn_done`. Leaving the loop early stops reading but doesn't stop the agent; `await session.cancel()` does.
 - To follow a session that already exists, get it with `node.sessions.get(id)` and loop over `session.events({ fromSeq: 0 })`.
 
@@ -172,7 +172,7 @@ The [README](https://github.com/anycon-ai/anycon/tree/main/packages/sdk#readme) 
 - **Projects:** list, create, clone, and link projects with `node.projects`.
 - **Worktrees:** `session.diff()`, `session.gitStatus()`, `session.syncBase()`, and `node.worktrees`.
 - **Attachments:** upload with `node.uploadFile()` or `node.uploadImage()`, then pass the result to `send(text, { attachments })`. Images are uploaded as they are, including their EXIF metadata such as GPS location.
-- **To-dos, rules, and Twin:** `node.todos`, `node.rules`, and `node.twin`. See [Inbox and to-dos](/docs/inbox-todos), [Rules](/docs/rules), and [Twin](/docs/twin).
+- **To-dos, rules, and Twin:** `node.todos`, `node.rules`, and `node.twin`. See [Inbox and to-dos](/docs/inbox-todos/), [Rules](/docs/rules/), and [Twin](/docs/twin/).
 - **CI without files:** the identity can come from environment variables instead of the SDK's folder. The SDK doesn't rotate the token of an identity it doesn't store, so read the README's sections on storage and token rotation first.
 
 ## What isn't there yet
@@ -186,4 +186,4 @@ The [roadmap](https://github.com/anycon-ai/anycon/blob/main/docs/roadmap.md) lis
 
 ## Who you trust
 
-With the SDK, the code that holds your keys and decrypts your sessions is the code you installed from npm, not code the hub serves you. The hub routes ciphertext and only sees metadata, such as which device talks to which, when, and how many bytes. The Web UI's code, by contrast, is served by the hub, so using it means trusting that hub's operator. That makes the SDK and the CLI the choice for sensitive work on a hub you don't run. See [Privacy and security](/docs/privacy).
+With the SDK, the code that holds your keys and decrypts your sessions is the code you installed from npm, not code the hub serves you. The hub routes ciphertext and only sees metadata, such as which device talks to which, when, and how many bytes. The Web UI's code, by contrast, is served by the hub, so using it means trusting that hub's operator. That makes the SDK and the CLI the choice for sensitive work on a hub you don't run. See [Privacy and security](/docs/privacy/).

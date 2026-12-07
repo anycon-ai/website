@@ -6,7 +6,9 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   site: 'https://anycon.ai',
   output: 'static',
-  trailingSlash: 'ignore',
+  // 和线上 nginx 一致：页面地址都以 / 结尾（页面构建成 <slug>/index.html，不带 / 的地址线上会 301）。
+  // dev 下漏了 / 的链接直接 404，不会等到上线才变成重定向
+  trailingSlash: 'always',
   // 代码块不做高亮，和首页的 Code 组件一致；样式在 DocPage 里
   markdown: { syntaxHighlight: false },
   i18n: {

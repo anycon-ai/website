@@ -19,7 +19,7 @@ mkdir ~/anycon/my-app
 
 项目列表里显示每个项目的名字、Git 分支、有没有未提交的改动、最近修改时间，以及有几个会话在跑。这些都是每次从文件夹里现读的，Anycon 不另外存，所以不会留下对不上的旧条目。
 
-节点只监听工作区目录这一层：有文件夹新建、删除或改名。项目里面的文件它不监听。想看 agent 改了什么，用会话的**改动**视图（见 [Worktree 与改动](/zh/docs/worktrees)），或者项目页的**文件**按钮。
+节点只监听工作区目录这一层：有文件夹新建、删除或改名。项目里面的文件它不监听。想看 agent 改了什么，用会话的**改动**视图（见 [Worktree 与改动](/zh/docs/worktrees/)），或者项目页的**文件**按钮。
 
 同一个节点上项目名不能重复。在不区分大小写的磁盘上（macOS、Windows 默认如此），`my-app` 和 `My-App` 算同一个名字。
 
@@ -52,7 +52,7 @@ mkdir ~/anycon/my-app
 
 这个项目会带一个**已关联**标记，并显示它的路径。Anycon 只记下路径：不移动、不复制，也永远不会移动或删除关联目录里你的文件。它的菜单里是**从列表移除**，而不是**移到回收站**。移除不动文件夹，它的会话也留在历史里：同一个文件夹重新关联回来，这些会话就能接着用。
 
-能关联哪些文件夹，由机器上配置里的 `workspace.link_roots` 决定。默认值 `["~"]` 允许你主目录下的任何文件夹。隐藏文件夹要在这里显式列出才能关联；`~/.ssh` 这类系统或凭据目录永远不能关联。设成 `[]` 就关掉关联功能。见[配置](/zh/docs/configuration)。
+能关联哪些文件夹，由机器上配置里的 `workspace.link_roots` 决定。默认值 `["~"]` 允许你主目录下的任何文件夹。隐藏文件夹要在这里显式列出才能关联；`~/.ssh` 这类系统或凭据目录永远不能关联。设成 `[]` 就关掉关联功能。见[配置](/zh/docs/configuration/)。
 
 关联的文件夹被删掉或挪走之后，项目会显示**目录不存在**，也不能再新建会话。把文件夹放回原处，或者把项目从列表里移除。
 
@@ -94,7 +94,7 @@ agent 会在主工作区目录里一个新建的专属文件夹中工作。结�
 
 ## 用 CLI 操作
 
-这些操作都可以用 `anycon` 命令完成。它连本机的 daemon，或者 CLI 配对过的某个节点（见[使用 CLI](/zh/docs/cli)）。
+这些操作都可以用 `anycon` 命令完成。它连本机的 daemon，或者 CLI 配对过的某个节点（见[使用 CLI](/zh/docs/cli/)）。
 
 | 要做的事 | 命令 |
 | --- | --- |
@@ -112,6 +112,6 @@ agent 会在主工作区目录里一个新建的专属文件夹中工作。结�
 
 ## 接下来
 
-- [会话与审批](/zh/docs/sessions)：在项目里开一个 agent，回答它的请求。
-- [Worktree 与改动](/zh/docs/worktrees)：让几个 agent 在同一个仓库里各用各的分支。
-- [配置](/zh/docs/configuration)：`workspace.root`、`workspace.extra_roots`、`workspace.link_roots` 等。
+- [会话与审批](/zh/docs/sessions/)：在项目里开一个 agent，回答它的请求。
+- [Worktree 与改动](/zh/docs/worktrees/)：让几个 agent 在同一个仓库里各用各的分支。
+- [配置](/zh/docs/configuration/)：`workspace.root`、`workspace.extra_roots`、`workspace.link_roots` 等。

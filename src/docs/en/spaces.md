@@ -8,8 +8,8 @@ You can connect more than one node: a Mac mini at home, a workstation at the off
 
 ## Before you start
 
-- **Each machine needs the daemon**, installed and connected to the same hub as the others. See [Install the daemon](/docs/install).
-- **Check your hub's limits.** The public hub's free plan has one node per account. To connect several machines, [run your own hub](/docs/self-host): in its default single-user mode there is no limit on nodes. Nodes on different hubs can't share one Web UI.
+- **Each machine needs the daemon**, installed and connected to the same hub as the others. See [Install the daemon](/docs/install/).
+- **Check your hub's limits.** The public hub's free plan has one node per account. To connect several machines, [run your own hub](/docs/self-host/): in its default single-user mode there is no limit on nodes. Nodes on different hubs can't share one Web UI.
 
 ## Add another node
 
@@ -35,9 +35,9 @@ You should see `work-pc` open, and it now appears in the node menu.
 
 ### 3. Unlock it on your other devices
 
-Pairing is per device, so your phone doesn't know `work-pc` yet. In the phone's node menu, it is listed with a lock as **Not unlocked in this browser**. Tap it to open the unlock page. The browser you just paired counts as a paired device for `work-pc`, so **Approve on a paired device** works: see [Pair browsers and phones](/docs/devices#add-a-device-without-a-pairing-code).
+Pairing is per device, so your phone doesn't know `work-pc` yet. In the phone's node menu, it is listed with a lock as **Not unlocked in this browser**. Tap it to open the unlock page. The browser you just paired counts as a paired device for `work-pc`, so **Approve on a paired device** works: see [Pair browsers and phones](/docs/devices/#add-a-device-without-a-pairing-code).
 
-The CLI on another computer connects to each node separately; see [Use the CLI](/docs/cli).
+The CLI on another computer connects to each node separately; see [Use the CLI](/docs/cli/).
 
 ## How several nodes show up
 
@@ -46,9 +46,9 @@ The CLI on another computer connects to each node separately; see [Use the CLI](
 - **Rows show the node** when more than one is selected, so you can tell `my-app` on `mac-mini` from `my-app` on `work-pc`.
 - **New projects and sessions** go to the node you are looking at. The **New project** dialog lets you pick another node.
 - **Notifications** name the node they come from, for example *On mac-mini*.
-- **Offline nodes** show their cached data; see [Getting around the Web UI](/docs/web-ui#offline-and-cached-data).
+- **Offline nodes** show their cached data; see [Getting around the Web UI](/docs/web-ui/#offline-and-cached-data).
 
-Each node keeps its own projects, sessions, to-dos, rules, and settings. Nodes don't talk to each other, except through a [Twin](/docs/twin) connection you set up yourself.
+Each node keeps its own projects, sessions, to-dos, rules, and settings. Nodes don't talk to each other, except through a [Twin](/docs/twin/) connection you set up yourself.
 
 ## Group nodes into spaces
 
@@ -83,17 +83,17 @@ Open the switcher and choose **Manage spaces…**. Here you can set every node's
 - **Anycon never switches for you.** If you open something from a notification or a link that belongs to another space, it shows with a note, *This belongs to the space “Work”, which is not selected*, and a **Switch to this space** button.
 - **Everyone sees the same spaces.** The group is stored on the node, so your other devices pick it up the next time they refresh that node's details.
 
-A space is a label for the Web UI, not a permission. Every device still reaches every node it is paired with. To keep a device away from a node, don't pair it, or revoke it ([Devices](/docs/devices)).
+A space is a label for the Web UI, not a permission. Every device still reaches every node it is paired with. To keep a device away from a node, don't pair it, or revoke it ([Devices](/docs/devices/)).
 
 ## Move work between nodes
 
-- **To-dos**: open a to-do and choose **Move to another node…**, also in the to-do's row menu. The title, notes, due time, and state are copied to the other node, then the original is deleted. The project is not carried over, because a project name on another node is not necessarily the same project. Both nodes have to be online. Moving to another space asks you to confirm. If something fails halfway, you may end up with two copies, never none. A to-do an agent added has to be accepted before it can move. See [Inbox and to-dos](/docs/inbox-todos).
-- **Rules**: a rule can be kept in sync across the nodes of a space. See [Rules](/docs/rules).
-- **Session history**: sessions can't move between nodes while you work. To copy history to another machine, run `anycon export` on the old one and `anycon import` on the new one; see [Use the CLI](/docs/cli).
-- **Handing work over**: one node's Twin can add to-dos to another node and dispatch them there. See [Twin](/docs/twin).
+- **To-dos**: open a to-do and choose **Move to another node…**, also in the to-do's row menu. The title, notes, due time, and state are copied to the other node, then the original is deleted. The project is not carried over, because a project name on another node is not necessarily the same project. Both nodes have to be online. Moving to another space asks you to confirm. If something fails halfway, you may end up with two copies, never none. A to-do an agent added has to be accepted before it can move. See [Inbox and to-dos](/docs/inbox-todos/).
+- **Rules**: a rule can be kept in sync across the nodes of a space. See [Rules](/docs/rules/).
+- **Session history**: sessions can't move between nodes while you work. To copy history to another machine, run `anycon export` on the old one and `anycon import` on the new one; see [Use the CLI](/docs/cli/).
+- **Handing work over**: one node's Twin can add to-dos to another node and dispatch them there. See [Twin](/docs/twin/).
 
 ## Related
 
-- [Pair browsers and phones](/docs/devices)
-- [Getting around the Web UI](/docs/web-ui)
-- [Run your own hub](/docs/self-host)
+- [Pair browsers and phones](/docs/devices/)
+- [Getting around the Web UI](/docs/web-ui/)
+- [Run your own hub](/docs/self-host/)

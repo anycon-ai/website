@@ -10,7 +10,7 @@ SDK 和浏览器一样是客户端：它作为一台设备和你的节点配对�
 ## 开始之前
 
 - **Node.js 20 或更新版本**，或者 Bun。这个包只提供 ESM：用 `import`，不能用 `require`。
-- **一台已经属于你账号的节点**。先照[开始使用](/zh/docs)给它配对一个浏览器。hub 会把新配对的 SDK 设备归到节点所在的账号；从来没配对过的节点还没有账号，SDK 和它配对会以 `forbidden` 失败。
+- **一台已经属于你账号的节点**。先照[开始使用](/zh/docs/)给它配对一个浏览器。hub 会把新配对的 SDK 设备归到节点所在的账号；从来没配对过的节点还没有账号，SDK 和它配对会以 `forbidden` 失败。
 - **你的 hub 地址**，比如 `https://hub.anycon.ai`。
 
 ## 安装
@@ -90,7 +90,7 @@ try {
 ```
 
 - `agent` 必须给。`await node.agents.list()` 返回所有 agent，以及 `settings: { model, thinking, mode }` 能用的 id。
-- 不给 `project` 就是 scratch 会话。会话在项目目录本身工作。和 CLI、Web UI 不同，SDK 不套用节点的 worktree 默认设置：想要新的 worktree 和分支，就传 `workspace: { mode: 'worktree' }`。见 [Worktree 与改动](/zh/docs/worktrees)。
+- 不给 `project` 就是 scratch 会话。会话在项目目录本身工作。和 CLI、Web UI 不同，SDK 不套用节点的 worktree 默认设置：想要新的 worktree 和分支，就传 `workspace: { mode: 'worktree' }`。见 [Worktree 与改动](/zh/docs/worktrees/)。
 - `send()` 立即发送，循环在这一轮的 `turn_done` 处结束。中途跳出循环只是不再读，agent 不会停；要停下它用 `await session.cancel()`。
 - 想跟着看一个已经存在的会话，用 `node.sessions.get(id)` 拿到它，再遍历 `session.events({ fromSeq: 0 })`。
 
@@ -172,7 +172,7 @@ hub 对每台设备只保留一条连接。两个同时运行的脚本共用一�
 - **项目**：用 `node.projects` 列出、创建、克隆、关联项目。
 - **Worktree**：`session.diff()`、`session.gitStatus()`、`session.syncBase()` 和 `node.worktrees`。
 - **附件**：用 `node.uploadFile()` 或 `node.uploadImage()` 上传，再把结果传给 `send(text, { attachments })`。图片原样上传，包括 GPS 位置等 EXIF 元数据。
-- **清单、规则和 Twin**：`node.todos`、`node.rules` 和 `node.twin`。见[待处理与清单](/zh/docs/inbox-todos)、[规则](/zh/docs/rules)和 [Twin](/zh/docs/twin)。
+- **清单、规则和 Twin**：`node.todos`、`node.rules` 和 `node.twin`。见[待处理与清单](/zh/docs/inbox-todos/)、[规则](/zh/docs/rules/)和 [Twin](/zh/docs/twin/)。
 - **CI 里不落盘**：身份可以从环境变量读，而不是从 SDK 的文件夹。SDK 不会轮换不由它保存的身份的 token，所以先读 README 里讲存储和 token 轮换的部分。
 
 ## 还没有的
@@ -186,4 +186,4 @@ hub 对每台设备只保留一条连接。两个同时运行的脚本共用一�
 
 ## 你信任的是谁
 
-用 SDK 时，保管你的密钥、解密会话内容的，是你自己从 npm 安装的代码，而不是 hub 下发给你的代码。hub 转发的是密文，只看到元数据，比如哪台设备和哪台设备通信、什么时候、多少字节。相比之下，Web UI 的代码由 hub 下发，用它就意味着信任这个 hub 的运营者。所以在不是你自己运行的 hub 上做敏感的工作，SDK 和 CLI 是更合适的选择。见[隐私与安全](/zh/docs/privacy)。
+用 SDK 时，保管你的密钥、解密会话内容的，是你自己从 npm 安装的代码，而不是 hub 下发给你的代码。hub 转发的是密文，只看到元数据，比如哪台设备和哪台设备通信、什么时候、多少字节。相比之下，Web UI 的代码由 hub 下发，用它就意味着信任这个 hub 的运营者。所以在不是你自己运行的 hub 上做敏感的工作，SDK 和 CLI 是更合适的选择。见[隐私与安全](/zh/docs/privacy/)。
