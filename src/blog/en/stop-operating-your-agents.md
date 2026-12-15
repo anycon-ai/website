@@ -54,8 +54,8 @@ Look at the difference in what you bring back to the next session. Instead of a 
 
 Where would you feel uneasy getting out of that chair? If it’s the prospect of coming back to a branch that’s already upstream, start with [who gets to click Allow](/blog/everything-except-allow/). If it’s the second pair of eyes, take a look at [who gets the review](/blog/the-writer-should-not-be-the-reviewer/).
 
-![Nine essays on Twin, permissions, flows, roles, rules, mobile review, subscriptions, local development and multiple machines](/blog/stop-operating-your-agents/fig-2-en.webp)
-*Nine more posts, from your first recurring task to working across machines.*
+![Ten essays on Twin, permissions, flows, roles, rules, mobile review, subscriptions, local development, multiple machines and remote development without a VPN](/blog/stop-operating-your-agents/fig-2-en.webp)
+*Ten more posts, from your first recurring task to opening a pull request on the road.*
 
 Pick something you did three times this week. Write down the opening prompt you could have typed from memory.
 
