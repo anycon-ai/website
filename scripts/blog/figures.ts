@@ -1,3 +1,4 @@
+import { guideFigures } from './guide'
 import { chromium, type Page } from 'playwright'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dicts, type Lang } from '../../src/i18n'
@@ -86,6 +87,7 @@ function illustrations(lang: Lang) {
   const portable = (height: number, html: string) => [height, html, 1040] as const
   const relay = `<div class="relay"><small>${f.cipher}</small><div></div>${icon('lock')}</div>`
   return [
+    { slug: 'anycon-from-zero', figures: [] },
     {
       slug: 'stop-operating-your-agents',
       figures: [
@@ -371,8 +373,24 @@ try {
         await render(page, lang, width, height, `<main>${html}</main>`)
         await save(page, `${dir}/fig-${index + 1}-${lang}.webp`)
       }
+      if (slug === 'anycon-from-zero') {
+        for (const [index, html] of Object.entries(guideFigures(lang, icon))) {
+          await render(page, lang, 1040, 1600, `<main class="guide">${html}</main>`)
+          const height = await page.locator('main').evaluate(el => Math.ceil(el.getBoundingClientRect().height))
+          await page.setViewportSize({ width: 1040, height })
+          await save(page, `${dir}/fig-${index}-${lang}.webp`)
+        }
+        // 单独加载速查卡，避免切换语言时只改变 URL 的片段。
+        await page.goto('about:blank')
+        await page.setViewportSize({ width: 1500, height: 1900 })
+        await page.goto(new URL(`./reference.html#${lang}`, import.meta.url).href)
+        await page.evaluate(() => document.fonts.ready)
+        const height = await page.locator('body').evaluate(el => Math.ceil(el.getBoundingClientRect().height))
+        await page.setViewportSize({ width: 1500, height })
+        await save(page, `${dir}/fig-29-${lang}.webp`)
+      }
       const cover = readFileSync(dir + '/cover.webp').toString('base64')
-      const title = readFileSync(`src/blog/${lang}/${slug}.md`, 'utf8').match(/^title: (.+)$/m)?.[1]
+      const title = readFileSync(`src/blog/${lang}/${slug}.md`, 'utf8').match(/^title: (.+)$/m)?.[1]?.replace(/^"(.+)"$/, '$1')
       if (!title) throw Error(slug)
       await render(
         page,
@@ -382,7 +400,7 @@ try {
         `
         <div class="og" style="background-image:linear-gradient(90deg,#070811 0%,#070811e6 27%,transparent 58%),url(data:image/webp;base64,${cover})">
           <div class="row"><img src="data:image/svg+xml;base64,${logo}">Anycon</div>
-          <h1 class="${title.length > (lang === 'zh' ? 14 : 35) ? 'long' : ''}"></h1>
+          <h1 class="${slug === 'anycon-from-zero' ? 'guide' : title.length > (lang === 'zh' ? 14 : 35) ? 'long' : ''}"></h1>
         </div>`,
       )
       // 中文在短句边界换行，避免把人称和动词拆开。

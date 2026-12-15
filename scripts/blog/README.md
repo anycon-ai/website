@@ -83,3 +83,11 @@ A night train passenger in the right foreground seen from behind and slightly to
 在根目录运行 `bun scripts/blog/figures.ts`。需要 Playwright 的 Chromium，也可以设置 `CHROMIUM_PATH` 指向本机 Chromium。命令读取仓库内的字典、Markdown 标题、封面和 logo，用离线网页重新导出两种语言的正文 WebP 和 1200 × 630 的 JPEG 分享卡片。无需启动网站或产品。命令后可加一个或多个文章 slug，只导出选中的文章。
 
 界面图用产品文案，示意图用短标签。范围设置和暂停按钮来自不同位置，分成两个局部展示。正文按 `fig-1-zh.webp`、`fig-2-zh.webp` 的格式引用，英文用 en。图片下一行用斜体写图注。
+
+### anycon-from-zero
+
+```text
+Night in a quiet apartment. Foreground on the right: a small luminous square mini computer with one cyan indicator on an empty wooden desk, cables trailing behind, an empty chair tucked in. Beyond the desk a distant adult silhouette on a balcony looks down at the soft glow of a phone, hands merged in silhouette, a few tiny blue city lights beyond. A diagonal shaft of moonlight connects the two depths. No monitor. Keep the left side in darkness.
+```
+
+教程正文使用产品的 hero 动图。用 `bun scripts/blog/figures.ts anycon-from-zero` 重新导出示意图、速查卡和分享卡片。速查卡的网页源文件为同目录的 `reference.html`，仅在导出时使用。产品素材来自 `docs/assets/readme/{zh,en}/`，保留原图，hero 等比缩小并保留动画。

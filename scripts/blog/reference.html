@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Anycon · Quick reference</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:70px;background:radial-gradient(ellipse at 95% 0,#232353,transparent 55%),#080b17;color:#edf0ff;font:29px/1.35 "PingFang SC",Arial,sans-serif}
+header,footer{display:flex;justify-content:space-between;font:25px/1.5 Menlo,monospace;color:#94dcff}
+h1{margin:20px 0 30px;font-size:60px}h2{margin:40px 0 12px;font-size:34px;color:#bbb8ff}
+div{display:grid;grid-template-columns:405px 1fr;align-items:center;min-height:82px;padding:6px 10px;border-bottom:1px solid #343b57}
+span{color:#bdcbe9;font-size:26px;padding-right:25px}code{font:24px/1.5 Menlo,monospace;color:#85daff}
+footer{margin-top:45px;color:#a8b8da;font-size:23px}
+</style>
+<header>ANYCON <b>v0.6.1　/　2026-12-15</b></header>
+<main></main>
+<script>
+const lang = location.hash === '#en' ? 'en' : 'zh'
+document.documentElement.lang = lang
+const data = {
+  "zh": [
+    [
+      "节点首次配置",
+      "`anycon init`"
+    ],
+    [
+      "节点列出 agent",
+      "`anycon agents`"
+    ],
+    [
+      "节点设置口令、重新配对设备",
+      "`anycon passwd`、`anycon pair`"
+    ],
+    [
+      "节点诊断、查看服务",
+      "`anycon doctor`、`anycon service status`"
+    ],
+    [
+      "另一台电脑连接公共 hub",
+      "`anycon connect https://hub.anycon.ai`"
+    ],
+    [
+      "在节点开会话",
+      "`anycon new --project shop --agent claude-code \"列出测试\"`"
+    ],
+    [
+      "续问最近会话",
+      "`anycon send last \"还缺什么？\"`"
+    ],
+    [
+      "给 MCP 客户端的启动命令",
+      "`anycon mcp`"
+    ],
+    [
+      "加已有仓库",
+      "新建项目 → 已有目录 → 关联目录"
+    ],
+    [
+      "给任务单开分支",
+      "新会话 → 工作位置 → 新 worktree"
+    ],
+    [
+      "看请求、看结果",
+      "待处理 → 现在、待验收"
+    ],
+    [
+      "查完整分支差异",
+      "改动 → 相对 base"
+    ],
+    [
+      "看开发页面",
+      "预览 → 端口"
+    ],
+    [
+      "重测推送",
+      "账号设置 → 通知 → 发送测试推送"
+    ],
+    [
+      "试跑分身",
+      "Twin → 试跑一遍"
+    ],
+    [
+      "套用模板",
+      "让 agent 处理 → 用哪个流程 → 规划、实现、审查"
+    ]
+  ],
+  "en": [
+    [
+      "Initialize a node",
+      "`anycon init`"
+    ],
+    [
+      "Find installed agents",
+      "`anycon agents`"
+    ],
+    [
+      "Set a password or pair another device",
+      "`anycon passwd` or `anycon pair`"
+    ],
+    [
+      "Diagnose and check the service",
+      "`anycon doctor` and `anycon service status`"
+    ],
+    [
+      "Connect a second computer",
+      "`anycon connect https://hub.anycon.ai`"
+    ],
+    [
+      "Start work on the host",
+      "`anycon new --project shop --agent claude-code \"List tests\"`"
+    ],
+    [
+      "Follow up on the latest session",
+      "`anycon send last \"What's missing?\"`"
+    ],
+    [
+      "Launch the server for an MCP client",
+      "`anycon mcp`"
+    ],
+    [
+      "Link a checkout",
+      "New project → Existing folder → Link folder"
+    ],
+    [
+      "Start a separate branch",
+      "New session → Work in → New worktree"
+    ],
+    [
+      "Answer a request or inspect a result",
+      "Inbox → Now or To review"
+    ],
+    [
+      "Review the whole branch",
+      "Changes → Against base"
+    ],
+    [
+      "See the running build",
+      "Preview → Port"
+    ],
+    [
+      "Check push delivery",
+      "Account settings → Notifications → Send test push"
+    ],
+    [
+      "Preview Twin's decisions",
+      "Twin → Try a dry run"
+    ],
+    [
+      "Start from a template",
+      "Let an agent handle it → Which flow to use → Plan, build, review"
+    ]
+  ]
+}
+const labels = lang === 'en'
+  ? ['From a terminal or a browser', '01   Terminal', '02   Web UI', 'Replace shop with your project. Check the latest session before using last.']
+  : ['命令和界面速查', '01　终端', '02　网页', '把 shop 换成项目名。使用 last 前先确认最近的会话。']
+const add = (tag, value, parent=document.querySelector('main')) => {
+  const el = document.createElement(tag)
+  el.textContent = value
+  parent.append(el)
+  return el
+}
+add('h1', labels[0])
+data[lang].forEach(([key, value], i)=>{
+  if(i%8 === 0) add('h2', labels[i/8+1])
+  const row = add('div', '')
+  add('span', key, row)
+  add(i<8 ? 'code' : 'section', value.replaceAll('`',''), row)
+})
+add('footer', labels[3])
+</script>
+</html>
