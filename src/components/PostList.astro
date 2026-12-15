@@ -1,0 +1,33 @@
+---
+import { posts } from '../blog/load'
+import { dicts, pagePath, type Lang } from '../i18n'
+
+interface Props { lang: Lang; latest?: boolean }
+const { lang, latest } = Astro.props
+const t = dicts[lang].blog
+const all = await posts(lang)
+const entries = latest ? all.filter(post => !post.data.draft).slice(0, 3) : all
+const home = pagePath(lang, 'blog')
+---
+
+{(!latest || entries.length > 0) && (
+  <section class="mx-auto max-w-5xl px-5 py-16">
+    <div class="flex items-center justify-between gap-4">
+      {latest ? <h2 class="text-2xl font-semibold">{t.latest}</h2> : <h1 class="text-4xl font-semibold tracking-tight">{t.title}</h1>}
+      <a class="text-accent-text" href={latest ? home : home + 'rss.xml'}>{latest ? t.label + ' →' : 'RSS'}</a>
+    </div>
+    {!entries.length && <p class="mt-8 text-fg-muted">{t.empty}</p>}
+    <ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {entries.map(({data, href}) => (
+        <li>
+          <a class="group block" href={href}>
+            <img class="mb-4 aspect-video w-full rounded-xl object-cover" src={data.cover} alt={data.coverAlt} />
+            <time class="text-sm text-fg-subtle">{data.date}</time>
+            <h2 class="mt-2 text-xl font-semibold tracking-tight group-hover:text-accent-text">{data.title}</h2>
+            <p class="mt-2 leading-relaxed text-fg-muted">{data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

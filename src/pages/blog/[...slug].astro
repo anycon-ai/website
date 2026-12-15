@@ -1,0 +1,11 @@
+---
+import Blog from '../../components/Blog.astro'
+import { posts } from '../../blog/load'
+
+export async function getStaticPaths() {
+  const entries = await posts('en')
+  return [undefined, ...entries.map(entry => entry.slug)].map(slug => ({ params: { slug } }))
+}
+---
+
+<Blog lang="en" slug={Astro.params.slug} />

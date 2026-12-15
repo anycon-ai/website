@@ -1,0 +1,59 @@
+---
+import { existsSync } from 'node:fs'
+import { render } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import PostList from './PostList.astro'
+import CtaBand from './CtaBand.astro'
+import { posts } from '../blog/load'
+import { dicts, pagePath, type Lang } from '../i18n'
+
+interface Props { lang: Lang; slug?: string }
+const { lang, slug } = Astro.props
+const t = dicts[lang].blog
+const series = (await posts(lang)).sort((a,b) => a.data.order - b.data.order)
+const i = series.findIndex(p => p.slug === slug)
+const post = series[i]
+const Content = post && (await render(post.entry)).Content
+const body = post?.entry.body ?? ''
+const minutes = Math.max(1, Math.ceil(lang === 'zh' ? body.length / 400 : body.split(/\s+/).length / 220))
+const image = `/blog/${slug}/og-${lang}.jpg`
+---
+
+<Base lang={lang} page={slug ? `blog/${slug}` : 'blog'}
+  title={post ? `${post.data.title} · Anycon` : t.title} description={post?.data.description ?? t.description}
+  og={post && existsSync('public' + image) ? image : undefined}>
+  {post ? (
+    <>
+      <article class="mx-auto max-w-4xl px-5 py-14">
+        <div class="mx-auto max-w-2xl">
+          <a class="text-accent-text" href={pagePath(lang,'blog')}>← {t.label}</a>
+          <h1 class="mt-6 text-4xl leading-tight font-semibold tracking-tight text-balance md:text-5xl">{post.data.title}</h1>
+          <p class="mt-5 text-fg-muted"><time>{post.data.date}</time> · {minutes}{t.minutes}</p>
+        </div>
+        <img class="my-10 w-full rounded-xl" src={post.data.cover} alt={post.data.coverAlt} />
+        <div class="prose mx-auto max-w-2xl"><Content /></div>
+        <nav class="mx-auto mt-14 grid max-w-2xl gap-6 border-t border-border pt-8 sm:grid-cols-2">
+          {[series[i-1], series[i+1]].map((item, n) => item && (
+            <a class:list={['hover:text-accent-text', n && 'text-right sm:col-start-2']} href={item.href}>
+              <span class="mb-2 block text-sm text-fg-subtle">{n ? t.next + ' →' : '← ' + t.previous}</span>{item.data.title}
+            </a>
+          ))}
+        </nav>
+      </article>
+      <CtaBand lang={lang} twin />
+    </>
+  ) : <PostList lang={lang} />}
+</Base>
+
+<style>
+  .prose { font-size: 1.125rem; line-height: 1.85; overflow-wrap: anywhere; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin-block: 1.3em; }
+  .prose :global(:is(h2,h3)) { font-size: 1.45em; font-weight: 600; line-height: 1.3; margin-top: 2em; }
+  .prose :global(a) { color: var(--accent-text); text-decoration: underline; }
+  .prose :global(:is(ul,ol)) { padding-left: 1.5em; list-style: revert; }
+  .prose :global(blockquote) { padding-left: 1em; border-left: 3px solid var(--accent); }
+  .prose :global(:is(pre,code)) { background: var(--bg-subtle); border-radius: .4em; padding: .2em; font-size: .94em; }
+  .prose :global(pre) { padding: 1em; overflow-x: auto; }
+  .prose :global(img) { margin-top: 2em; width: 100%; border-radius: .75em; }
+  .prose :global(img + em), .prose :global(figcaption) { display: block; text-align: center; color: var(--fg-muted); font-size: .875rem; font-style: normal; margin-top: .6rem; }
+</style>

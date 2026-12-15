@@ -15,4 +15,17 @@ const docs = defineCollection({
   }),
 })
 
-export const collections = { docs }
+const blog = defineCollection({
+  loader: glob({ pattern: '{en,zh}/*.md', base: './src/blog', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.preprocess(value => value instanceof Date ? value.toISOString().slice(0, 10) : value, z.iso.date()),
+    order: z.number().int(),
+    cover: z.string(),
+    coverAlt: z.string(),
+    draft: z.boolean().optional(),
+  }),
+})
+
+export const collections = { docs, blog }

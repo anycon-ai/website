@@ -39,7 +39,7 @@ export const links = {
 // 链接和 hreflang 指向会重定向的地址，搜索引擎就把它们记成「网页会自动重定向」。
 type FixedPage = 'home' | 'privacy' | 'terms' | 'press' | 'notFound' | 'claudeCode' | 'codex' | 'antigravity' | 'agents'
 type DocsPage = 'docs' | `docs/${string}`
-export type Page = FixedPage | DocsPage
+export type Page = FixedPage | DocsPage | 'blog' | `blog/${string}`
 const slugs: Record<Exclude<FixedPage, 'home'>, string> = {
   privacy: 'privacy',
   terms: 'terms',
@@ -56,8 +56,8 @@ export function isDocsPage(page: Page): page is DocsPage {
 export function pagePath(lang: Lang, page: Page): string {
   const prefix = lang === 'en' ? '/' : '/zh/'
   if (page === 'home') return prefix
-  if (isDocsPage(page)) return `${prefix}${page}/`
-  return `${prefix}${slugs[page]}/`
+  if (isDocsPage(page) || page === 'blog') return `${prefix}${page}/`
+  return `${prefix}${page in slugs ? slugs[page as keyof typeof slugs] : page}/`
 }
 
 // 文档页的 Page：slug 'index' 是文档首页

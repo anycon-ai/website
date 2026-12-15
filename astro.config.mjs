@@ -18,6 +18,8 @@ export default defineConfig({
   },
   integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(page), i18n: { defaultLocale: 'en', locales: { en: 'en', zh: 'zh-CN' } } })],
   vite: {
+    // 本站没有路径别名，避免嵌套 worktree 从外层仓库解析 tsconfig。
+    resolve: { tsconfigPaths: false },
     plugins: [tailwindcss()],
     // 脚本一律打成 /_astro/ 下的外部文件，不内联进 HTML：线上的 CSP 是 script-src 'self'，内联的脚本会被拦掉
     //（Astro 缺省把小于 4 KB 的脚本内联，文档页的复制按钮就是这样）。

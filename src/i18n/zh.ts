@@ -10,6 +10,11 @@ export const zh: Dict = {
     description:
       'Anycon 把跑 AI coding agent 的机器接到一个叫 hub 的小中继上，让你从浏览器、手机、终端或脚本驱动 Claude Code、Codex 和其他 coding agent。可以直接用 hub.anycon.ai 上的公共 hub，也可以自建。端到端加密、开源。',
   },
+  blog: {
+    label: '博客', title: 'Anycon 博客', latest: '近期文章', empty: '还没有发布文章。', minutes: ' 分钟读完', previous: '上一篇', next: '下一篇',
+    description: '从清单到验收，看看你和 coding agent 可以怎样分工。',
+    heading: '今晚就交给它一项。', body: '在跑 agent 的机器上装好 anycon，记下那件你每周都在重复的事，交给 Twin。明天早上来验收。',
+  },
   nav: { docs: '文档', github: 'GitHub', publicHub: '公共 hub', security: '安全', install: '安装' },
   hero: {
     title: 'coding agent 跑在你自己的机器上。',

@@ -8,6 +8,11 @@ export const en = {
     description:
       'Anycon connects the machine that runs your AI coding agents to a small relay called the hub, so you can drive Claude Code, Codex, and other coding agents from a browser, your phone, a terminal, or a script. Try it on the public hub at hub.anycon.ai or self-host your own. End-to-end encrypted, open source.',
   },
+  blog: {
+    label: 'Blog', title: 'Anycon Blog', latest: 'Latest posts', empty: 'No posts yet.', minutes: ' min read', previous: 'Previous', next: 'Next',
+    description: 'Practical ways to share work with your coding agents, from the first to-do to the final review.',
+    heading: 'Hand it one thing tonight.', body: 'Install anycon on the machine your agents run on, write down the thing you repeat every week, and hand it to Twin. Review it in the morning.',
+  },
   nav: { docs: 'Docs', github: 'GitHub', publicHub: 'Public hub', security: 'Security', install: 'Install' },
   hero: {
     title: 'Run coding agents on your own machine.',
