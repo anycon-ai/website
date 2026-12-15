@@ -7,6 +7,8 @@ Anycon keeps your coding agents working when you leave your desk. The agents run
 
 This page takes you from nothing to your first session. It uses the public hub at [hub.anycon.ai](https://hub.anycon.ai), which is the quickest way to try Anycon. If you would rather run everything yourself, read [Run your own hub](/docs/self-host/) first, then come back to step 2.
 
+[Follow the complete guide](/blog/anycon-from-zero/) to fix a bug from your phone and give Twin the weekday regression check.
+
 ## Before you start
 
 You need three things:
