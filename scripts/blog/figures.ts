@@ -1,0 +1,177 @@
+import { chromium, type Page } from 'playwright'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { dicts, type Lang } from '../../src/i18n'
+
+const css = readFileSync('scripts/blog/figures.css', 'utf8')
+const logo = readFileSync('public/logo.svg').toString('base64')
+const paths = {
+  list: 'M9 5h12M9 12h12M9 19h12M2 5l1.5 1.5L6 3M2 12l1.5 1.5L6 10M2 19l1.5 1.5L6 17',
+  code: 'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  ok: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
+  twin: 'M2 21v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v2',
+  lock: 'M7 10V8a5 5 0 0 1 10 0v2M4 10h16v11H4ZM12 14v3',
+  flow: 'M2 3h7v6H2zM15 15h7v6h-7zM9 6h7q3 0 3 3v6M5 9v7q0 2 2 2h8',
+  role: 'M3 8h7v8H3zM16 2h6v6h-6zM16 16h6v6h-6zM10 12h3V5h3M13 12v7h3',
+  book: 'M5 3h15v18H5a2 2 0 0 1-2-2V5q0-2 2-2ZM8 3v18M12 8h4M12 12h3',
+  mobile: 'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM11 18h2',
+  clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
+  computer: 'M2 4h20v13H2zM12 17v4M8 21h8M6 8l2 2-2 2M11 12h4',
+  machines: 'M8 2h8v6H8zM2 16h8v6H2zM14 16h8v6h-8zM6 16v-4h12v4M12 8v4',
+  copy: 'M9 8h12v14H9zM15 5V2H3v14h3',
+}
+function icon(name: keyof typeof paths) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
+}
+
+function illustrations(lang: Lang) {
+  const t = dicts[lang]
+  const f = t.figures
+  const u = f.ui
+  const time = new Date(2026, 11, 21, 9).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' })
+  const circle = (name: keyof typeof paths) => `<div class="ring">${icon(name)}</div>`
+  const steps = (['list', 'code', 'ok'] as const).map(
+    (name, i) => `<section class="panel tile">${circle(name)}${t.why.steps[i].title}</section>`,
+  )
+  const topics = (['twin', 'lock', 'flow', 'role', 'book', 'mobile', 'clock', 'computer', 'machines'] as const).map(
+    (name, i) => `
+    <section class="panel topic"><div class="row space">${icon(name)}<small>0${i + 1}</small></div>${f.topics[i]}</section>`,
+  )
+  const events = (['copy', 'twin', 'code', 'ok'] as const).map(
+    (name, i) => `<section class="event">${circle(name)}${f.timeline[i]}</section>`,
+  )
+  return [
+    {
+      slug: 'stop-operating-your-agents',
+      figures: [
+        [540, `<div class="flow">${steps.join('<span class="arrow"></span>')}</div>`],
+        [780, `<div class="grid">${topics.join('')}</div>`],
+      ],
+    },
+    {
+      slug: 'a-twin-for-the-work-you-repeat',
+      figures: [
+        [
+          620,
+          `<section class="panel">
+        <div class="row space"><h2>${f.task}</h2><button>${u.edit}</button></div>
+        <div class="box">${f.note}</div>
+        <dl>
+          <dt>${u.project}</dt><dd>api</dd>
+          <dt>${u.due}</dt><dd>${u.none}</dd>
+          <dt>${u.repeat}</dt><dd><em>${u.weekdays.replace('{{at}}', '09:00')}</em> · ${u.next.replace('{{time}}', time)}</dd>
+          <dt>${u.each}</dt><dd>${u.twin}<a>${u.toMe}</a></dd>
+        </dl>
+      </section>`,
+        ],
+        [540, `<h2><em>09:00</em></h2><div class="timeline">${events.join('')}</div>`],
+      ],
+    },
+    {
+      slug: 'everything-except-allow',
+      figures: [
+        [
+          960,
+          `<section class="panel scope">
+        <h2>${u.scope}</h2>
+        <div class="muted">${u.projects}</div>
+        <div class="row"><span class="check on">✓</span>api<span class="check"></span>web<span class="check"></span>infra</div>
+        <div class="cut"></div>
+        ${u.maxSessions}<div class="box">2</div>
+        <div style="margin-top:28px">${u.dailyDispatches}</div><div class="box">5</div>
+      </section>
+      <section class="panel row space scope">
+        <div class="row">⌄ mac-mini <span class="dot"></span><small>${u.idle}</small></div>
+        <button class="primary">${u.pause}</button><button>${u.lookNow}</button><button>${u.dryRun}</button>
+      </section>`,
+        ],
+        [
+          670,
+          `<section class="panel history">
+        <h2>${u.runs}</h2>
+        <div class="row"><span class="dot"></span>09:00<span class="muted">${u.tick} · ${u.done}</span>
+        <small style="margin-left:auto">${u.processed.replace('{{count}}', '2')} · ${u.runJudges.replace('{{count}}', '2')}　⌄</small></div>
+        <small>${u.agentWritten}</small>
+        <div class="box"><a>${f.task}</a><em>${u.wait}</em><span>${f.reason}</span></div>
+      </section>`,
+        ],
+      ],
+    },
+  ] as const
+}
+
+async function render(page: Page, lang: Lang, width: number, height: number, body: string) {
+  await page.setViewportSize({ width, height })
+  await page.setContent(
+    `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>${css}</style><body>${body}</body></html>`,
+  )
+  await page.evaluate(() => document.fonts.ready)
+  if (await page.evaluate(() => document.body.scrollWidth > innerWidth || document.body.scrollHeight > innerHeight))
+    throw Error('画面溢出')
+}
+
+async function save(page: Page, path: string) {
+  const jpg = path.endsWith('.jpg')
+  // Chromium 截图原生支持 JPEG，正文图用浏览器的 WebP 编码器。
+  const png = jpg ? '' : (await page.screenshot()).toString('base64')
+  for (let quality = 94; quality >= 70; quality -= 4) {
+    const buffer = jpg
+      ? await page.screenshot({ type: 'jpeg', quality })
+      : Buffer.from(
+          await page.evaluate(
+            async ({ png, quality }) => {
+              const img = new Image()
+              img.src = 'data:image/png;base64,' + png
+              await img.decode()
+              const c = document.createElement('canvas')
+              c.width = img.width
+              c.height = img.height
+              c.getContext('2d')!.drawImage(img, 0, 0)
+              return c.toDataURL('image/webp', quality / 100).split(',')[1]
+            },
+            { png, quality },
+          ),
+          'base64',
+        )
+    if (buffer.length < 200000) {
+      writeFileSync(path, buffer)
+      return
+    }
+  }
+  throw Error(path)
+}
+
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+try {
+  const page = await browser.newPage()
+  for (const lang of ['zh', 'en'] as const) {
+    for (const { slug, figures } of illustrations(lang)) {
+      const dir = 'public/blog/' + slug
+      for (const [index, [height, html]] of figures.entries()) {
+        await render(page, lang, 1440, height, `<main>${html}</main>`)
+        await save(page, `${dir}/fig-${index + 1}-${lang}.webp`)
+      }
+      const cover = readFileSync(dir + '/cover.webp').toString('base64')
+      const title = readFileSync(`src/blog/${lang}/${slug}.md`, 'utf8').match(/^title: (.+)$/m)?.[1]
+      if (!title) throw Error(slug)
+      await render(
+        page,
+        lang,
+        1200,
+        630,
+        `
+        <div class="og" style="background-image:linear-gradient(90deg,#070811 0%,#070811e6 27%,transparent 58%),url(data:image/webp;base64,${cover})">
+          <div class="row"><img src="data:image/svg+xml;base64,${logo}">Anycon</div>
+          <h1 class="${title.length > (lang === 'zh' ? 14 : 35) ? 'long' : ''}"></h1>
+        </div>`,
+      )
+      // 中文在短句边界换行，避免把人称和动词拆开。
+      const headline = lang === 'zh' ? title.replace('，', '，\n').replace(' agent ', '\nagent ') : title
+      await page.evaluate((headline) => {
+        document.querySelector('h1')!.textContent = headline
+      }, headline)
+      await save(page, `${dir}/og-${lang}.jpg`)
+    }
+  }
+} finally {
+  await browser.close()
+}
