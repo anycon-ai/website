@@ -1,4 +1,5 @@
 ---
+import PostTitle from './PostTitle.astro'
 import { posts } from '../blog/load'
 import { dicts, pagePath, type Lang } from '../i18n'
 
@@ -23,7 +24,7 @@ const home = pagePath(lang, 'blog')
           <a class="group block" href={href}>
             <img class="mb-4 aspect-video w-full rounded-xl object-cover" src={data.cover} alt={data.coverAlt} />
             <time class="text-sm text-fg-subtle">{data.date}</time>
-            <h2 class="mt-2 text-xl font-semibold tracking-tight group-hover:text-accent-text">{data.title}</h2>
+            <h2 class="mt-2 text-xl font-semibold tracking-tight text-balance group-hover:text-accent-text"><PostTitle title={data.title} /></h2>
             <p class="mt-2 leading-relaxed text-fg-muted">{data.description}</p>
           </a>
         </li>
