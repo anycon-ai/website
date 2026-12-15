@@ -8,6 +8,14 @@ export const en = {
     description: 'Twin and flows put your coding agents to work on your own machine while you approve requests and review changes from your phone. Open source, self-hostable and end-to-end encrypted.',
   },
   figures: {
+    "loop": "Loop, up to 3 rounds",
+    "items": "Up to 12 items",
+    "pending": "To review (1)",
+    "active": "Active (3)",
+    "confirm": "Confirm",
+    "editConfirm": "Edit, then confirm",
+    "reject": "Reject",
+    "rule": "Use the browser’s time zone at download time for dates in export filenames.",
     "task": "Inventory old branches",
     "note": "List local branches already merged into main. Skip release branches. Put the subject of the tip commit next to each name. Leave the branches alone.",
     "timeline": [
