@@ -155,3 +155,5 @@ anycon config set permissions.allow_dangerous_modes false
 节点会记住新会话的默认选项。在**节点设置 → Agent** 里，每个 agent 都有**新会话的默认选项**，选好后点**保存为节点默认**，你所有设备上的新会话都会用它。
 
 怎么给一个会话选这些、之后怎么改，见[会话与审批](/zh/docs/sessions/)。agent 不见了或者起不来，见[故障排查](/zh/docs/troubleshooting/#agent)。
+
+项目所在的机器上没装 agent，也可以用[镜像](/zh/docs/mirror/)接入另一台节点上的 agent。

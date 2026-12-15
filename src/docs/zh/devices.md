@@ -163,3 +163,4 @@ anycon revoke 3f9a2c1e
 - [使用 CLI](/zh/docs/cli/)：用 `anycon connect` 把另一台电脑上的 `anycon` CLI 配对到节点。
 - [多台机器与空间](/zh/docs/spaces/)：配对不止一个节点。
 - [隐私与安全](/zh/docs/privacy/)：配对时 hub 看得到什么，浏览器里留着什么。
+- [镜像](/zh/docs/mirror/)让项目使用另一台节点上的 agent。

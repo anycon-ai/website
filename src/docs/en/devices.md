@@ -163,3 +163,4 @@ Your paired devices show a short alert when something changes how devices reach 
 - [Use the CLI](/docs/cli/): pair the `anycon` CLI on another computer with `anycon connect`.
 - [Several machines and spaces](/docs/spaces/): pair more than one node.
 - [Privacy and security](/docs/privacy/): what the hub can see during pairing, and what stays in your browser.
+- [Mirroring](/docs/mirror/) lets a project use an agent from another node.

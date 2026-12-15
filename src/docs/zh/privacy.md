@@ -70,6 +70,7 @@ Anycon 有几个功能能让 agent 自己多做一些事。它们各有限制，
 - [Twin](/zh/docs/twin/) 只在你允许的项目里开会话，而且总是打开 agent 的「不 push、不开 PR」选项。
 
 这些都是 Anycon 自己接口上的护栏。能执行 shell 命令的 agent 绕得开其中大部分，比如直接运行 `anycon`。Twin 和规则提炼会把清单事项和会话片段发给你配置的判断后端，只有你配置了才会发。
+查看[流程的执行权限](/zh/docs/flows/)和[镜像与远程检查会传输的内容](/zh/docs/mirror/)。
 
 ## 预览和 HTML 报告
 

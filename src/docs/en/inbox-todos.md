@@ -134,3 +134,4 @@ Inside an agent session that Anycon started, `add`, `ls` and `history` work. Clo
 - [Sessions and approvals](/docs/sessions/): what permission requests, plans and questions look like.
 - [Worktrees and changes](/docs/worktrees/): what happens to the branch an agent worked on.
 - [Notifications](/docs/notifications/): get told when something lands in **Now**.
+- [Run a flow](/docs/flows/) to give different steps of a to-do to different agents.

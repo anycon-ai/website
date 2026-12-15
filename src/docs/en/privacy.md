@@ -70,6 +70,7 @@ Several Anycon features let agents do more on their own. Each has limits, and no
 - [Twin](/docs/twin/) starts sessions only in projects you allow, always with the agent's "no push, no PR" option on.
 
 These are guardrails on Anycon's own interfaces. An agent that can run shell commands can work around most of them, for example by running `anycon` itself. Twin and rule extraction send to-do items and session excerpts to the judgement backend you configure, and only if you configure one.
+See [what a flow can run](/docs/flows/) and [what mirroring and remote checks send to another node](/docs/mirror/).
 
 ## Previews and HTML reports
 
