@@ -38,8 +38,9 @@ export const links = {
 // 路径一律以 / 结尾：页面构建成 <slug>/index.html，线上不带 / 的地址会 301 过去，
 // 链接和 hreflang 指向会重定向的地址，搜索引擎就把它们记成「网页会自动重定向」。
 type FixedPage = 'home' | 'privacy' | 'terms' | 'press' | 'notFound' | 'claudeCode' | 'codex' | 'antigravity' | 'agents'
+type BlogPage = 'blog' | `blog/${string}`
 type DocsPage = 'docs' | `docs/${string}`
-export type Page = FixedPage | DocsPage | 'blog' | `blog/${string}`
+export type Page = FixedPage | DocsPage | BlogPage
 const slugs: Record<Exclude<FixedPage, 'home'>, string> = {
   privacy: 'privacy',
   terms: 'terms',
@@ -53,11 +54,14 @@ const slugs: Record<Exclude<FixedPage, 'home'>, string> = {
 export function isDocsPage(page: Page): page is DocsPage {
   return page === 'docs' || page.startsWith('docs/')
 }
+export function isBlogPage(page: Page): page is BlogPage {
+  return page === 'blog' || page.startsWith('blog/')
+}
 export function pagePath(lang: Lang, page: Page): string {
   const prefix = lang === 'en' ? '/' : '/zh/'
   if (page === 'home') return prefix
-  if (isDocsPage(page) || page === 'blog') return `${prefix}${page}/`
-  return `${prefix}${page in slugs ? slugs[page as keyof typeof slugs] : page}/`
+  if (isDocsPage(page) || isBlogPage(page)) return `${prefix}${page}/`
+  return `${prefix}${slugs[page]}/`
 }
 
 // 文档页的 Page：slug 'index' 是文档首页

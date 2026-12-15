@@ -24,7 +24,7 @@ const image = `/blog/${slug}/og-${lang}.jpg`
   og={post && existsSync('public' + image) ? image : undefined}>
   {post ? (
     <>
-      <article class="mx-auto max-w-4xl px-5 py-14">
+      <article data-draft={post.data.draft || undefined} class="mx-auto max-w-4xl px-5 py-14">
         <div class="mx-auto max-w-2xl">
           <a class="text-accent-text" href={pagePath(lang,'blog')}>← {t.label}</a>
           <h1 class="mt-6 text-4xl leading-tight font-semibold tracking-tight text-balance md:text-5xl">{post.data.title}</h1>
@@ -32,13 +32,13 @@ const image = `/blog/${slug}/og-${lang}.jpg`
         </div>
         <img class="my-10 w-full rounded-xl" src={post.data.cover} alt={post.data.coverAlt} />
         <div class="prose mx-auto max-w-2xl"><Content /></div>
-        <nav class="mx-auto mt-14 grid max-w-2xl gap-6 border-t border-border pt-8 sm:grid-cols-2">
+        {series.length > 1 && <nav class="mx-auto mt-14 grid max-w-2xl gap-6 border-t border-border pt-8 sm:grid-cols-2">
           {[series[i-1], series[i+1]].map((item, n) => item && (
             <a class:list={['hover:text-accent-text', n && 'text-right sm:col-start-2']} href={item.href}>
               <span class="mb-2 block text-sm text-fg-subtle">{n ? t.next + ' →' : '← ' + t.previous}</span>{item.data.title}
             </a>
           ))}
-        </nav>
+        </nav>}
       </article>
       <CtaBand lang={lang} twin />
     </>

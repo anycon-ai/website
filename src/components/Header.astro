@@ -11,8 +11,8 @@ interface Props {
 const { lang, page, wide = false } = Astro.props
 const t = dicts[lang]
 const home = pagePath(lang, 'home')
-// 语言切换留在同一页的另一语言版本
-const otherLangHref = pagePath(lang === 'en' ? 'zh' : 'en', page)
+// Astro 把英文错误页输出为 404.html，错误页切换语言时回另一语言首页。
+const otherLangHref = pagePath(lang === 'en' ? 'zh' : 'en', page === 'notFound' ? 'home' : page)
 const showBlog = (await posts(lang)).some(post => !post.data.draft)
 const inDocs = isDocsPage(page)
 ---
