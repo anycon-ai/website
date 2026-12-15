@@ -108,6 +108,7 @@ export const en = {
     }
   },
   blog: {
+    guide: 'Guide',
     label: 'Blog', title: 'Anycon Blog', latest: 'Latest posts', empty: 'No posts yet.', minutes: ' min read', previous: 'Previous', next: 'Next',
     description: 'Practical ways to share work with your coding agents, from the first to-do to the final review.',
   },
@@ -463,6 +464,7 @@ export const en = {
     },
   },
   tryPublic: {
+    tutorial: 'Read the complete guide',
     heading: 'Try it on the public hub',
     lead: 'No server to set up: the public hub at hub.anycon.ai is open for sign-ups. You only install the daemon on the machine that runs your agents.',
     steps: [

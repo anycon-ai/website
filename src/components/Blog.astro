@@ -11,19 +11,24 @@ import { dicts, pagePath, type Lang } from '../i18n'
 interface Props { lang: Lang; slug?: string }
 const { lang, slug } = Astro.props
 const t = dicts[lang].blog
-const series = (await posts(lang)).sort((a,b) => a.data.order - b.data.order)
+const all = await posts(lang)
+const post = all.find(p => p.slug === slug)
+const series = all.filter(p => p.data.kind === 'series').sort((a,b) => a.data.order! - b.data.order!)
 const i = series.findIndex(p => p.slug === slug)
-const post = series[i]
 const Content = post && (await render(post.entry)).Content
-const body = post?.entry.body ?? ''
-const minutes = Math.max(1, Math.ceil(lang === 'zh' ? body.length / 400 : body.split(/\s+/).length / 220))
+// 教程里有大量图片、命令和链接。跳过替代文字和 URL，英文命令按词计。
+const raw = post?.entry.body ?? ''
+const guide = post?.data.kind === 'guide'
+const body = guide ? raw.replace(/!\[.*?\]\(.*?\)/g, '').replace(/\[(.*?)\]\(.*?\)/g, '$1') : raw
+const units = guide ? body.match(/\p{Script=Han}|[a-zA-Z0-9_]+/gu)?.length ?? 0 : body.length
+const minutes = Math.max(1, Math.ceil(lang === 'zh' ? units / 400 : body.split(/\s+/).length / 220))
 const image = `/blog/${slug}/og-${lang}.jpg`
 ---
 
 <Base lang={lang} page={slug ? `blog/${slug}` : 'blog'}
   title={post ? `${post.data.title} · Anycon` : t.title} description={post?.data.description ?? t.description}
   og={post && existsSync('public' + image) ? image : undefined}>
-  {post ? (
+  {post && Content ? (
     <>
       <article data-draft={post.data.draft || undefined} class="mx-auto max-w-4xl px-5 py-14">
         <div class="mx-auto max-w-2xl">
@@ -31,9 +36,9 @@ const image = `/blog/${slug}/og-${lang}.jpg`
           <h1 class="mt-6 text-4xl leading-tight font-semibold tracking-tight text-balance md:text-5xl"><PostTitle title={post.data.title} /></h1>
           <p class="mt-5 text-fg-muted"><time>{post.data.date}</time> · {minutes}{t.minutes}</p>
         </div>
-        <img class="my-10 w-full rounded-xl" src={post.data.cover} alt={post.data.coverAlt} />
-        <div class="prose mx-auto max-w-2xl"><Content /></div>
-        {series.length > 1 && <nav class="mx-auto mt-14 grid max-w-2xl gap-6 border-t border-border pt-8 sm:grid-cols-2">
+        {post.data.kind === 'series' && <img class="my-10 w-full rounded-xl" src={post.data.cover} alt={post.data.coverAlt} />}
+        <div class:list={['prose mx-auto max-w-2xl', { guide }]}><Content /></div>
+        {i >= 0 && series.length > 1 && <nav class="mx-auto mt-14 grid max-w-2xl gap-6 border-t border-border pt-8 sm:grid-cols-2">
           {[series[i-1], series[i+1]].map((item, n) => item && (
             <a class:list={['hover:text-accent-text', n && 'text-right sm:col-start-2']} href={item.href}>
               <span class="mb-2 block text-sm text-fg-subtle">{n ? t.next + ' →' : '← ' + t.previous}</span><PostTitle title={item.data.title} />
@@ -59,4 +64,28 @@ const image = `/blog/${slug}/og-${lang}.jpg`
   .prose :global(pre code) { padding: 0; white-space: inherit; }
   .prose :global(img) { margin-top: 2em; width: 100%; border-radius: .75em; }
   .prose :global(img + em), .prose :global(figcaption) { display: block; text-align: center; color: var(--fg-muted); font-size: .875rem; font-style: normal; margin-top: .6rem; }
+  .guide :global(:is(h2,h3)) { scroll-margin-top: 5rem; text-wrap: pretty; }
+  .guide :global(h2) { border-top: 1px solid var(--border); padding-top: 1.2em; }
+  .guide :global(h3) { font-size: 1.16em; margin-top: 1.6em; }
+  .guide :global(ol:first-of-type) { background: var(--bg-subtle); border-radius: .8rem; padding: 1rem 1rem 1rem 3rem; font-size: 1rem; }
+  .guide :global(ol:first-of-type li) { padding: .25rem; break-inside: avoid; text-wrap: balance; }
+  .guide :global(ol:first-of-type li::marker) { color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+  .guide :global(ol a) { text-decoration: none; }
+  .guide :global(ol a:hover) { text-decoration: underline; }
+  @media (min-width: 720px) { .guide :global(ol:first-of-type) { columns: 2; column-gap: 3rem; } }
+  .guide :global(pre) { white-space: pre; line-height: 1.6; font-size: 1rem; border: 1px solid var(--border); }
+  .guide :global(table) { display: block; overflow-x: auto; font-size: 1rem; line-height: 1.55; margin-block: 1.5rem; }
+  .guide :global(:is(th,td)) { padding: .75rem; vertical-align: top; text-align: left; min-width: 8rem; border-bottom: 1px solid var(--border); }
+  @media (max-width: 640px) {
+    .guide :global(table) {
+      background:
+        linear-gradient(to right, var(--bg) 35%, transparent) left center / 2rem 100% no-repeat local,
+        linear-gradient(to left, var(--bg) 35%, transparent) right center / 2rem 100% no-repeat local,
+        linear-gradient(to right, var(--border), transparent) left center / .75rem 100% no-repeat scroll,
+        linear-gradient(to left, var(--border), transparent) right center / .75rem 100% no-repeat scroll;
+    }
+  }
+  .guide :global(th) { background: var(--bg-subtle); }
+  .guide :global(td:nth-child(3)) { min-width: 12rem; }
+  .guide :global(td:last-child:nth-child(2)) { min-width: 17rem; }
 </style>
