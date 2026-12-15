@@ -29,13 +29,111 @@ export const zh: Dict = {
   },
   demo: {
     label: 'Anycon 用起来是什么样',
-    tabs: { sessions: '会话', approvals: '审批', changes: '改动', cli: '命令行' },
+    tabs: { twin: 'Twin', flow: '流程', approvals: '审批', changes: '改动', cli: '命令行' },
     summaries: {
-      sessions:
-        '在 Web UI 里让 mac-mini 上的 agent 给一个 API 加限流。会话在自己的 git worktree 里开始，agent 读代码、改了四个文件、跑完测试，再回来汇报。',
+      twin: 'Twin 查看清单，派出一个会话，问你一个问题，另一项先等着。会话在自己的 worktree 里完成后，改动进入待验收。',
+      flow: '你开始流程并批准计划。第一条经过两轮实现和审查，流程结束后等你验收。',
       approvals: 'agent 请求执行一条命令。请求同时出现在浏览器里和手机的通知里。你在手机上点了允许，两边的会话接着往下走。',
       changes: '「改动」视图列出这个会话相对 main 改了什么，每个文件都能展开看 diff。点「让 agent 提交」会给 agent 发一条提交请求，分支随后领先 main 一个提交。',
       cli: '在另一台电脑的终端里，用 anycon 命令行在 data-pipeline 项目里开一个会话，工具调用和回答实时打印出来。',
+    },
+    work: {
+      "todos_groups_open": "还没开始",
+      "todos_pickOne": "选一项看详情。",
+      "todos_activity_review": "待验收",
+      "inbox_sections_now": "现在",
+      "inbox_sections_review": "待验收",
+      "twin_runs": "运行记录",
+      "twin_action_dispatch": "派发",
+      "twin_action_ask_user": "问你",
+      "twin_action_wait": "等待",
+      "twin_trigger_tick": "定时查看",
+      "twin_result_done": "已完成",
+      "twin_questionTitle": "Twin 有个问题",
+      "twin_agentWritten": "Agent 写的",
+      "twin_answer": "回答",
+      "twin_summary": "处理中 {{working}} 项 · 等你 {{waiting}} 项",
+      "twin_pauseAll": "一起暂停",
+      "twin_on": "开着",
+      "rules_always_label": "以后都这样",
+      "rules_title": "规则",
+      "rules_status_active": "已生效",
+      "todos_repeat_rule_weekdays": "工作日 {{at}}",
+      "flows_title": "流程",
+      "dispatch_title": "让 agent 处理这一项",
+      "dispatch_noPush": "不 push、不开 PR",
+      "flows_choose": "用哪个流程",
+      "flows_start": "开始流程",
+      "flows_worstCase_other": "这个流程最多派发 {{count}} 次。",
+      "flows_maxDispatches": "派发上限",
+      "flows_deadlineOptional": "截止时间（可选）",
+      "flows_builtin_name": "规划、实现、审查",
+      "flows_builtin_roles": {
+        "planner": "规划",
+        "coder": "实现",
+        "reviewer": "审查"
+      },
+      "flows_builtin_steps": {
+        "plan": "规划",
+        "approve": "批准计划",
+        "each": "逐项执行获批条目",
+        "work": "实现与审查",
+        "build": "实现",
+        "review": "审查",
+        "wrap": "整体审查"
+      },
+      "flows_builtin_fields": {
+        "title": "标题",
+        "what": "做什么",
+        "done_when": "怎么算做完"
+      },
+      "flows_builtin_gateNote": "确认这些条目后，流程会继续。",
+      "flows_builtin_verdict_achieved": "目标已达成",
+      "flows_approveGate": "批准并继续",
+      "flows_stopGate": "停止流程",
+      "flows_removeDraft": "移除此项",
+      "flows_draftItem": "第 {{number}} 项",
+      "flows_runs": "流程运行",
+      "flows_runStatus_done": "已结束",
+      "flows_runStatus_running": "运行中",
+      "flows_runStatus_waiting": "等你答复",
+      "flows_execStatus_ok": "成功",
+      "flows_loopRound": "第 {{number}} 轮",
+      "flows_mapItem": "第 {{number}} 项",
+      "flows_report": "结论和输出",
+      "flows_dispatches": "已派发 {{used}} / {{limit}} 次",
+      "flows_pause": "暂停运行",
+      "flows_cancelRun": "取消运行",
+      "common_cancel": "取消",
+      "tasks": [
+        "更新 SDK",
+        "清理旧分支"
+      ],
+      "question": "SDK 要升级到哪个版本？",
+      "options": [
+        "v2",
+        "v3"
+      ],
+      "reasons": [
+        "The rate limit and endpoint are specified.",
+        "The target version is missing.",
+        "Wait for the release freeze to end."
+      ],
+      "goal": "给订单导出加上 CSV",
+      "plan": [
+        [
+          "CSV encoder",
+          "Quote fields",
+          "Commas round-trip"
+        ],
+        [
+          "Export route",
+          "Wire up GET",
+          "Returns CSV"
+        ]
+      ],
+      "notes": "Escape embedded quotes.",
+      "fix": "Doubled embedded quotes and added a test."
     },
     ui: {
       inbox: '待处理',

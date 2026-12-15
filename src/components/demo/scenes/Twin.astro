@@ -1,0 +1,185 @@
+---
+// Twin 从清单派发会话。会话在自己的 worktree 里开始，agent 读代码、改文件、跑测试、汇报。
+import { dicts, type Lang } from '../../../i18n'
+import { Timeline, from, text, until, win } from '../timeline'
+import App from '../ui/App.astro'
+import Branch from '../ui/Branch.astro'
+import Composer from '../ui/Composer.astro'
+import Cursor from '../ui/Cursor.astro'
+import Header from '../ui/Header.astro'
+import Icon from '../ui/Icon.astro'
+import Reply from '../ui/Reply.astro'
+import Sidebar from '../ui/Sidebar.astro'
+import Tool from '../ui/Tool.astro'
+import TurnEnd from '../ui/TurnEnd.astro'
+import User from '../ui/User.astro'
+
+interface Props {
+  lang: Lang
+  id: string
+  tab: string
+  hidden: boolean
+}
+const { lang, id, tab, hidden } = Astro.props
+const d = dicts[lang].demo
+const s = d.sessions
+const ui = d.ui
+const w = d.work
+const tasks = [s.prompt, ...w.tasks]
+
+const tl = new Timeline()
+const wake = tl.wait(2)
+const decisions = tasks.map(() => tl.wait(.65))
+const sent = tl.wait(2)
+const started = tl.wait(0.5)
+const thought = tl.wait(0.8)
+// 工具调用一条接一条：每条出现时转圈，下一条出现时转完
+const tools = [
+  { label: s.read, mono: true, at: tl.wait(0.6) },
+  { label: s.search, mono: true, at: tl.wait(0.5) },
+  { label: 'src/rateLimit.js', mono: true, stats: [25, 0] as [number, number], at: tl.wait(0.6) },
+  { label: 'src/server.js', mono: true, stats: [18, 3] as [number, number], at: tl.wait(0.6) },
+  { label: 'test/rateLimit.test.js', mono: true, stats: [125, 0] as [number, number], at: tl.wait(0.6) },
+  { label: 'README.md', mono: true, stats: [5, 1] as [number, number], at: tl.wait(0.5) },
+  { label: s.test, mono: false, at: tl.wait(0.5) },
+]
+const tested = tl.wait(1.6)
+tl.wait(0.3)
+const reply = tl.stream(s.reply)
+const done = tl.wait(0.3)
+const inbox = tl.wait(1.6)
+const scene = tl.scene(5)
+const ends = [...tools.slice(1).map((x) => x.at), tested]
+const running = win([sent, done])
+---
+
+<section id={id} role="tabpanel" aria-labelledby={tab} tabindex="0" class="demo-canvas" data-scene data-canvas hidden={hidden} {...scene}>
+  <div class="h-full" aria-hidden="true">
+    <App>
+      <Sidebar
+        slot="sidebar"
+        lang={lang}
+        count={3}
+        inbox={from(sent)}
+        rows={{
+          api: {
+
+            attrs: from(sent),
+            dots: [
+              { tone: 'accent', pulse: true, attrs: running },
+              { tone: 'neutral', attrs: from(done) },
+            ],
+          },
+        }}
+      >
+        <Fragment slot="status">
+          {[0,1,0].map((working,i) => <span {...win([[0,sent,done][i], [sent,done][i]])}>{w.twin_summary.replace('{{working}}',String(working)).replace('{{waiting}}',i?'1':'0')} · {w.twin_on}</span>)}
+        </Fragment>
+      </Sidebar>
+      <div {...until(wake)}>
+        <div class="work-bar"><Icon name="list-checks" />{ui.todos}</div>
+        <div class="flex items-center gap-2 border-b border-border p-3 text-sm"><Icon name="bot" />{ui.twinStatus}<span class="ml-auto text-xs">{w.twin_pauseAll}</span></div>
+        <div class="flex">
+          <div class="flex-1 p-4">
+            <p class="work-label">{w.todos_groups_open}　3</p>
+            {tasks.map(task => <div class="work-box">{task}<div class="mt-2 flex items-center gap-2 text-xs text-fg-muted"><Icon name="bot" />Twin · mac-mini · api-gateway</div></div>)}
+          </div>
+          <p class="d-only flex-1 border-l border-border p-6 text-sm text-fg-muted">{w.todos_pickOne}</p>
+        </div>
+      </div>
+      <div {...win([wake,sent])}>
+        <div class="work-bar"><Icon name="bot" />Twin　<span class="text-fg-muted">{w.rules_title}　{w.flows_title}</span></div>
+        <div class="mx-auto max-w-2xl p-5">
+          <b>{w.twin_runs}</b>
+          <div class="work-box">
+            <div class="flex items-center gap-2 text-fg-muted"><Icon name="chevron-down" />09:00 · {w.twin_trigger_tick} · {w.twin_result_done}</div>
+            {tasks.map((task,i) => <div class="mt-4 border-t border-border pt-3" {...from(decisions[i])}>
+              <strong class="mr-2 text-accent-text">{[w.twin_action_dispatch,w.twin_action_ask_user,w.twin_action_wait][i]}</strong>{task}
+              <p class="mt-1 text-fg-muted">{w.reasons[i]}</p>
+            </div>)}
+          </div>
+        </div>
+      </div>
+      <div class="flex min-h-0 flex-1 flex-col" {...win([sent,inbox])}>
+      <Header
+
+        lang={lang}
+        project="api-gateway"
+        titles={[
+          { text: ui.newSession, attrs: until(sent) },
+          { text: s.prompt, attrs: from(sent) },
+        ]}
+        statuses={[
+          { tone: 'accent', label: ui.running, pulse: true, attrs: running },
+          { tone: 'neutral', label: ui.idle, attrs: from(done) },
+        ]}
+        views={{ attrs: from(sent), chat: from(sent), count: from(done), changesTarget: 'changes' }}
+      />
+      <div class="chat">
+        <div class="chat-col">
+          <p class="m-auto text-xl font-semibold text-fg-muted" {...until(sent)}>{ui.heading}</p>
+          <User text={s.prompt} attrs={from(sent)} />
+          <p class="border-t border-border pt-4 text-sm text-fg-subtle" {...from(started)}>{s.started}</p>
+          <div class="tools" {...from(thought)}>
+            <div class="tool">{ui.thought}<Icon name="chevron-right" class="size-3.5" /></div>
+            {
+              tools.map((x, i) => (
+                <Tool label={x.label} mono={x.mono} stats={x.stats} attrs={from(x.at)} spin={win([x.at, ends[i] ?? done])} />
+              ))
+            }
+          </div>
+          <Reply text={s.reply} attrs={text(reply)} />
+          <TurnEnd text={s.footer} attrs={from(done)} />
+        </div>
+      </div>
+      <Composer
+        lang={lang}
+        placeholders={[{ text: ui.placeholder }]}
+        stop={running}
+        inputTarget="input"
+        sendTarget="send"
+      >
+        <div class="d-only mb-2 flex items-center justify-end gap-3" {...from(started)}>
+          <span class="flex items-center gap-1 text-xs text-fg-subtle"><Icon name="flag" class="size-3.5" />{ui.notify}</span>
+          <Branch branch={s.branch}><span class="fx-none" {...from(done)}>· {ui.uncommitted}</span></Branch>
+        </div>
+      </Composer>
+      </div>
+      <div {...from(inbox)}>
+        <div class="work-bar"><Icon name="inbox" />{ui.inbox}</div>
+        <div class="inbox-split">
+          <div class="p-5">
+            <h3 class="work-label">{w.inbox_sections_now}　1</h3>
+            <div class="work-box border-accent bg-accent-subtle">
+              <div class="mb-2 flex items-center gap-2 text-warning"><Icon name="bot" />{w.twin_questionTitle}</div>
+              {tasks[1]}
+              <p class="mt-1 text-xs text-fg-muted">mac-mini · api-gateway</p>
+
+            </div>
+            <div class="m-only flex-col">
+              <div class="work-box">
+                <p>{w.question}</p><p class="mt-2 text-xs text-fg-muted">{w.twin_agentWritten}</p>
+                <div class="my-4 flex gap-2">{w.options.map(option => <span class="work-button">{option}</span>)}</div>
+                □　{w.rules_always_label}
+              </div>
+            </div>
+            <h3 class="work-label mt-7">{w.inbox_sections_review}　1</h3>
+            <div class="work-box"><p class="mb-2 text-success">{w.todos_activity_review}</p>{s.prompt}
+              <p class="mt-2 text-xs text-fg-muted">mac-mini · api-gateway</p>
+            </div>
+          </div>
+          <div class="d-only border-l border-border p-6">
+            <h3 class="font-semibold">{w.twin_questionTitle}</h3>
+            <div class="work-box">
+              <p>{w.question}</p><p class="mt-2 text-xs text-fg-muted">{w.twin_agentWritten}</p>
+              <div class="my-4 flex gap-2">{w.options.map(option => <span class="work-button">{option}</span>)}</div>
+              □　{w.rules_always_label}
+            </div>
+          </div>
+        </div>
+      </div>
+    </App>
+    <Cursor />
+  </div>
+  <p class="sr-only">{d.summaries.twin}</p>
+</section>

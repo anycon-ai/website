@@ -29,16 +29,114 @@ export const en = {
   // 也不翻译。反引号包住的是行内代码，**…** 是粗体。
   demo: {
     label: 'Anycon in action',
-    tabs: { sessions: 'Sessions', approvals: 'Approvals', changes: 'Changes', cli: 'CLI' },
+    tabs: { twin: 'Twin', flow: 'Flow', approvals: 'Approvals', changes: 'Changes', cli: 'CLI' },
     // 给读屏软件的场景说明：动画本身对读屏隐藏
     summaries: {
-      sessions:
-        'In the Web UI, you ask the agent on your mac-mini to add rate limiting to an API. The session starts in its own git worktree; the agent reads the code, edits four files, runs the tests, and reports back.',
+      twin: 'Twin dispatches a session in its own worktree, asks you a question and defers another task. The changes come back to your inbox for review.',
+      flow: 'You start a flow and approve its plan. The first item takes two rounds of building and reviewing. The result waits for your review.',
       approvals:
         'The agent asks to run a command. The request shows up in the browser and as a notification on your phone. You allow it from the phone, and the session continues on both screens.',
       changes:
         'The Changes view shows what the session changed against main, with a diff for each file. Ask agent to commit sends the agent a commit request, and the branch ends up one commit ahead.',
       cli: 'From a terminal on another computer, the anycon CLI starts a session in the data-pipeline project and streams the tool calls and the answer.',
+    },
+    work: {
+      "todos_groups_open": "Not started",
+      "todos_pickOne": "Select a to-do to see its details.",
+      "todos_activity_review": "Ready to review",
+      "inbox_sections_now": "Now",
+      "inbox_sections_review": "To review",
+      "twin_runs": "Run history",
+      "twin_action_dispatch": "Dispatch",
+      "twin_action_ask_user": "Ask you",
+      "twin_action_wait": "Wait",
+      "twin_trigger_tick": "Scheduled check",
+      "twin_result_done": "Completed",
+      "twin_questionTitle": "Twin has a question",
+      "twin_agentWritten": "Written by an agent",
+      "twin_answer": "Answer",
+      "twin_summary": "{{working}} working · {{waiting}} waiting for you",
+      "twin_pauseAll": "Pause all",
+      "twin_on": "On",
+      "rules_always_label": "Always do this",
+      "rules_title": "Rules",
+      "rules_status_active": "Active",
+      "todos_repeat_rule_weekdays": "Weekdays at {{at}}",
+      "flows_title": "Flows",
+      "dispatch_title": "Let an agent handle this to-do",
+      "dispatch_noPush": "No push, no pull request",
+      "flows_choose": "Which flow to use",
+      "flows_start": "Start flow",
+      "flows_worstCase_other": "This flow can dispatch up to {{count}} sessions.",
+      "flows_maxDispatches": "Dispatch limit",
+      "flows_deadlineOptional": "Deadline (optional)",
+      "flows_builtin_name": "Plan, build, review",
+      "flows_builtin_roles": {
+        "planner": "Planner",
+        "coder": "Builder",
+        "reviewer": "Reviewer"
+      },
+      "flows_builtin_steps": {
+        "plan": "Plan",
+        "approve": "Approve the plan",
+        "each": "For each approved item",
+        "work": "Build and review",
+        "build": "Build",
+        "review": "Review",
+        "wrap": "Final review"
+      },
+      "flows_builtin_fields": {
+        "title": "Title",
+        "what": "What to do",
+        "done_when": "Done when"
+      },
+      "flows_builtin_gateNote": "Review the proposed items before the flow continues.",
+      "flows_builtin_verdict_achieved": "Goal achieved",
+      "flows_approveGate": "Approve and continue",
+      "flows_stopGate": "Stop flow",
+      "flows_removeDraft": "Remove item",
+      "flows_draftItem": "Item {{number}}",
+      "flows_runs": "Flow runs",
+      "flows_runStatus_done": "Finished",
+      "flows_runStatus_running": "Running",
+      "flows_runStatus_waiting": "Waiting for an answer",
+      "flows_execStatus_ok": "Succeeded",
+      "flows_loopRound": "Round {{number}}",
+      "flows_mapItem": "Item {{number}}",
+      "flows_report": "Report and outputs",
+      "flows_dispatches": "{{used}} of {{limit}} dispatches used",
+      "flows_pause": "Pause run",
+      "flows_cancelRun": "Cancel run",
+      "common_cancel": "Cancel",
+      "tasks": [
+        "Update the SDK",
+        "Clean up old branches"
+      ],
+      "question": "Which SDK version should I target?",
+      "options": [
+        "v2",
+        "v3"
+      ],
+      "reasons": [
+        "The rate limit and endpoint are specified.",
+        "The target version is missing.",
+        "Wait for the release freeze to end."
+      ],
+      "goal": "Export orders as CSV",
+      "plan": [
+        [
+          "CSV encoder",
+          "Quote fields",
+          "Commas round-trip"
+        ],
+        [
+          "Export route",
+          "Wire up GET",
+          "Returns CSV"
+        ]
+      ],
+      "notes": "Escape embedded quotes.",
+      "fix": "Doubled embedded quotes and added a test."
     },
     ui: {
       inbox: 'Inbox',
