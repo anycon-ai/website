@@ -10,7 +10,7 @@ interface Props {
 }
 const { lang } = Astro.props
 const t = dicts[lang]
-const copy = Astro.props.twin ? t.blog : t.cta
+const copy = Astro.props.twin ? t.cta : t.agentCta
 const home = pagePath(lang, 'home')
 ---
 

@@ -708,3 +708,8 @@
   .demo-tab { padding-inline: .5rem; font-size: .8125rem; }
   .demo-progress { inset-inline: .5rem; }
 }
+.demo .work-box.selected {
+  background: var(--accent-subtle);
+  border-color: var(--accent);
+}
+.demo .work-button[data-disabled] { opacity: .45; }

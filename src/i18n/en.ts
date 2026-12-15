@@ -10,6 +10,8 @@ export const en = {
   blog: {
     label: 'Blog', title: 'Anycon Blog', latest: 'Latest posts', empty: 'No posts yet.', minutes: ' min read', previous: 'Previous', next: 'Next',
     description: 'Practical ways to share work with your coding agents, from the first to-do to the final review.',
+  },
+  cta: {
     heading: 'Hand it one thing tonight.', body: 'Install anycon on the machine your agents run on, write down the thing you repeat every week, and hand it to Twin. Review it in the morning.',
   },
   nav: { docs: 'Docs', github: 'GitHub', publicHub: 'Public hub', security: 'Security', install: 'Install' },
@@ -39,6 +41,12 @@ export const en = {
       cli: 'From a terminal on another computer, the anycon CLI starts a session in the data-pipeline project and streams the tool calls and the answer.',
     },
     work: {
+      usage: "Today: 0 / 10 dispatches · 0 judgments",
+      confirmPush: "I understand that {{agent}} can push and open pull requests as {{role}}.",
+      agent: "Agent",
+      model: "Model",
+      modelDefault: "Agent default",
+
       "todos_groups_open": "Not started",
       "todos_pickOne": "Select a to-do to see its details.",
       "todos_activity_review": "Ready to review",
@@ -146,10 +154,7 @@ export const en = {
       idle: 'Idle',
       needsApproval: 'Needs approval',
       online: 'Online',
-      newSession: 'New session',
-      heading: 'What should we do in api-gateway?',
       placeholder: 'Message the agent…',
-      placeholderProject: 'What should the agent do in api-gateway?',
       more: 'More',
       notify: 'Notify when done',
       thought: 'Thought for 2 s',
@@ -413,7 +418,7 @@ anycon pair               # prints a 16-character code and a pairing link`,
     docsLink: 'Self-hosting guide',
   },
   // 页尾的主按钮横幅，首页和 agent 页共用
-  cta: {
+  agentCta: {
     heading: 'Leave your desk. Your agents keep working.',
     body: 'Install the daemon on the machine that runs your agents, pair your phone, and answer the next permission request from wherever you are.',
   },

@@ -12,6 +12,8 @@ export const zh: Dict = {
   blog: {
     label: '博客', title: 'Anycon 博客', latest: '近期文章', empty: '还没有发布文章。', minutes: ' 分钟读完', previous: '上一篇', next: '下一篇',
     description: '从清单到验收，看看你和 coding agent 可以怎样分工。',
+  },
+  cta: {
     heading: '今晚就交给它一项。', body: '在跑 agent 的机器上装好 anycon，记下那件你每周都在重复的事，交给 Twin。明天早上来验收。',
   },
   nav: { docs: '文档', github: 'GitHub', publicHub: '公共 hub', security: '安全', install: '安装' },
@@ -36,6 +38,12 @@ export const zh: Dict = {
       cli: '在另一台电脑的终端里，用 anycon 命令行在 data-pipeline 项目里开一个会话，工具调用和回答实时打印出来。',
     },
     work: {
+      usage: "今天派发 0 / 10 次 · 判断 0 次",
+      confirmPush: "我知道 {{agent}} 担任「{{role}}」时可以推送和开 PR。",
+      agent: "Agent",
+      model: "模型",
+      modelDefault: "agent 默认",
+
       "todos_groups_open": "还没开始",
       "todos_pickOne": "选一项看详情。",
       "todos_activity_review": "待验收",
@@ -143,10 +151,7 @@ export const zh: Dict = {
       idle: '空闲',
       needsApproval: '等待审批',
       online: '在线',
-      newSession: '新会话',
-      heading: '想在 api-gateway 里做什么？',
       placeholder: '给 agent 发消息…',
-      placeholderProject: '想让 agent 在 api-gateway 里做什么？',
       more: '更多',
       notify: '完成后提醒',
       thought: '思考了 2 秒',
@@ -397,7 +402,7 @@ anycon pair               # 打印 16 位配对码和配对链接`,
     ],
     docsLink: '自建 hub 指南',
   },
-  cta: {
+  agentCta: {
     heading: '离开工位，agent 照样干活。',
     body: '在跑 agent 的机器上装好 daemon，配对你的手机，下一个权限请求在哪都能答复。',
   },
