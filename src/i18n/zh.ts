@@ -66,10 +66,21 @@ export const zh: Dict = {
       "手机验收",
       "订阅",
       "本机",
-      "多台机器"
+      "多台机器",
+      "远程开发"
     ],
     "fixtureTask": "修复解析器测试",
     "reason": "上一轮还在用旧样例排查失败的测试，等会话交回结果。",
+    projectForm: {
+      newTitle: '新建项目',
+      modeEmpty: '空项目',
+      modeClone: '从 Git 克隆',
+      modeExisting: '已有目录',
+      cloneUrl: '仓库地址',
+      cloneHint: 'https://、ssh:// 或 git@host:path',
+      nameOptional: '名称（可选）',
+      clone: '克隆',
+    },
     "ui": {
       "project": "项目",
       "due": "期望时间",

@@ -64,10 +64,21 @@ export const en = {
       "Mobile review",
       "Subscriptions",
       "Local tools",
-      "Machines"
+      "Machines",
+      "Remote development"
     ],
     "fixtureTask": "Fix the parser tests",
     "reason": "A session is still checking the failures against the old fixtures. Wait for its report.",
+    projectForm: {
+      newTitle: 'New project',
+      modeEmpty: 'Empty project',
+      modeClone: 'Clone from Git',
+      modeExisting: 'Existing folder',
+      cloneUrl: 'Repository URL',
+      cloneHint: 'https://, ssh:// or git@host:path',
+      nameOptional: 'Name (optional)',
+      clone: 'Clone',
+    },
     "ui": {
       "project": "Project",
       "due": "Due",

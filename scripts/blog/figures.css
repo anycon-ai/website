@@ -206,21 +206,23 @@ svg {
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
 .topic {
-  width: 414px;
-  padding: 30px;
-  display: grid;
-  gap: 26px;
-  font-size: 36px;
+  width: 638px;
+  padding: 42px 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 35px;
 }
 .topic svg {
   width: 56px;
   height: 56px;
 }
 .topic small {
+  margin-left: auto;
   font: 27px monospace;
   color: #9ea6d5;
 }
@@ -594,4 +596,74 @@ h1.long:lang(zh) {
 .terminal {
   font-size: 30px;
   line-height: 1.6;
+}
+.outbound .panel:nth-child(3) {
+  background: #1e306b;
+  border-color: #7789ff;
+  box-shadow: 0 0 64px #426bff4a;
+}
+.dial {
+  position: relative;
+  width: 185px;
+  display: grid;
+  justify-items: center;
+}
+.dial small {
+  position: absolute;
+  bottom: 24px;
+  color: #78dbff;
+}
+.dial .arrow {
+  width: 130px;
+  background: #78dbff;
+}
+.dial .arrow::after {
+  border-color: #78dbff;
+}
+.dial:nth-child(4) {
+  transform: rotate(180deg);
+}
+.unnecessary {
+  margin-top: 58px;
+  padding-top: 52px;
+  border-top: 2px solid #353953;
+  width: 1258px;
+  justify-content: space-evenly;
+  color: #b3b8d5;
+}
+.unnecessary span {
+  position: relative;
+}
+.unnecessary span::after {
+  content: '';
+  position: absolute;
+  inset: 50% -6% auto;
+  height: 4px;
+  background: #ff7c93;
+  transform: rotate(-4deg);
+}
+.modes {
+  margin: 48px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-size: 30px;
+  text-align: center;
+  border-radius: 18px;
+  background: #090d1c;
+  padding: 7px;
+  color: #bcc1dc;
+}
+.modes > * {
+  padding: 20px 0;
+}
+.modes b {
+  color: #fff;
+  background: #2a375f;
+  border-radius: 13px;
+}
+.project-form button {
+  display: block;
+  margin: 48px 0 0 auto;
+  padding-inline: 40px;
+  font-size: 32px;
 }
