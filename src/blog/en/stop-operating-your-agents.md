@@ -22,7 +22,7 @@ That interruption was worth it. The one where you told an agent to send review c
 
 **Hand it off.** Give the job a home in [To-dos](/blog/a-twin-for-the-work-you-repeat/). “Find every script that still uses the old flag. Show the filename and the replacement invocation.” You’ve described something you can check when it comes back, even if you have to leave the keyboard right now.
 
-**Let it run.** For recurring work, [Twin](/blog/a-twin-for-the-work-you-repeat/) can decide when to start an agent session. For a bigger change you can start a flow on a to-do. One role plans the work, another builds it, another reviews it. Review notes can go straight back to the builder. You can spend that time checking which releases still need the old flag.
+**Let it run.** For recurring work, [Twin](/blog/a-twin-for-the-work-you-repeat/) can decide when to start an agent session. For a bigger change you can start a [flow](/blog/one-plans-one-builds-one-reviews/) on a to-do. One role plans the work, another builds it, another reviews it. Review notes can go straight back to the builder. You can spend that time checking which releases still need the old flag.
 
 **Make the call.** Inbox brings you permission requests and work that’s ready for review. Open the diff. Check the command the release script is about to run. If it still has to work with an older binary, send that requirement back to the agent.
 
@@ -52,7 +52,7 @@ Even on a solo project you can have a crew. The person who knows why the program
 
 Look at the difference in what you bring back to the next session. Instead of a request to run the tests, you’ve got a failing invocation from a release you actually intend to support. It belongs in the test suite. You know exactly what to ask for.
 
-Where would you feel uneasy getting out of that chair? If it’s the prospect of coming back to a branch that’s already upstream, start with [who gets to click Allow](/blog/everything-except-allow/). If it’s the second pair of eyes, take a look at who gets the review.
+Where would you feel uneasy getting out of that chair? If it’s the prospect of coming back to a branch that’s already upstream, start with [who gets to click Allow](/blog/everything-except-allow/). If it’s the second pair of eyes, take a look at [who gets the review](/blog/the-writer-should-not-be-the-reviewer/).
 
 ![Nine essays on Twin, permissions, flows, roles, rules, mobile review, subscriptions, local development and multiple machines](/blog/stop-operating-your-agents/fig-2-en.webp)
 *Nine more posts, from your first recurring task to working across machines.*

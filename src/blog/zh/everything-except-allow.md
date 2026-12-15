@@ -57,4 +57,4 @@ Twin 派出去的 Claude Code 会话在新的 worktree 里干活，带着「不 
 anycon twin dry-run
 ```
 
-下一篇，要是你想在写代码之前先看计划，就让接力停在那一棒。
+[下一篇](/zh/blog/one-plans-one-builds-one-reviews/)，要是你想在写代码之前先看计划，就让接力停在那一棒。
