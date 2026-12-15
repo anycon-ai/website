@@ -711,26 +711,26 @@ anycon agents    # lists the agents the daemon found`,
     },
     describe: {
       heading: 'Descriptions',
-      lead: 'Three lengths, ready to copy. Plain text, ready to copy.',
+      lead: 'Three lengths, ready to copy.',
       items: [
         {
           title: 'One sentence',
           paragraphs: [
-            'Anycon keeps your coding agents working when you leave your desk: they run on your own machine, and you watch, approve, and hand out the next task from a phone browser, with nothing to install on the phone.',
+            'Anycon gives you a twin that puts your own coding agents to work on recurring tasks and leaves approvals and review to you.',
           ],
         },
         {
           title: 'One paragraph',
           paragraphs: [
-            'Anycon keeps your coding agents running on your own machine. The machine dials out to a small relay called the hub, and you open a web page on your phone to read what an agent did, approve or deny its requests, and start the next task. There is nothing to install on the phone, and you need no public IP, VPN, or port forwarding.',
+            'Anycon runs on your own machine and drives the coding agents you are already signed in to: Claude Code, Codex and more. Hand your to-do list to Twin: it decides what each item needs and starts a session to do it. Give bigger jobs to a flow, where several agents take turns. What is left for you is to approve and to review, and both fit on your phone.',
           ],
         },
         {
           title: 'Three paragraphs',
           paragraphs: [
-            'Anycon is for the moment an agent stops halfway through a task to ask whether it may run a command, and you are away from your desk. The agents (Claude Code and Codex natively, others through ACP) keep running on your own machine, in your real checkouts, with your local tools and credentials already in place. Anycon runs the agent CLIs you are already signed in to and doesn’t resell tokens. The code is Apache-2.0.',
-            'The machine that runs your agents (a Mac mini at home, a workstation, a server) runs the Anycon daemon and dials out to a small relay called the hub. You open the Web UI in any modern browser, pair it with a 16-character pairing code, then read sessions, approve or deny permission requests, reply, and start new work. A CLI and a TypeScript SDK do the same from a terminal or a script. The hub is one Docker image and one SQLite file, so you can run your own, or start on the public hub at hub.anycon.ai. Clients and the daemon talk over Noise end-to-end encryption, and the hub routes ciphertext and only sees metadata. The Web UI’s code is served by the hub, so using the Web UI means trusting that hub’s operator.',
-            'There is no isolation: agents run as your user on your machine, and workspace boundaries rely on the agent’s own permission prompts, not an OS sandbox. Your machine has to stay on, and keeping it online and backed up is up to you. The model API still sees your context: the Claude Code on your machine still sends prompts to its provider, and Anycon doesn’t change that. Anycon does not do terminals and remote shells, editors, issue tracking, or team collaboration.',
+            'A weekly dependency check starts with a single to-do. Twin looks at the list, starts a session in a project you’ve chosen or asks you for the missing detail.',
+            'For a larger change, start a flow from a to-do. One agent breaks down the work. Once you approve the plan, a builder and a reviewer take turns on each item, with feedback going into the next round.',
+            'Anycon runs Claude Code, Codex and other agents on the machine where you’re already signed in. Twin cannot approve permission requests and its sessions run without pushing or opening pull requests. You can approve commands and review the result from a phone browser. Anycon is Apache-2.0 licensed and the hub can be self-hosted.',
           ],
         },
       ],
@@ -740,8 +740,9 @@ anycon agents    # lists the agents the daemon found`,
       items: [
         {
           term: 'What it is',
-          desc: ['Software that lets you drive coding agents running on your own machine from a web page on a phone or laptop, a terminal, or a script.'],
+          desc: ['Anycon gives you a twin that puts your own coding agents to work on recurring tasks and leaves approvals and review to you.'],
         },
+        { term: 'Release series', desc: ['v0.6'] },
         { term: 'License', desc: ['Apache-2.0'] },
         {
           term: 'Current form',

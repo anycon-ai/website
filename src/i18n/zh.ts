@@ -637,20 +637,22 @@ anycon agents    # 列出 daemon 找到的 agent`,
       items: [
         {
           title: '一句话',
-          paragraphs: ['Anycon 让 coding agent 在你离开电脑后继续干活：它们跑在你自己的机器上，你用手机浏览器看进展、点批准、派新活，手机上什么都不用装。'],
+          paragraphs: [
+            'Anycon 让你用自己机器上的 coding agent 建一个分身，把重复的活交给它，批准和验收留给你。',
+          ],
         },
         {
           title: '一段话',
           paragraphs: [
-            'Anycon 让 coding agent 一直跑在你自己的机器上。跑 agent 的机器主动出站连一个叫 hub 的小中继，你用手机浏览器打开一个网页，就能看进展、点批准、派新活。手机上不用装任何东西，也不需要公网 IP、VPN 或端口转发。',
+            'Anycon 跑在你自己的机器上，用你已经登录的 Claude Code、Codex 和其他 coding agent。把清单交给 Twin，它判断每一项该怎么办，开会话去做；大一点的活交给流程，让几个 agent 接力。等你的只有两件事：批准和验收，手机上就能做。',
           ],
         },
         {
           title: '三段话',
           paragraphs: [
-            'agent 做到一半停下来，问你能不能运行一条命令，而你不在电脑前，Anycon 就是为这一刻做的。agent（Claude Code 和 Codex 原生接入，其他经 ACP 接入）仍然跑在你自己的机器上，在你真实的代码目录里工作，本地的工具和凭据都在。Anycon 运行的是你已经登录的 agent CLI，不转卖 token。代码以 Apache-2.0 发布。',
-            '跑 agent 的那台机器（家里的 Mac mini、工作站、服务器）运行 Anycon 的 daemon，主动出站连一个叫 hub 的小中继。你在任何现代浏览器里打开 Web UI，用一个短码配对，然后就能看会话、批准或拒绝权限请求、回复，或者开始新的工作。CLI 和 TypeScript SDK 能在终端和脚本里做同样的事。hub 是一个 Docker 镜像加一个 SQLite 文件，可以自己跑一个，也可以先用 hub.anycon.ai 上的公共 hub。客户端和 daemon 之间是 Noise 端到端加密，hub 只转发密文、只看到元数据。Web UI 的代码由 hub 下发，所以用 Web UI 就是信任那个 hub 的运营者。',
-            '没有隔离：agent 以你的用户身份跑在你的机器上，workspace 边界靠 agent 自己的权限审批，不是 OS 级沙箱。机器要常开，联网、备份都是你的事。模型 API 照样看得到上下文：你机器上的 Claude Code 依然把提示发给它的模型提供方，Anycon 不改变这一点。Anycon 不做终端和远程 shell、编辑器、issue 跟踪、团队协作。',
+            '每周都要检查依赖更新，可以只记一次。Anycon 的 Twin 到点查看清单，在你选定的项目里派会话去做，拿不准的事就问你。',
+            '大一点的改动，你可以从清单项开始一个流程。一个 agent 先拆出计划，你确认后再逐条实现和审查。审查意见会带到下一轮。',
+            'Anycon 运行你机器上已经登录的 Claude Code、Codex 等 coding agent。Twin 不能批准权限请求，它派出的会话不 push、不开 PR。你用手机浏览器就能答复请求、验收改动。Anycon 以 Apache-2.0 发布，hub 可以自建。',
           ],
         },
       ],
@@ -660,8 +662,9 @@ anycon agents    # 列出 daemon 找到的 agent`,
       items: [
         {
           term: '是什么',
-          desc: ['一个软件：在手机或电脑的网页、终端或脚本里，驱动跑在你自己机器上的 coding agent。'],
+          desc: ['Anycon 让你用自己机器上的 coding agent 建一个分身，把重复的活交给它，批准和验收留给你。'],
         },
+        { term: '版本系列', desc: ['v0.6'] },
         { term: '许可证', desc: ['Apache-2.0'] },
         {
           term: '目前的形态',
