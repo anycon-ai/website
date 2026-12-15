@@ -4,9 +4,8 @@ export const en = {
   htmlLang: 'en',
   otherLang: { label: '简体中文' },
   meta: {
-    title: 'Anycon — Run coding agents on your own machine. Talk to them from anywhere.',
-    description:
-      'Anycon connects the machine that runs your AI coding agents to a small relay called the hub, so you can drive Claude Code, Codex, and other coding agents from a browser, your phone, a terminal, or a script. Try it on the public hub at hub.anycon.ai or self-host your own. End-to-end encrypted, open source.',
+    title: 'Anycon — Build yourself a twin for the repetitive dev work',
+    description: 'Twin and flows put your coding agents to work on your own machine while you approve requests and review changes from your phone. Open source, self-hostable and end-to-end encrypted.',
   },
   blog: {
     label: 'Blog', title: 'Anycon Blog', latest: 'Latest posts', empty: 'No posts yet.', minutes: ' min read', previous: 'Previous', next: 'Next',
@@ -15,14 +14,13 @@ export const en = {
   },
   nav: { docs: 'Docs', github: 'GitHub', publicHub: 'Public hub', security: 'Security', install: 'Install' },
   hero: {
-    title: 'Run coding agents on your own machine.',
-    titleAccent: 'Talk to them from anywhere.',
-    lead:
-      'Anycon connects the machine that runs your AI agents (a Mac mini at home, a workstation, a server) to a small relay called the hub. Drive those agents from a browser, your phone, a terminal, or a script. The machine dials out, so you need no public IP, no VPN, and no port forwarding.',
+    title: 'Build yourself a twin.',
+    titleAccent: 'It takes the repetitive work. You keep the decisions.',
+    lead: 'Anycon runs on your own machine and drives the coding agents you are already signed in to: Claude Code, Codex and more. Hand your to-do list to Twin: it decides what each item needs and starts a session to do it. Give bigger jobs to a flow, where several agents take turns. What is left for you is to approve and to review, and both fit on your phone.',
     primary: 'Try the public hub',
     secondary: 'Self-host',
     tertiary: 'View on GitHub',
-    status: 'v0.4 · Apache-2.0 · Claude Code, Codex, Antigravity, and ACP agents supported',
+    status: 'v0.6 · Apache-2.0 · Claude Code, Codex, Antigravity, and ACP agents supported',
     whatsNew: 'What’s new',
   },
   // 首屏的产品演示。界面上的固定文字照抄 Web UI 的英文文案；agent 给的文字（工具标题、权限选项、模式名）在 Web UI 里
@@ -319,36 +317,26 @@ export const en = {
     },
   },
   why: {
-    heading: 'Why Anycon',
-    lead:
-      'Vendor cloud agents run in the vendor’s sandbox: your repo is cloned into a container, dependencies are reinstalled, and your internal services are out of reach. Anycon keeps the agent on your machine, with your local databases, GPUs, credentials, and tools already in place, and gives you a remote line to it.',
-    items: [
-      {
-        title: 'Self-host first',
-        body: 'The hub is one container and one SQLite file, with no external services.',
-      },
-      {
-        title: 'The hub only sees metadata',
-        body: 'Session history lives on your machine. Clients and the daemon talk over end-to-end encrypted Noise sessions. The hub routes ciphertext and sees metadata.',
-      },
-      {
-        title: 'Agent-agnostic',
-        body: 'Claude Code, Codex, and Antigravity CLI work through native adapters. OpenCode, Goose, Cursor, GitHub Copilot, and other agents that speak the Agent Client Protocol work through the ACP adapter. More can be added through the adapter interface.',
-      },
-      {
-        title: 'Folders are projects',
-        body: 'Every folder in the workspace directory is a project. Create, clone, or link existing directories from any client.',
-      },
-      {
-        title: 'A real coding workflow',
-        body: 'Each session can get its own git worktree and branch. Review diffs, sync with the base branch, approve permission requests, let the agent commit and open PRs.',
-      },
-      {
-        title: 'Protocol first',
-        body: 'The Web UI, CLI, and SDK all use the same public protocol.',
-      },
+    overview: 'Why split the work this way',
+    read: 'Read the post',
+    setup: 'Set up Twin',
+    rule: 'Write a failing test first',
+    steps: [
+      {"title": "Hand it over", "body": "Write a to-do once and set it to repeat on weekdays."},
+      {"title": "It does the work", "body": "Twin starts sessions for the items it can act on."},
+      {"title": "You decide", "body": "Approve a command or send a change back from your phone."},
     ],
-    // 六张卡片上方小动画里的短标签。哪张卡配哪段动画见 Home.astro
+    items: [
+      {"label": "Twin", "title": "Every weekday at nine, someone has already handed out your work.", "body": "By the time you open your laptop, a fix for last night’s failing test could be waiting for review. Choose a model for Twin and give it a recurring to-do to check the test run."},
+      {"label": "Flows", "title": "One plans, one builds, one picks it apart.", "body": "Start “Plan, build, review” on a to-do and sign off on the plan. Each item gets up to three rounds, with review notes going back to the builder."},
+      {"label": "Roles", "title": "The model that wrote it shouldn't be the one that reviews it.", "body": "Let Claude Code write the patch and Codex look for the edge case it missed. Pick the agent, model and thinking level for each role."},
+      {"label": "Approvals", "title": "It can do everything for you except click Allow.", "body": "Permission requests wait for you. Sessions dispatched by Twin leave changes on the branch for review without pushing or opening a PR."},
+      {"label": "Rules", "title": "It wrote down why you said no.", "body": "“Write a failing test first.” Save that as a rule when you reply and it goes into future sessions dispatched from your list."},
+      {"label": "Your subscription", "title": "Your subscription sleeps eight hours a night.", "body": "Give Twin the dependency updates before bed. It uses the agent CLI you’ve already signed in to, with a daily dispatch limit you set."},
+      {"label": "Your machine", "title": "Agents belong where the code lives.", "body": "Reproduce a bug against your local database. The agent works in your project directory with your tools already installed."},
+      {"label": "Your inbox", "title": "A day's decisions, cleared in one elevator ride.", "body": "Open Inbox in your phone browser. Answer the request holding up a session, then check the diff waiting for review."},
+      {"label": "One crew", "title": "The Mac mini at home writes it. The Linux box at work tests it.", "body": "Send a flow’s check step to another machine. It runs its own test command on the code from that step."},
+    ],
     viz: {
       container: '1 container',
       oneFile: '1 file',
@@ -365,15 +353,6 @@ export const en = {
       protocol: 'one protocol',
       clients: ['Web UI', 'CLI', 'SDK'],
     },
-  },
-  tradeoffs: {
-    heading: 'The trade-offs, stated plainly',
-    items: [
-      'No isolation. Agents run as your user on your machine. Workspace boundaries rely on the agent’s own permission prompts, not an OS sandbox.',
-      'Your machine has to stay on, and keeping it online and backed up is up to you.',
-      'The model API still sees your context. The Claude Code on your machine still sends prompts to its provider. Anycon doesn’t change that.',
-    ],
-    notInScope: 'Not in scope: terminals and remote shells, editors, plaintext reverse-proxying of dev servers through the hub (previews use their own end-to-end encrypted tunnel), issue tracking, team collaboration.',
   },
   tryPublic: {
     heading: 'Try it on the public hub',

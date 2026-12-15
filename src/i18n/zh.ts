@@ -6,9 +6,8 @@ export const zh: Dict = {
   htmlLang: 'zh-CN',
   otherLang: { label: 'English' },
   meta: {
-    title: 'Anycon — coding agent 跑在你自己的机器上，从任何地方和它对话。',
-    description:
-      'Anycon 把跑 AI coding agent 的机器接到一个叫 hub 的小中继上，让你从浏览器、手机、终端或脚本驱动 Claude Code、Codex 和其他 coding agent。可以直接用 hub.anycon.ai 上的公共 hub，也可以自建。端到端加密、开源。',
+    title: 'Anycon — 给自己建一个分身：重复的活交给它，决定留给你',
+    description: '把清单交给 Twin，让流程串起你机器上的 coding agent，在手机上批准请求、验收改动。开源，可自建，端到端加密。',
   },
   blog: {
     label: '博客', title: 'Anycon 博客', latest: '近期文章', empty: '还没有发布文章。', minutes: ' 分钟读完', previous: '上一篇', next: '下一篇',
@@ -17,14 +16,13 @@ export const zh: Dict = {
   },
   nav: { docs: '文档', github: 'GitHub', publicHub: '公共 hub', security: '安全', install: '安装' },
   hero: {
-    title: 'coding agent 跑在你自己的机器上。',
-    titleAccent: '从任何地方和它对话。',
-    lead:
-      'Anycon 把跑 AI agent 的那台机器（家里的 Mac mini、工作站、服务器）接到一个叫 hub 的小中继上，然后你可以从浏览器、手机、终端或脚本驱动这些 agent。机器主动出站连 hub：不需要公网 IP，不需要 VPN，不需要端口转发。',
+    title: '给自己建一个分身。',
+    titleAccent: '重复的活交给它，决定留给你。',
+    lead: 'Anycon 跑在你自己的机器上，用你已经登录的 Claude Code、Codex 和其他 coding agent。把清单交给 Twin，它判断每一项该怎么办，开会话去做；大一点的活交给流程，让几个 agent 接力。等你的只有两件事：批准和验收，手机上就能做。',
     primary: '试用公共 hub',
     secondary: '自建',
     tertiary: '在 GitHub 上查看',
-    status: 'v0.4 · Apache-2.0 · 支持 Claude Code、Codex、Antigravity 和 ACP agent',
+    status: 'v0.6 · Apache-2.0 · 支持 Claude Code、Codex、Antigravity 和 ACP agent',
     whatsNew: '更新了什么',
   },
   demo: {
@@ -305,28 +303,25 @@ export const zh: Dict = {
     },
   },
   why: {
-    heading: '为什么用 Anycon',
-    lead:
-      '厂商的云端 agent 跑在厂商的沙箱里：代码克隆进容器，依赖重装，内网服务够不到。Anycon 让 agent 留在你自己的机器上，本地数据库、GPU、凭据、装好的工具都在，外面只是一条线。',
+    overview: '为什么要这样分工',
+    read: '读这一篇',
+    setup: '设置 Twin',
+    rule: '先写失败的测试',
+    steps: [
+      {"title": "交出去", "body": "把每周都要做的事记进清单，设好重复时间。"},
+      {"title": "它去做", "body": "Twin 挑出能开工的项，派会话去做。"},
+      {"title": "你来定", "body": "在手机上答复请求，看过改动再决定收不收。"},
+    ],
     items: [
-      { title: '自建优先', body: 'hub 就是一个容器加一个 SQLite 文件，没有外部依赖。' },
-      {
-        title: 'hub 只看到元数据',
-        body: '会话历史在你的机器上。客户端和 daemon 之间是 Noise 端到端加密，hub 只转发密文、只看到元数据。',
-      },
-      {
-        title: 'agent 无关',
-        body: 'Claude Code、Codex 和 Antigravity CLI 走原生 adapter；OpenCode、Goose、Cursor、GitHub Copilot 等说 Agent Client Protocol 的 agent 走 ACP adapter。其它 agent 通过 adapter 接口接入。',
-      },
-      {
-        title: '文件夹即项目',
-        body: 'workspace 目录下每个文件夹就是一个项目。在任何客户端都能新建、克隆，或者关联机器上已有的目录。',
-      },
-      {
-        title: '真正的编码工作流',
-        body: '每个会话可以有自己的 git worktree 和分支。看 diff、同步 base、审批权限请求、让 agent 提交和开 PR。',
-      },
-      { title: '协议优先', body: 'Web UI、CLI、SDK 走同一套公开协议。' },
+      {"label": "分身", "title": "每个工作日早上九点，有人替你把活派出去了。", "body": "等你打开清单，昨晚失败的测试可能已经修好了。给 Twin 配好做判断的模型，把检查测试的周期项交给它。"},
+      {"label": "流程", "title": "一个规划，一个动手，一个挑毛病。", "body": "你在清单项上开始「规划、实现、审查」，看过计划再放行。每一条没审过就带着意见再改，最多三轮。"},
+      {"label": "各司其职", "title": "写代码的和审代码的，不该是同一个模型。", "body": "让 Claude Code 写，让 Codex 找漏掉的边界情况。流程里的每个角色都可以单独选 agent、模型和思考等级。"},
+      {"label": "敢放手", "title": "它什么都能替你做，除了点「允许」。", "body": "权限请求等你答复。Twin 派出的会话不 push、不开 PR，改动留在分支上等你验收。"},
+      {"label": "越用越像你", "title": "你上次说「不」的理由，它记下了。", "body": "「先写失败的测试」只要说一次。答复时点「记成规则」，改好保存，之后派出的会话就会带上它。"},
+      {"label": "你的订阅", "title": "你睡着的八小时，订阅也在睡。", "body": "今晚让 Twin 把依赖升级派给你已经登录的 agent。每天最多派几次，由你设。"},
+      {"label": "你的机器", "title": "agent 应该待在代码待的地方。", "body": "复现一个数据库错误，直接用本机的库和工具。agent 就在你的项目目录里动手。"},
+      {"label": "口袋里的决策台", "title": "一天的决定，一趟电梯就清完了。", "body": "打开手机浏览器里的「待处理」，先答复卡住会话的请求，再看等你验收的改动。"},
+      {"label": "一支队伍", "title": "家里的 Mac mini 写代码，公司的 Linux 跑测试。", "body": "把流程里的检查步骤放到另一台机器上。那台机器用自己定义的命令，测试这一步的代码。"},
     ],
     viz: {
       container: '1 个容器',
@@ -344,15 +339,6 @@ export const zh: Dict = {
       protocol: '同一套协议',
       clients: ['Web UI', 'CLI', 'SDK'],
     },
-  },
-  tradeoffs: {
-    heading: '代价也说清楚',
-    items: [
-      '没有隔离。agent 以你的用户身份跑在你的机器上，workspace 边界靠 agent 自己的权限审批，不是 OS 级沙箱。',
-      '机器要常开，联网、备份都是你的事。',
-      '模型 API 照样看得到上下文。你机器上的 Claude Code 依然把提示发给它的模型提供方，Anycon 不改变这一点。',
-    ],
-    notInScope: '不做：终端和远程 shell、编辑器、经 hub 明文反代 dev server（预览走自己的端到端加密隧道）、issue 跟踪、团队协作。',
   },
   tryPublic: {
     heading: '在公共 hub 上试用',
