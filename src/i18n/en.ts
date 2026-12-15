@@ -9,7 +9,7 @@ export const en = {
   },
   figures: {
     "task": "Inventory old branches",
-    "note": "List branches with no commits in 90 days. Keep them all.",
+    "note": "List local branches already merged into main. Skip release branches. Put the subject of the tip commit next to each name. Leave the branches alone.",
     "timeline": [
       "Monday’s copy",
       "Twin decides",
@@ -27,7 +27,8 @@ export const en = {
       "Local tools",
       "Machines"
     ],
-    "reason": "The release is still in progress. Wait until it finishes before checking for stale branches.",
+    "fixtureTask": "Fix the parser tests",
+    "reason": "A session is still checking the failures against the old fixtures. Wait for its report.",
     "ui": {
       "project": "Project",
       "due": "Due",

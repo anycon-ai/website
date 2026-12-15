@@ -51,7 +51,7 @@ function illustrations(lang: Lang) {
       slug: 'a-twin-for-the-work-you-repeat',
       figures: [
         [
-          620,
+          780,
           `<section class="panel">
         <div class="row space"><h2>${f.task}</h2><button>${u.edit}</button></div>
         <div class="box">${f.note}</div>
@@ -74,7 +74,7 @@ function illustrations(lang: Lang) {
           `<section class="panel scope">
         <h2>${u.scope}</h2>
         <div class="muted">${u.projects}</div>
-        <div class="row"><span class="check on">✓</span>api<span class="check"></span>web<span class="check"></span>infra</div>
+        <div class="row"><span class="check on">✓</span>parser<span class="check"></span>web<span class="check"></span>infra</div>
         <div class="cut"></div>
         ${u.maxSessions}<div class="box">2</div>
         <div style="margin-top:28px">${u.dailyDispatches}</div><div class="box">5</div>
@@ -91,7 +91,7 @@ function illustrations(lang: Lang) {
         <div class="row"><span class="dot"></span>09:00<span class="muted">${u.tick} · ${u.done}</span>
         <small style="margin-left:auto">${u.processed.replace('{{count}}', '2')} · ${u.runJudges.replace('{{count}}', '2')}　⌄</small></div>
         <small>${u.agentWritten}</small>
-        <div class="box"><a>${f.task}</a><em>${u.wait}</em><span>${f.reason}</span></div>
+        <div class="box"><a>${f.fixtureTask}</a><em>${u.wait}</em><span>${f.reason}</span></div>
       </section>`,
         ],
       ],
