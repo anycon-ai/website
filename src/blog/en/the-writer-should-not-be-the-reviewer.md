@@ -53,7 +53,7 @@ Here’s a useful way to pick a reviewer for your own repo. Take a bug you alrea
 
 A particularly valuable suggestion is one you’d want to keep in the suite even after a rewrite. In this case you could run the interrupted write test against every future version of the cache, regardless of which locking primitive the builder picked.
 
-The agent holding the pen can even live on another machine.
+The agent holding the pen can even live on [another machine](/blog/two-machines-one-crew/).
 
 Next time you start a flow, switch Reviewer to another provider’s agent and choose a different model from the one doing the build. Give it the acceptance criterion that worries you most.
 

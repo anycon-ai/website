@@ -24,7 +24,7 @@ That interruption was worth it. The one where you told an agent to send review c
 
 **Let it run.** For recurring work, [Twin](/blog/a-twin-for-the-work-you-repeat/) can decide when to start an agent session. For a bigger change you can start a [flow](/blog/one-plans-one-builds-one-reviews/) on a to-do. One role plans the work, another builds it, another reviews it. Review notes can go straight back to the builder. You can spend that time checking which releases still need the old flag.
 
-**Make the call.** Inbox brings you permission requests and work that’s ready for review. Open the diff. Check the command the release script is about to run. If it still has to work with an older binary, send that requirement back to the agent.
+**Make the call.** [Inbox](/blog/a-days-decisions-in-one-elevator-ride/) brings you permission requests and work that’s ready for review. Open the diff. Check the command the release script is about to run. If it still has to work with an older binary, send that requirement back to the agent.
 
 ## Which messages actually needed you?
 
