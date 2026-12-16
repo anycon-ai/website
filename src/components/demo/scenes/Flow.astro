@@ -1,0 +1,122 @@
+---
+import { dicts, type Lang } from '../../../i18n'
+import { Timeline, flag, from, until, win } from '../timeline'
+import App from '../ui/App.astro'
+import Cursor from '../ui/Cursor.astro'
+import Sidebar from '../ui/Sidebar.astro'
+import Icon from '../ui/Icon.astro'
+
+interface Props { lang: Lang; id: string; tab: string; hidden: boolean }
+const { lang, id, tab, hidden } = Astro.props
+const d = dicts[lang].demo
+const w = d.work
+const steps = w.flows_builtin_steps
+const tl = new Timeline()
+tl.wait(1.5)
+const confirmed = tl.click('confirm')
+tl.wait(.6)
+tl.click('start')
+const start = tl.t
+const gate = tl.wait(1.5)
+tl.wait(3)
+tl.click('approve')
+const approved = tl.t
+// 第一次审查成功返回 changes，上一轮的意见交给下一轮实现。
+const executions = [
+  [steps.build, 1, 1, ''],
+  [steps.review, 1, 1, 'changes · ' + w.notes],
+  [steps.build, 1, 2, w.fix],
+  [steps.review, 1, 2, 'pass'],
+  [steps.build, 2, 1, ''],
+  [steps.review, 2, 1, 'pass'],
+  [steps.wrap, 0, 0, w.flows_builtin_verdict_achieved],
+] as const
+const times = executions.map((_,i) => tl.wait(i === 0 ? 0 : i === 2 ? 2.3 : 1.1))
+const done = tl.wait(1.2)
+const format = (label: string, n: number) => label.replace('{{number}}', String(n))
+const usage = (n: number) => w.flows_dispatches.replace('{{used}}',String(n)).replace('{{limit}}','74')
+---
+
+<section id={id} role="tabpanel" aria-labelledby={tab} tabindex="0" class="demo-canvas" data-scene data-canvas hidden={hidden} {...tl.scene(5)}>
+  <div class="h-full" aria-hidden="true">
+    <App>
+      <Sidebar slot="sidebar" lang={lang} inbox={win([gate,approved])} />
+      <div class="work-bar"><Icon name="list-checks" />{d.ui.todos}<Icon name="chevron-right" />{w.goal}</div>
+      <div class="flex flex-1 items-center justify-center bg-black/40 px-4" {...until(start)}>
+        <div class="w-full max-w-lg rounded-xl border border-border-strong bg-surface p-4 text-sm shadow-card">
+          <h3 class="text-base font-semibold">{w.dispatch_title}</h3>
+
+          {w.flows_choose}
+          <div class="my-1 flex justify-between rounded-md border border-border-strong p-2">{w.flows_builtin_name}<Icon name="chevron-down" /></div>
+          <p class="text-xs text-fg-muted">{w.flows_worstCase_other.replace('{{count}}','74')}</p>
+          {Object.values(w.flows_builtin_roles).map(role => (
+            <fieldset class="mt-1 rounded-md border border-border px-2 pb-1 text-xs">
+              <legend class="px-1 font-medium">{role}</legend>
+              <div class="grid grid-cols-2 gap-2">
+                {[[role===w.flows_builtin_roles.reviewer?'Codex':'Claude Code',w.agent],[w.modelDefault,w.model]].map(([value,label]) => (
+                  <div><span class="text-fg-muted">{label}</span><span class="flex items-center justify-between rounded border border-border-strong p-1">{value}<Icon name="chevron-down" /></span></div>
+                ))}
+              </div>
+              {role===w.flows_builtin_roles.reviewer ? (
+                <p class="mt-1" data-target="confirm">
+                  <span {...until(confirmed)}>□ </span><span class="text-accent-text" {...from(confirmed)}>☑ </span>
+                  {w.confirmPush.replace('{{role}}',role).replace('{{agent}}','Codex')}
+                </p>
+              ) : <p class="text-fg-muted">{w.dispatch_noPush}</p>}
+            </fieldset>
+          ))}
+          <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+            <div>{w.flows_maxDispatches}<p class="rounded border border-border p-1">74</p></div>
+            <div>{w.flows_deadlineOptional}<p class="rounded border border-border p-1">—</p></div>
+          </div>
+          <div class="mt-2 flex items-center justify-end gap-4">{w.common_cancel}<span class="work-button" data-target="start" {...flag('disabled',0,confirmed)}>{w.flows_start}</span></div>
+        </div>
+      </div>
+      <div class="mx-auto w-full max-w-2xl p-4 text-sm" {...from(start)}>
+        <div class="flex justify-between font-semibold">{w.flows_runs}<span class="text-success" {...from(done)}>{w.todos_activity_review}</span></div>
+        <div class="work-box">
+          <div class="flex flex-wrap justify-between gap-1 font-semibold">
+            {w.flows_builtin_name}
+            <span class="text-accent-text" {...win([start,gate],[approved,done])}>{w.flows_runStatus_running}</span>
+            <span class="text-warning" {...win([gate,approved])}>{w.flows_runStatus_waiting}</span>
+            <span class="text-success" {...from(done)}>{w.flows_runStatus_done}</span>
+          </div>
+          <div class="my-2 text-xs text-fg-muted">
+            {[start,...times].map((at,i) => <span {...win([at,times[i]])}>{usage(i+1)}</span>)}
+          </div>
+          <div {...until(gate)}>{steps.plan} · {w.flows_builtin_roles.planner} · {d.ui.running}</div>
+          <div {...win([gate,approved])}>
+            <p class="text-fg-muted">{w.flows_builtin_gateNote}</p>
+            {w.plan.map((item,i) => (
+              <div class="my-2 rounded-lg border border-border p-2 text-xs">
+                <div class="mb-1 flex justify-between font-medium">{format(w.flows_draftItem,i+1)}<span class="text-fg-muted">{w.flows_removeDraft}</span></div>
+                {Object.values(w.flows_builtin_fields).map((field,j) => (
+                  <div class="mt-1 grid grid-cols-[32%_1fr] items-center">{field}<span class="rounded border border-border-strong bg-bg px-2 py-1">{item[j]}</span></div>
+                ))}
+              </div>
+            ))}
+            <div class="mt-3 flex flex-wrap items-center gap-3"><span class="work-button" data-target="approve">{w.flows_approveGate}</span>{w.flows_stopGate}</div>
+          </div>
+          <div class="space-y-2 border-l border-border pl-3" {...from(approved)}>
+            <p>{steps.plan} · {steps.approve} <span class="text-success">{w.flows_execStatus_ok}</span></p>
+            <p>{steps.each} · {steps.work}</p>
+            {executions.map(([label,item,round,report],i) => (
+              <div class:list={[item && 'ml-2 border-l border-border pl-2']} {...from(times[i])}>
+                <div class="flex flex-wrap items-baseline gap-x-2">
+                  {item > 0 && <span class="text-xs text-fg-muted">{format(w.flows_mapItem,item)} · {format(w.flows_loopRound,round)}</span>}
+                  {label}
+                  <span class="text-accent-text" {...win([times[i],times[i+1] ?? done])}>{d.ui.running}</span>
+                  <span class="text-xs text-success" {...from(times[i+1] ?? done)}>{w.flows_execStatus_ok}</span>
+                </div>
+                {report && <p class:list={['text-xs', i===1?'text-warning':'text-fg-muted']} {...from(times[i+1] ?? done)}>{w.flows_report} · {report}</p>}
+              </div>
+            ))}
+          </div>
+          <p class="mt-4 text-fg-muted" {...win([start,gate],[approved,done])}>{w.flows_pause}　{w.flows_cancelRun}</p>
+        </div>
+      </div>
+    </App>
+    <Cursor />
+  </div>
+  <p class="sr-only">{d.summaries.flow}</p>
+</section>

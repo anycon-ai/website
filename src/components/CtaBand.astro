@@ -6,9 +6,11 @@ import { dicts, links, pagePath, type Lang } from '../i18n'
 
 interface Props {
   lang: Lang
+  twin?: boolean
 }
 const { lang } = Astro.props
 const t = dicts[lang]
+const copy = Astro.props.twin ? t.cta : t.agentCta
 const home = pagePath(lang, 'home')
 ---
 
@@ -16,8 +18,8 @@ const home = pagePath(lang, 'home')
   <div class="stage-backdrop" aria-hidden="true"></div>
   <div class="mx-auto max-w-5xl px-5 py-20 text-center md:py-24">
     <img src="/logo.svg" alt="" width="44" height="44" class="mx-auto mb-6 drop-shadow-[0_0_18px_rgb(66_107_255/0.6)]" />
-    <h2 class="stage-title mx-auto max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{t.cta.heading}</h2>
-    <p class="mx-auto mt-4 max-w-xl leading-relaxed text-(--s-muted)">{t.cta.body}</p>
+    <h2 class="stage-title mx-auto max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{copy.heading}</h2>
+    <p class="mx-auto mt-4 max-w-xl leading-relaxed text-(--s-muted)">{copy.body}</p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
       <a href={`${home}#public-hub`} class="cta-primary rounded-md px-5 py-2.5 font-medium text-white">{t.hero.primary}</a>
       <a href={`${home}#quickstart`} class="rounded-md border border-white/20 px-5 py-2.5 font-medium text-(--s-fg) hover:bg-white/5">{t.hero.secondary}</a>

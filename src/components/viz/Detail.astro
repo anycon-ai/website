@@ -1,0 +1,61 @@
+---
+import { dicts, type Lang } from '../../i18n'
+import Folders from './features/Folders.astro'
+import Icon from './Icon.astro'
+interface Props { lang: Lang; index: number }
+const { lang,index } = Astro.props
+const { demo: {work:w,ui}, why } = dicts[lang]
+---
+
+<div class="stage-screen" aria-hidden="true">
+  {index===6 ? <Folders lang={lang}/> : (
+    <div class="detail">
+      {index===3 && <div class="tile">
+        <div class="line"><Icon name="terminal" />bun test</div>
+        <div class="line mt-4"><span class="chip">{why.viz.deny}</span><span class="chip focus-chip">{why.viz.allow}</span></div>
+      </div>}
+      {index===4 && <div class="tile">
+        <p class="mb-3 text-(--s-lavender)">{ui.record}</p>
+        <p>{why.rule}</p>
+        <p class="mt-3 text-(--s-ok)">✓　{w.rules_status_active}</p>
+      </div>}
+      {index===5 && <div class="clock">
+        <div class="line justify-between"><span>23:00</span><Icon name="spark"/><span>07:00</span></div>
+        <div class="bars">{Array.from({length:32},(_,i) => <i style={`--i:${i};height:${20+(i*47)%70}%`}/>)}</div>
+        <div class="line justify-between"><span>Twin</span><span>{w.todos_activity_review}</span></div>
+      </div>}
+      {index===7 && <div class="tile phone">
+        <div class="line"><Icon name="phone"/>{ui.inbox}</div>
+        <div class="line mt-4 justify-between text-(--s-warn)">{w.inbox_sections_now}<span>1</span></div>
+        <div class="line mt-2 justify-between text-(--s-ok)">{w.inbox_sections_review}<span>2</span></div>
+      </div>}
+      {index===8 && <div class="line">
+        <span class="tile"><Icon name="laptop"/>Mac mini</span>
+        <span class="arrow">→</span>
+        <span class="tile"><Icon name="machine"/>Linux</span>
+      </div>}
+    </div>
+  )}
+</div>
+
+<style>
+  .stage-screen { container-type: inline-size; }
+  .detail { position: relative; display: grid; place-items: center; aspect-ratio: 16/9; font-size: 4.4cqw; font-weight: 500; }
+  .tile { padding: 5cqw; border-radius: 4cqw; background: #14182d; border: 1px solid var(--s-line-strong); box-shadow: 0 1rem 3rem #426bff24; }
+  .line { display: flex; align-items: center; gap: 3cqw; }
+  .line :global(svg) { width: 6cqw; color: var(--s-cyan); }
+  span.tile :global(svg) { margin: 0 auto 2cqw; width: 10cqw; }
+  .phone { width: 56cqw; border-radius: 7cqw; }
+  .chip { padding: 1.5cqw 4cqw; border: 1px solid var(--s-line-strong); border-radius: 2cqw; }
+  .focus-chip { background: var(--s-blue); }
+  .arrow { font-size: 8cqw; color: var(--s-cyan); }
+  .clock { width: 77%; }
+  .bars { height: 20cqw; margin: 2cqw 0; display: flex; gap: 1cqw; align-items: center; }
+  i { flex: 1; background: linear-gradient(var(--s-cyan),var(--s-indigo)); border-radius: 1cqw; }
+  @media (prefers-reduced-motion: no-preference) {
+    i { animation: beat 3s calc(.08s * var(--i)) ease-in-out infinite; }
+    .arrow, .focus-chip, .tile p:last-child, .phone div:last-child { animation: blink 4s ease-in-out infinite; }
+    @keyframes beat { 50% { transform: scaleY(.3); } }
+    @keyframes blink { 40% { filter: brightness(1.4) drop-shadow(0 0 6px #426bff); } }
+  }
+</style>

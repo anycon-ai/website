@@ -1,5 +1,5 @@
 ---
-// 演示里的左栏：节点切换、待处理、清单、按项目分组的会话、底部的 Twin 入口（只露个入口和状态，演示里不展开）。各场景通过 rows 改某几行的状态（新出现、选中、运行中、等审批）。
+// 演示里的左栏：节点切换、待处理、清单、按项目分组的会话、底部的 Twin 入口。各场景通过 rows 改某几行的状态（新出现、选中、运行中、等审批）。
 import { dicts, type Lang } from '../../../i18n'
 import type { Attrs } from '../timeline'
 import type { RowState } from './types'
@@ -13,8 +13,9 @@ interface Props {
   rows?: Partial<Record<Key, RowState>>
   // 待处理旁边的数量
   inbox?: Attrs
+  count?: number
 }
-const { lang, rows = {}, inbox } = Astro.props
+const { lang, rows = {}, inbox, count = 6 } = Astro.props
 const d = dicts[lang].demo
 
 const projects: { name: string; key: Key | null }[] = [
@@ -62,7 +63,7 @@ const rowOf = (key: Key | null): RowState | null => {
     <div class="sb-row">
       <Icon name="list-checks" class="size-4 text-fg-muted" />
       <span class="flex-1">{d.ui.todos}</span>
-      <span class="pill bg-bg-muted text-fg-muted">6</span>
+      <span class="pill bg-bg-muted text-fg-muted">{count}</span>
       <Icon name="plus" class="size-4 text-fg-subtle" />
     </div>
   </div>
@@ -106,7 +107,7 @@ const rowOf = (key: Key | null): RowState | null => {
       <Icon name="bot" class="size-4 text-fg-muted" />
       <span class="min-w-0 flex-1 leading-tight">
         <span class="block font-medium">{d.ui.twin}</span>
-        <span class="block truncate text-xs text-fg-subtle">{d.ui.twinStatus}</span>
+        <span class="block truncate text-xs text-fg-subtle"><slot name="status">{d.ui.twinStatus}</slot></span>
       </span>
     </div>
   </div>

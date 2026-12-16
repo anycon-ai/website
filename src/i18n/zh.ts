@@ -6,31 +6,140 @@ export const zh: Dict = {
   htmlLang: 'zh-CN',
   otherLang: { label: 'English' },
   meta: {
-    title: 'Anycon — coding agent 跑在你自己的机器上，从任何地方和它对话。',
-    description:
-      'Anycon 把跑 AI coding agent 的机器接到一个叫 hub 的小中继上，让你从浏览器、手机、终端或脚本驱动 Claude Code、Codex 和其他 coding agent。可以直接用 hub.anycon.ai 上的公共 hub，也可以自建。端到端加密、开源。',
+    title: 'Anycon — 给自己建一个分身：重复的活交给它，决定留给你',
+    description: '把清单交给 Twin，让流程串起你机器上的 coding agent，在手机上批准请求、验收改动。开源，可自建，端到端加密。',
+  },
+  blog: {
+    label: '博客', title: 'Anycon 博客', latest: '近期文章', empty: '还没有发布文章。', minutes: ' 分钟读完', previous: '上一篇', next: '下一篇',
+    description: '从清单到验收，看看你和 coding agent 可以怎样分工。',
+  },
+  cta: {
+    heading: '今晚就交给它一项。', body: '在跑 agent 的机器上装好 anycon，记下那件你每周都在重复的事，交给 Twin。明天早上来验收。',
   },
   nav: { docs: '文档', github: 'GitHub', publicHub: '公共 hub', security: '安全', install: '安装' },
   hero: {
-    title: 'coding agent 跑在你自己的机器上。',
-    titleAccent: '从任何地方和它对话。',
-    lead:
-      'Anycon 把跑 AI agent 的那台机器（家里的 Mac mini、工作站、服务器）接到一个叫 hub 的小中继上，然后你可以从浏览器、手机、终端或脚本驱动这些 agent。机器主动出站连 hub：不需要公网 IP，不需要 VPN，不需要端口转发。',
+    title: '给自己建一个分身。',
+    titleAccent: '重复的活交给它，决定留给你。',
+    lead: 'Anycon 跑在你自己的机器上，用你已经登录的 Claude Code、Codex 和其他 coding agent。把清单交给 Twin，它判断每一项该怎么办，开会话去做；大一点的活交给流程，让几个 agent 接力。等你的只有两件事：批准和验收，手机上就能做。',
     primary: '试用公共 hub',
     secondary: '自建',
     tertiary: '在 GitHub 上查看',
-    status: 'v0.4 · Apache-2.0 · 支持 Claude Code、Codex、Antigravity 和 ACP agent',
+    status: 'v0.6 · Apache-2.0 · 支持 Claude Code、Codex、Antigravity 和 ACP agent',
     whatsNew: '更新了什么',
   },
   demo: {
     label: 'Anycon 用起来是什么样',
-    tabs: { sessions: '会话', approvals: '审批', changes: '改动', cli: '命令行' },
+    tabs: { twin: 'Twin', flow: '流程', approvals: '审批', changes: '改动', cli: '命令行' },
     summaries: {
-      sessions:
-        '在 Web UI 里让 mac-mini 上的 agent 给一个 API 加限流。会话在自己的 git worktree 里开始，agent 读代码、改了四个文件、跑完测试，再回来汇报。',
+      twin: 'Twin 查看清单，派出一个会话，问你一个问题，另一项先等着。会话在自己的 worktree 里完成后，改动进入待验收。',
+      flow: '你开始流程并批准计划。第一条经过两轮实现和审查，流程结束后等你验收。',
       approvals: 'agent 请求执行一条命令。请求同时出现在浏览器里和手机的通知里。你在手机上点了允许，两边的会话接着往下走。',
       changes: '「改动」视图列出这个会话相对 main 改了什么，每个文件都能展开看 diff。点「让 agent 提交」会给 agent 发一条提交请求，分支随后领先 main 一个提交。',
       cli: '在另一台电脑的终端里，用 anycon 命令行在 data-pipeline 项目里开一个会话，工具调用和回答实时打印出来。',
+    },
+    work: {
+      usage: "今天派发 0 / 10 次 · 判断 0 次",
+      confirmPush: "我知道 {{agent}} 担任「{{role}}」时可以推送和开 PR。",
+      agent: "Agent",
+      model: "模型",
+      modelDefault: "agent 默认",
+
+      "todos_groups_open": "还没开始",
+      "todos_pickOne": "选一项看详情。",
+      "todos_activity_review": "待验收",
+      "inbox_sections_now": "现在",
+      "inbox_sections_review": "待验收",
+      "twin_runs": "运行记录",
+      "twin_action_dispatch": "派发",
+      "twin_action_ask_user": "问你",
+      "twin_action_wait": "等待",
+      "twin_trigger_tick": "定时查看",
+      "twin_result_done": "已完成",
+      "twin_questionTitle": "Twin 有个问题",
+      "twin_agentWritten": "Agent 写的",
+      "twin_answer": "回答",
+      "twin_summary": "处理中 {{working}} 项 · 等你 {{waiting}} 项",
+      "twin_pauseAll": "一起暂停",
+      "twin_on": "开着",
+      "rules_always_label": "以后都这样",
+      "rules_title": "规则",
+      "rules_status_active": "已生效",
+      "todos_repeat_rule_weekdays": "工作日 {{at}}",
+      "flows_title": "流程",
+      "dispatch_title": "让 agent 处理这一项",
+      "dispatch_noPush": "不 push、不开 PR",
+      "flows_choose": "用哪个流程",
+      "flows_start": "开始流程",
+      "flows_worstCase_other": "这个流程最多派发 {{count}} 次。",
+      "flows_maxDispatches": "派发上限",
+      "flows_deadlineOptional": "截止时间（可选）",
+      "flows_builtin_name": "规划、实现、审查",
+      "flows_builtin_roles": {
+        "planner": "规划",
+        "coder": "实现",
+        "reviewer": "审查"
+      },
+      "flows_builtin_steps": {
+        "plan": "规划",
+        "approve": "批准计划",
+        "each": "逐项执行获批条目",
+        "work": "实现与审查",
+        "build": "实现",
+        "review": "审查",
+        "wrap": "整体审查"
+      },
+      "flows_builtin_fields": {
+        "title": "标题",
+        "what": "做什么",
+        "done_when": "怎么算做完"
+      },
+      "flows_builtin_gateNote": "确认这些条目后，流程会继续。",
+      "flows_builtin_verdict_achieved": "目标已达成",
+      "flows_approveGate": "批准并继续",
+      "flows_stopGate": "停止流程",
+      "flows_removeDraft": "移除此项",
+      "flows_draftItem": "第 {{number}} 项",
+      "flows_runs": "流程运行",
+      "flows_runStatus_done": "已结束",
+      "flows_runStatus_running": "运行中",
+      "flows_runStatus_waiting": "等你答复",
+      "flows_execStatus_ok": "成功",
+      "flows_loopRound": "第 {{number}} 轮",
+      "flows_mapItem": "第 {{number}} 项",
+      "flows_report": "结论和输出",
+      "flows_dispatches": "已派发 {{used}} / {{limit}} 次",
+      "flows_pause": "暂停运行",
+      "flows_cancelRun": "取消运行",
+      "common_cancel": "取消",
+      "tasks": [
+        "更新 SDK",
+        "清理旧分支"
+      ],
+      "question": "SDK 要升级到哪个版本？",
+      "options": [
+        "v2",
+        "v3"
+      ],
+      "reasons": [
+        "The rate limit and endpoint are specified.",
+        "The target version is missing.",
+        "Wait for the release freeze to end."
+      ],
+      "goal": "给订单导出加上 CSV",
+      "plan": [
+        [
+          "CSV encoder",
+          "Quote fields",
+          "Commas round-trip"
+        ],
+        [
+          "Export route",
+          "Wire up GET",
+          "Returns CSV"
+        ]
+      ],
+      "notes": "Escape embedded quotes.",
+      "fix": "Doubled embedded quotes and added a test."
     },
     ui: {
       inbox: '待处理',
@@ -42,10 +151,7 @@ export const zh: Dict = {
       idle: '空闲',
       needsApproval: '等待审批',
       online: '在线',
-      newSession: '新会话',
-      heading: '想在 api-gateway 里做什么？',
       placeholder: '给 agent 发消息…',
-      placeholderProject: '想让 agent 在 api-gateway 里做什么？',
       more: '更多',
       notify: '完成后提醒',
       thought: '思考了 2 秒',
@@ -202,28 +308,25 @@ export const zh: Dict = {
     },
   },
   why: {
-    heading: '为什么用 Anycon',
-    lead:
-      '厂商的云端 agent 跑在厂商的沙箱里：代码克隆进容器，依赖重装，内网服务够不到。Anycon 让 agent 留在你自己的机器上，本地数据库、GPU、凭据、装好的工具都在，外面只是一条线。',
+    overview: '为什么要这样分工',
+    read: '读这一篇',
+    setup: '设置 Twin',
+    rule: '先写失败的测试',
+    steps: [
+      {"title": "交出去", "body": "把每周都要做的事记进清单，设好重复时间。"},
+      {"title": "它去做", "body": "Twin 挑出能开工的项，派会话去做。"},
+      {"title": "你来定", "body": "在手机上答复请求，看过改动再决定收不收。"},
+    ],
     items: [
-      { title: '自建优先', body: 'hub 就是一个容器加一个 SQLite 文件，没有外部依赖。' },
-      {
-        title: 'hub 只看到元数据',
-        body: '会话历史在你的机器上。客户端和 daemon 之间是 Noise 端到端加密，hub 只转发密文、只看到元数据。',
-      },
-      {
-        title: 'agent 无关',
-        body: 'Claude Code、Codex 和 Antigravity CLI 走原生 adapter；OpenCode、Goose、Cursor、GitHub Copilot 等说 Agent Client Protocol 的 agent 走 ACP adapter。其它 agent 通过 adapter 接口接入。',
-      },
-      {
-        title: '文件夹即项目',
-        body: 'workspace 目录下每个文件夹就是一个项目。在任何客户端都能新建、克隆，或者关联机器上已有的目录。',
-      },
-      {
-        title: '真正的编码工作流',
-        body: '每个会话可以有自己的 git worktree 和分支。看 diff、同步 base、审批权限请求、让 agent 提交和开 PR。',
-      },
-      { title: '协议优先', body: 'Web UI、CLI、SDK 走同一套公开协议。' },
+      {"label": "分身", "title": "每个工作日早上九点，有人替你把活派出去了。", "body": "等你打开清单，昨晚失败的测试可能已经修好了。给 Twin 配好做判断的模型，把检查测试的周期项交给它。"},
+      {"label": "流程", "title": "一个规划，一个动手，一个挑毛病。", "body": "你在清单项上开始「规划、实现、审查」，看过计划再放行。每一条没审过就带着意见再改，最多三轮。"},
+      {"label": "各司其职", "title": "写代码的和审代码的，不该是同一个模型。", "body": "让 Claude Code 写，让 Codex 找漏掉的边界情况。流程里的每个角色都可以单独选 agent、模型和思考等级。"},
+      {"label": "敢放手", "title": "它什么都能替你做，除了点「允许」。", "body": "权限请求等你答复。Twin 派出的会话不 push、不开 PR，改动留在分支上等你验收。"},
+      {"label": "越用越像你", "title": "你上次说「不」的理由，它记下了。", "body": "「先写失败的测试」只要说一次。答复时点「记成规则」，改好保存，之后派出的会话就会带上它。"},
+      {"label": "你的订阅", "title": "你睡着的八小时，订阅也在睡。", "body": "今晚让 Twin 把依赖升级派给你已经登录的 agent。每天最多派几次，由你设。"},
+      {"label": "你的机器", "title": "agent 应该待在代码待的地方。", "body": "复现一个数据库错误，直接用本机的库和工具。agent 就在你的项目目录里动手。"},
+      {"label": "口袋里的决策台", "title": "一天的决定，一趟电梯就清完了。", "body": "打开手机浏览器里的「待处理」，先答复卡住会话的请求，再看等你验收的改动。"},
+      {"label": "一支队伍", "title": "家里的 Mac mini 写代码，公司的 Linux 跑测试。", "body": "把流程里的检查步骤放到另一台机器上。那台机器用自己定义的命令，测试这一步的代码。"},
     ],
     viz: {
       container: '1 个容器',
@@ -241,15 +344,6 @@ export const zh: Dict = {
       protocol: '同一套协议',
       clients: ['Web UI', 'CLI', 'SDK'],
     },
-  },
-  tradeoffs: {
-    heading: '代价也说清楚',
-    items: [
-      '没有隔离。agent 以你的用户身份跑在你的机器上，workspace 边界靠 agent 自己的权限审批，不是 OS 级沙箱。',
-      '机器要常开，联网、备份都是你的事。',
-      '模型 API 照样看得到上下文。你机器上的 Claude Code 依然把提示发给它的模型提供方，Anycon 不改变这一点。',
-    ],
-    notInScope: '不做：终端和远程 shell、编辑器、经 hub 明文反代 dev server（预览走自己的端到端加密隧道）、issue 跟踪、团队协作。',
   },
   tryPublic: {
     heading: '在公共 hub 上试用',
@@ -308,7 +402,7 @@ anycon pair               # 打印 16 位配对码和配对链接`,
     ],
     docsLink: '自建 hub 指南',
   },
-  cta: {
+  agentCta: {
     heading: '离开工位，agent 照样干活。',
     body: '在跑 agent 的机器上装好 daemon，配对你的手机，下一个权限请求在哪都能答复。',
   },
@@ -548,20 +642,22 @@ anycon agents    # 列出 daemon 找到的 agent`,
       items: [
         {
           title: '一句话',
-          paragraphs: ['Anycon 让 coding agent 在你离开电脑后继续干活：它们跑在你自己的机器上，你用手机浏览器看进展、点批准、派新活，手机上什么都不用装。'],
+          paragraphs: [
+            'Anycon 让你用自己机器上的 coding agent 建一个分身，把重复的活交给它，批准和验收留给你。',
+          ],
         },
         {
           title: '一段话',
           paragraphs: [
-            'Anycon 让 coding agent 一直跑在你自己的机器上。跑 agent 的机器主动出站连一个叫 hub 的小中继，你用手机浏览器打开一个网页，就能看进展、点批准、派新活。手机上不用装任何东西，也不需要公网 IP、VPN 或端口转发。',
+            'Anycon 跑在你自己的机器上，用你已经登录的 Claude Code、Codex 和其他 coding agent。把清单交给 Twin，它判断每一项该怎么办，开会话去做；大一点的活交给流程，让几个 agent 接力。等你的只有两件事：批准和验收，手机上就能做。',
           ],
         },
         {
           title: '三段话',
           paragraphs: [
-            'agent 做到一半停下来，问你能不能运行一条命令，而你不在电脑前，Anycon 就是为这一刻做的。agent（Claude Code 和 Codex 原生接入，其他经 ACP 接入）仍然跑在你自己的机器上，在你真实的代码目录里工作，本地的工具和凭据都在。Anycon 运行的是你已经登录的 agent CLI，不转卖 token。代码以 Apache-2.0 发布。',
-            '跑 agent 的那台机器（家里的 Mac mini、工作站、服务器）运行 Anycon 的 daemon，主动出站连一个叫 hub 的小中继。你在任何现代浏览器里打开 Web UI，用一个短码配对，然后就能看会话、批准或拒绝权限请求、回复，或者开始新的工作。CLI 和 TypeScript SDK 能在终端和脚本里做同样的事。hub 是一个 Docker 镜像加一个 SQLite 文件，可以自己跑一个，也可以先用 hub.anycon.ai 上的公共 hub。客户端和 daemon 之间是 Noise 端到端加密，hub 只转发密文、只看到元数据。Web UI 的代码由 hub 下发，所以用 Web UI 就是信任那个 hub 的运营者。',
-            '没有隔离：agent 以你的用户身份跑在你的机器上，workspace 边界靠 agent 自己的权限审批，不是 OS 级沙箱。机器要常开，联网、备份都是你的事。模型 API 照样看得到上下文：你机器上的 Claude Code 依然把提示发给它的模型提供方，Anycon 不改变这一点。Anycon 不做终端和远程 shell、编辑器、issue 跟踪、团队协作。',
+            '每周都要检查依赖更新，可以只记一次。Anycon 的 Twin 到点查看清单，在你选定的项目里派会话去做，拿不准的事就问你。',
+            '大一点的改动，你可以从清单项开始一个流程。一个 agent 先拆出计划，你确认后再逐条实现和审查。审查意见会带到下一轮。',
+            'Anycon 运行你机器上已经登录的 Claude Code、Codex 等 coding agent。Twin 不能批准权限请求，它派出的会话不 push、不开 PR。你用手机浏览器就能答复请求、验收改动。Anycon 以 Apache-2.0 发布，hub 可以自建。',
           ],
         },
       ],
@@ -571,8 +667,9 @@ anycon agents    # 列出 daemon 找到的 agent`,
       items: [
         {
           term: '是什么',
-          desc: ['一个软件：在手机或电脑的网页、终端或脚本里，驱动跑在你自己机器上的 coding agent。'],
+          desc: ['Anycon 让你用自己机器上的 coding agent 建一个分身，把重复的活交给它，批准和验收留给你。'],
         },
+        { term: '版本系列', desc: ['v0.6'] },
         { term: '许可证', desc: ['Apache-2.0'] },
         {
           term: '目前的形态',

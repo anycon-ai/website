@@ -668,3 +668,48 @@
     transition: none !important;
   }
 }
+
+/* 清单、待处理和流程里的表单 */
+.demo .work-bar {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  height: 52px;
+  padding-inline: 1rem;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: .9375rem;
+}
+.demo .work-label {
+  font-size: .8125rem;
+  color: var(--fg-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.demo .work-box {
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  padding: .875rem;
+  border-radius: .75rem;
+  margin-block: .625rem;
+  font-size: .875rem;
+}
+.demo .work-button {
+  display: inline-block;
+  padding: .45rem .85rem;
+  border-radius: .55rem;
+  color: var(--accent-fg);
+  background: var(--accent);
+}
+@container demo (width >= 640px) {
+  .demo .inbox-split { display: grid; grid-template-columns: 45% 1fr; }
+}
+@media (max-width: 520px) {
+  .demo-tab { padding-inline: .5rem; font-size: .8125rem; }
+  .demo-progress { inset-inline: .5rem; }
+}
+.demo .work-box.selected {
+  background: var(--accent-subtle);
+  border-color: var(--accent);
+}
+.demo .work-button[data-disabled] { opacity: .45; }
