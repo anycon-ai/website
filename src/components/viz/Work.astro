@@ -1,8 +1,8 @@
 ---
 // 三张大图共用同一套颜色和节拍，分别画派发、审查回路、角色分配。
 import { dicts, type Lang } from '../../i18n'
-interface Props { lang: Lang; index: number }
-const { lang, index } = Astro.props
+interface Props { lang: Lang; kind: 'twin' | 'flow' | 'roles' }
+const { lang, kind } = Astro.props
 const w = dicts[lang].demo.work
 const steps = w.flows_builtin_steps
 const labels = [w.twin_action_dispatch, w.twin_action_ask_user, w.twin_action_wait]
@@ -12,7 +12,7 @@ const agents = ['Claude Code', 'Claude Code', 'Codex']
 
 <div class="stage-screen" aria-hidden="true">
   <svg viewBox="0 0 420 270">
-    {index === 0 ? (
+    {kind === 'twin' ? (
       <>
         <circle cx="103" cy="135" r="77" class="orbit" />
         <circle cx="103" cy="135" r="63" class="orbit" />
@@ -29,7 +29,7 @@ const agents = ['Claude Code', 'Claude Code', 'Codex']
           </g>
         ))}
       </>
-    ) : index === 1 ? (
+    ) : kind === 'flow' ? (
       <>
         <path class="trace" d="M88 119H338" pathLength="100" />
         <path class="trace loop" d="M344 146V175Q344 195 324 195H230Q210 195 210 175V146" pathLength="100" />

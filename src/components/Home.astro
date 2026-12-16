@@ -6,6 +6,7 @@ import Steps from './Steps.astro'
 import Security from './Security.astro'
 import CtaBand from './CtaBand.astro'
 import '../styles/stage.css'
+import Remote from './viz/Remote.astro'
 import Work from './viz/Work.astro'
 import Detail from './viz/Detail.astro'
 import PostList from './PostList.astro'
@@ -17,8 +18,12 @@ const t = dicts[lang]
 const articles = new Map((await posts(lang)).filter(p => !p.data.draft).map(p => [p.slug,p.href]))
 // 中文标题按短句换行。
 const phrases = (title: string) => lang === 'zh' ? title.split(/(?<=[，。])/u) : [title]
+// 把导语末尾的短语留在同一行。
+const lead = lang === 'zh' ? t.hero.lead.split(/(?<=，)(?=[^，]+$)/u) : [t.hero.lead]
 const overview = articles.get('stop-operating-your-agents')
+const highlights = ['remote', 'twin', 'flow', 'roles'] as const
 const slugs = [
+  'remote-development-without-a-vpn',
   'a-twin-for-the-work-you-repeat', 'one-plans-one-builds-one-reviews', 'the-writer-should-not-be-the-reviewer',
   'everything-except-allow', 'it-remembers-why-you-said-no', 'your-subscription-sleeps-eight-hours',
   'agents-belong-where-the-code-lives', 'a-days-decisions-in-one-elevator-ride', 'two-machines-one-crew',
@@ -35,12 +40,15 @@ const items = t.why.items.map((item,i) => ({...item, href: articles.get(slugs[i]
     {t.hero.title}
     <span class="mx-auto mt-3 block text-accent-text">{phrases(t.hero.titleAccent).map(part => <span class="phrase">{part}</span>)}</span>
   </h1>
-  <p class="mx-auto mt-6 max-w-3xl leading-relaxed text-pretty text-fg-muted sm:text-lg">{t.hero.lead}</p>
+  <p class="mx-auto mt-6 max-w-3xl leading-relaxed text-pretty text-fg-muted sm:text-lg">{lead.map((part, i) => <span class:list={[i > 0 && "whitespace-nowrap"]}>{part}</span>)}</p>
   <div class="actions mt-7 flex flex-wrap items-center gap-3 text-sm sm:justify-center sm:text-base">
     <a href="#public-hub" class="rounded-md bg-accent px-5 py-2.5 font-medium text-accent-fg hover:bg-accent-hover">{t.hero.primary}</a>
     <a href="#quickstart" class="rounded-md border border-border-strong px-5 py-2.5 font-medium hover:bg-bg-subtle">{t.hero.secondary}</a>
     <a href={links.repo} class="rounded-md py-2.5 sm:px-5 font-medium text-fg-muted hover:bg-bg-subtle hover:text-fg">{t.hero.tertiary}</a>
   </div>
+  <ul class="tags mt-5 flex flex-wrap items-center gap-y-2 text-xs font-medium text-fg-muted sm:justify-center sm:text-sm">
+    {t.hero.tags.map(tag => <li class="whitespace-nowrap">{tag}</li>)}
+  </ul>
   {overview && <a href={overview} class="mt-5 inline-block text-sm text-accent-text hover:underline">{t.why.overview} →</a>}
 </section>
 
@@ -63,25 +71,28 @@ const items = t.why.items.map((item,i) => ({...item, href: articles.get(slugs[i]
 </section>
 
 <div class="mx-auto max-w-5xl space-y-16 px-5 py-16 md:space-y-24 md:py-24">
-  {items.slice(0,3).map((item,index) => (
-    <section class="grid items-center gap-6 md:grid-cols-2 md:gap-14">
-      <div class:list={[index===1 && 'md:order-last']}>
-        <p class="mb-3 text-sm font-semibold text-accent-text">{item.label}</p>
-        <h2 class="text-3xl leading-tight font-semibold tracking-tight text-balance lg:text-4xl">{phrases(item.title).map(part => <span class="phrase">{part}</span>)}</h2>
-        <p class="mt-4 leading-relaxed text-pretty text-fg-muted">{item.body}</p>
-        <div class="mt-4 flex flex-wrap gap-5 text-sm text-accent-text">
-          {item.href && <a href={item.href} class="hover:underline">{t.why.read} →</a>}
-          {index===0 && <a href={pagePath(lang,'docs/twin')} class="hover:underline">{t.why.setup} →</a>}
-          {index===2 && <a href={pagePath(lang,'agents')} class="hover:underline">{t.agents.allAgents} →</a>}
+  {highlights.map((kind,index) => {
+    const item = items[index]
+    return (
+      <section class="grid items-center gap-6 md:grid-cols-2 md:gap-14">
+        <div class:list={[index % 2 === 1 && 'md:order-last']}>
+          <p class="mb-3 text-sm font-semibold text-accent-text">{item.label}</p>
+          <h2 class="text-3xl leading-tight font-semibold tracking-tight text-balance lg:text-4xl">{phrases(item.title).map(part => <span class="phrase">{part}</span>)}</h2>
+          <p class="mt-4 leading-relaxed text-pretty text-fg-muted">{item.body}</p>
+          <div class="mt-4 flex flex-wrap gap-5 text-sm text-accent-text">
+            {item.href && <a href={item.href} class="hover:underline">{t.why.read} →</a>}
+            {kind==='twin' && <a href={pagePath(lang,'docs/twin')} class="hover:underline">{t.why.setup} →</a>}
+            {kind==='roles' && <a href={pagePath(lang,'agents')} class="hover:underline">{t.agents.allAgents} →</a>}
+          </div>
         </div>
-      </div>
-      <Work lang={lang} index={index}/>
-    </section>
-  ))}
+        {kind === 'remote' ? <Remote lang={lang} /> : <Work lang={lang} kind={kind} />}
+      </section>
+    )
+  })}
   <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-    {items.slice(3).map((item,i) => (
+    {items.slice(highlights.length).map((item,i) => (
       <section>
-        <Detail lang={lang} index={i+3}/>
+        <Detail lang={lang} index={i}/>
         <p class="mt-5 mb-2 text-sm font-medium text-accent-text">{item.label}</p>
         <h2 class="text-xl leading-snug font-semibold tracking-tight text-balance">{phrases(item.title).map(part => <span class="phrase">{part}</span>)}</h2>
         <p class="mt-3 leading-relaxed text-pretty text-fg-muted">{item.body}</p>
@@ -126,7 +137,18 @@ const items = t.why.items.map((item,i) => ({...item, href: articles.get(slugs[i]
 
 <style>
   :global(html[lang=zh-CN]) .phrase { display: inline-block; }
+  .tags { column-gap: clamp(.5rem, 2.2vw, 1.25rem); }
+  .tags li { display: flex; align-items: center; gap: .35em; }
+  .tags li::before {
+    content: '';
+    width: .72em;
+    height: .42em;
+    border: solid var(--accent-text);
+    border-width: 0 0 1.7px 1.7px;
+    transform: translateY(-.08em) rotate(-45deg);
+  }
   @media (max-width: 639px) {
+    .tags:lang(en) { column-gap: .55rem; letter-spacing: -.018em; }
     .actions a { padding-inline: .65rem; }
     .actions a:last-child { padding-inline: 0; }
     .actions { column-gap: .65rem; }

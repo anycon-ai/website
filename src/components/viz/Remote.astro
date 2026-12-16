@@ -1,0 +1,68 @@
+---
+// 三个端点各自向 hub 建立连接，箭头从不指向开发机。
+import { dicts, type Lang } from '../../i18n'
+import Icon from './Icon.astro'
+
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const t = dicts[lang]
+const paths = [
+  { line: 'M91 104H161', arrow: 'M154 99l7 5-7 5' },
+  { line: 'M322 54H304C274 54 283 86 254 86', arrow: 'M261 81l-7 5 7 5' },
+  { line: 'M322 154H304C274 154 283 122 254 122', arrow: 'M261 117l-7 5 7 5' },
+]
+---
+
+<div class="stage-screen remote" aria-hidden="true">
+  <svg viewBox="0 0 420 270">
+    <circle class="halo" cx="208" cy="104" r="57" />
+    {paths.map(({ line, arrow }, i) => (
+      <g class:list={['wire', i > 0 && 'client']} style={`--delay:${i * .8}s`}>
+        <path d={line} opacity=".55" />
+        <path class="pulse" d={line} pathLength="100" />
+        <path d={arrow} />
+      </g>
+    ))}
+    <rect class="device" x="25" y="71" width="66" height="66" rx="16" />
+    <g transform="translate(38 84)"><Icon name="machine" size={40} /></g>
+    <text x="58" y="157">{t.figures.machine}</text>
+    <text x="124" y="88" class="out">{t.security.viz.dialsOut}</text>
+
+    <circle class="hub" cx="208" cy="104" r="41" />
+    <text x="208" y="104" class="hub-label">hub</text>
+    {(['phone', 'laptop'] as const).map((name, i) => (
+      <g transform={`translate(322 ${22 + i * 100})`} class="client">
+        <rect class="device" width="66" height="64" rx="16" />
+        <g transform="translate(15 14)"><Icon name={name} size={36} /></g>
+      </g>
+    ))}
+    <path d="M27 204H393" stroke="var(--s-line-strong)" />
+  </svg>
+  <div class="omitted">
+    {t.why.network.map((label, i) => <span style={`--delay:${i * .28}s`}>{label}</span>)}
+  </div>
+</div>
+
+<style>
+  .remote { container-type: inline-size; color: var(--s-cyan); }
+  .remote > svg { width: 100%; position: relative; display: block; }
+  text { fill: var(--s-fg); font-size: 15px; text-anchor: middle; dominant-baseline: central; }
+  .out { fill: var(--s-cyan); font-size: 14px; }
+  .wire { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .client { color: var(--s-lavender); }
+  .device { fill: #131932; stroke: #4d5b93; }
+  .halo { fill: #426bff10; stroke: #426bff75; stroke-dasharray: 2 5; }
+  .hub { stroke: #798fff; fill: #1d2d72; filter: drop-shadow(0 0 16px #426bff80); }
+  .hub-label { font-size: 21px; font-weight: 600; }
+  .omitted { position: absolute; inset: 76% 0 0; display: flex; align-items: center; justify-content: space-evenly; color: var(--s-muted); font: 500 3.7cqw var(--font-sans); }
+  .omitted span { position: relative; }
+  .omitted span::after { content: ''; position: absolute; inset: 50% -5% auto; height: 1.5px; background: var(--s-bad); rotate: -4deg; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse { stroke-dasharray: 14 104; filter: drop-shadow(0 0 4px currentColor); animation: send 3s ease-in-out var(--delay) infinite backwards; }
+    .hub { animation: receive 3s ease-in-out infinite; }
+    .omitted span::after { animation: strike 6s var(--delay) infinite backwards; }
+    @keyframes send { 0% { stroke-dashoffset: 15; } 48%, 100% { stroke-dashoffset: -101; } }
+    @keyframes receive { 43%, 72% { fill: #3149b3; } }
+    @keyframes strike { 0%, 40% { scale: 0 1; } 49%, 96% { scale: 1 1; } 100% { scale: 0 1; } }
+  }
+</style>

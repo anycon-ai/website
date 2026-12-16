@@ -55,4 +55,4 @@ docker run -d --name anycon-hub -p 127.0.0.1:8900:8900 -v anycon-data:/data -e A
 
 把两台机器接到[同一个 hub](/zh/docs/spaces/)，配好对，从那个只在一边报错的项目开始。
 
-再翻回[总纲](/zh/blog/stop-operating-your-agents/)，想想现在这支队伍里，哪件事还得你亲自来定。
+[下一篇](/zh/blog/remote-development-without-a-vpn/)，你坐在高铁上，两台机器都不在手边，照样能从克隆仓库做到开 PR，不用 VPN。

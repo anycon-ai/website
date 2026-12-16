@@ -59,4 +59,4 @@ docker run -d --name anycon-hub -p 127.0.0.1:8900:8900 -v anycon-data:/data -e A
 
 Connect both machines to [the same hub](/docs/spaces/), pair them and pick the project that only breaks on one of them.
 
-Then go back to [the opening essay](/blog/stop-operating-your-agents/). With that crew available, which decisions still need you?
+[Next up](/blog/remote-development-without-a-vpn/), leave both machines behind and go from clone to pull request on the train, without a VPN.

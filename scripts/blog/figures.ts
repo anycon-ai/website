@@ -17,6 +17,7 @@ const paths = {
   clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
   computer: 'M2 4h20v13H2zM12 17v4M8 21h8M6 8l2 2-2 2M11 12h4',
   machines: 'M8 2h8v6H8zM2 16h8v6H2zM14 16h8v6h-8zM6 16v-4h12v4M12 8v4',
+  globe: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3Q4 12 12 21Q20 12 12 3',
   copy: 'M9 8h12v14H9zM15 5V2H3v14h3',
 }
 function icon(name: keyof typeof paths) {
@@ -27,6 +28,7 @@ function illustrations(lang: Lang) {
   const t = dicts[lang]
   const f = t.figures
   const u = f.ui
+  const form = f.projectForm
   const time = new Date(2026, 11, 21, 9).toLocaleString(lang, {
     dateStyle: 'medium',
     timeStyle: 'short',
@@ -35,9 +37,11 @@ function illustrations(lang: Lang) {
   const steps = (['list', 'code', 'ok'] as const).map(
     (name, i) => `<section class="panel tile">${circle(name)}${t.why.steps[i].title}</section>`,
   )
-  const topics = (['twin', 'lock', 'flow', 'role', 'book', 'mobile', 'clock', 'computer', 'machines'] as const).map(
+  const topics = (
+    ['twin', 'lock', 'flow', 'role', 'book', 'mobile', 'clock', 'computer', 'machines', 'globe'] as const
+  ).map(
     (name, i) => `
-    <section class="panel topic"><div class="row space">${icon(name)}<small>0${i + 1}</small></div>${f.topics[i]}</section>`,
+    <section class="panel topic">${icon(name)}${f.topics[i]}<small>${String(i + 1).padStart(2, '0')}</small></section>`,
   )
   const events = (['copy', 'twin', 'code', 'ok'] as const).map(
     (name, i) => `<section class="event">${circle(name)}${f.timeline[i]}</section>`,
@@ -86,7 +90,7 @@ function illustrations(lang: Lang) {
       slug: 'stop-operating-your-agents',
       figures: [
         [540, `<div class="flow">${steps.join('<span class="arrow"></span>')}</div>`],
-        [780, `<div class="grid">${topics.join('')}</div>`],
+        [958, `<div class="grid">${topics.join('')}</div>`],
       ],
     },
     {
@@ -280,6 +284,35 @@ ${select(`<span class="row">Claude Code · Mac mini ${icon('copy')}</span>`)}
         ],
       ],
     },
+    {
+      slug: 'remote-development-without-a-vpn',
+      figures: [
+        [
+          716,
+          `<div class="row endpoints outbound">
+            <section class="panel">${icon('computer')}${f.machine}</section>
+            <div class="dial"><small>${t.security.viz.dialsOut}</small><span class="arrow"></span></div>
+            <section class="panel">${icon('machines')}hub</section>
+            <div class="dial"><span class="arrow"></span></div>
+            <section class="panel">${icon('mobile')}${f.phone}</section>
+          </div>
+          <div class="row unnecessary">${t.why.network.map((label) => `<span>${label}</span>`).join('')}</div>`,
+        ],
+        portable(
+          936,
+          `<section class="panel portable project-form">
+            <div class="row space"><h2>${form.newTitle}</h2><span class="muted">×</span></div>
+            <div class="modes"><span>${form.modeEmpty}</span><b>${form.modeClone}</b><span>${form.modeExisting}</span></div>
+            <div class="group">${form.cloneUrl}</div>
+            <div class="box">https://github.com/org/repo.git</div>
+            <small>${form.cloneHint}</small>
+            <div class="group">${form.nameOptional}</div>
+            <div class="box muted">my-app</div>
+            <button class="primary">${form.clone}</button>
+          </section>`,
+        ),
+      ],
+    },
   ] as const
 }
 
@@ -353,7 +386,8 @@ try {
         </div>`,
       )
       // 中文在短句边界换行，避免把人称和动词拆开。
-      const headline = lang === 'zh' ? title.replace('，', '，\n').replace(' agent ', '\nagent ') : title
+      const headline =
+        lang === 'zh' ? title.replace(title.length > 20 ? /，/g : /，/, '，\n').replace(' agent ', '\nagent ') : title
       await page.evaluate((headline) => {
         document.querySelector('h1')!.textContent = headline
       }, headline)

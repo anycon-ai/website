@@ -5,7 +5,7 @@ export const en = {
   otherLang: { label: '简体中文' },
   meta: {
     title: 'Anycon — Build yourself a twin for the repetitive dev work',
-    description: 'Twin and flows put your coding agents to work on your own machine while you approve requests and review changes from your phone. Open source, self-hostable and end-to-end encrypted.',
+    description: 'Your machine dials out to the hub. No VPN or public IP needed. Review work from Twin and flows on your phone. Open source, self-hostable and end-to-end encrypted.'
   },
   figures: {
     "approval": "Approval",
@@ -64,10 +64,21 @@ export const en = {
       "Mobile review",
       "Subscriptions",
       "Local tools",
-      "Machines"
+      "Machines",
+      "Remote development"
     ],
     "fixtureTask": "Fix the parser tests",
     "reason": "A session is still checking the failures against the old fixtures. Wait for its report.",
+    projectForm: {
+      newTitle: 'New project',
+      modeEmpty: 'Empty project',
+      modeClone: 'Clone from Git',
+      modeExisting: 'Existing folder',
+      cloneUrl: 'Repository URL',
+      cloneHint: 'https://, ssh:// or git@host:path',
+      nameOptional: 'Name (optional)',
+      clone: 'Clone',
+    },
     "ui": {
       "project": "Project",
       "due": "Due",
@@ -105,9 +116,10 @@ export const en = {
   },
   nav: { docs: 'Docs', github: 'GitHub', publicHub: 'Public hub', security: 'Security', install: 'Install' },
   hero: {
+    tags: ['No VPN', 'No public IP', 'Nothing to install on your phone'],
     title: 'Build yourself a twin.',
     titleAccent: 'It takes the repetitive work. You keep the decisions.',
-    lead: 'Anycon runs on your own machine and drives the coding agents you are already signed in to: Claude Code, Codex and more. Hand your to-do list to Twin: it decides what each item needs and starts a session to do it. Give bigger jobs to a flow, where several agents take turns. What is left for you is to approve and to review, and both fit on your phone.',
+    lead: 'Anycon runs on your own machine and drives the coding agents you are already signed in to: Claude Code, Codex and more. Hand your to-do list to Twin: it decides what each item needs and starts a session to do it. Give bigger jobs to a flow, where several agents take turns. What is left for you is to approve and to review, and both fit on your phone. The machine dials out on its own: no VPN, no public IP.',
     primary: 'Try the public hub',
     secondary: 'Self-host',
     tertiary: 'View on GitHub',
@@ -411,6 +423,7 @@ export const en = {
     },
   },
   why: {
+    network: ['VPN', 'Public IP', 'Port forwarding'],
     overview: 'Why split the work this way',
     read: 'Read the post',
     setup: 'Set up Twin',
@@ -421,6 +434,7 @@ export const en = {
       {"title": "You decide", "body": "Approve a command or send a change back from your phone."},
     ],
     items: [
+      {"label": "Remote development", "title": "The project lives on that machine. You can be anywhere. No VPN.", "body": "Clone a repo in your browser, ask an agent to make the change, then review the diff and have it open a PR. It all happens on one page, without a trip back to your desk or any network setup."},
       {"label": "Twin", "title": "Every weekday at nine, someone has already handed out your work.", "body": "By the time you open your laptop, a fix for last night’s failing test could be waiting for review. Choose a model for Twin and give it a recurring to-do to check the test run."},
       {"label": "Flows", "title": "One plans, one builds, one picks it apart.", "body": "Start “Plan, build, review” on a to-do and sign off on the plan. Each item gets up to three rounds, with review notes going back to the builder."},
       {"label": "Roles", "title": "The model that wrote it shouldn't be the one that reviews it.", "body": "Let Claude Code write the patch and Codex look for the edge case it missed. Pick the agent, model and thinking level for each role."},
@@ -816,13 +830,13 @@ anycon agents    # lists the agents the daemon found`,
         {
           title: 'One paragraph',
           paragraphs: [
-            'Anycon runs on your own machine and drives the coding agents you are already signed in to: Claude Code, Codex and more. Hand your to-do list to Twin: it decides what each item needs and starts a session to do it. Give bigger jobs to a flow, where several agents take turns. What is left for you is to approve and to review, and both fit on your phone.',
+            'Anycon runs on your own machine and drives the coding agents you are already signed in to: Claude Code, Codex and more. Hand your to-do list to Twin: it decides what each item needs and starts a session to do it. Give bigger jobs to a flow, where several agents take turns. What is left for you is to approve and to review, and both fit on your phone. The machine dials out on its own: no VPN, no public IP.',
           ],
         },
         {
           title: 'Three paragraphs',
           paragraphs: [
-            'A weekly dependency check starts with a single to-do. Twin looks at the list, starts a session in a project you’ve chosen or asks you for the missing detail.',
+            'Your development machine dials out to the hub, so you can work from a phone browser without a VPN or a public IP. A weekly dependency check starts with a single to-do. Twin looks at the list, starts a session in a project you’ve chosen or asks you for the missing detail.',
             'For a larger change, start a flow from a to-do. One agent breaks down the work. Once you approve the plan, a builder and a reviewer take turns on each item, with feedback going into the next round.',
             'Anycon runs Claude Code, Codex and other agents on the machine where you’re already signed in. Twin cannot approve permission requests and its sessions run without pushing or opening pull requests. You can approve commands and review the result from a phone browser. Anycon is Apache-2.0 licensed and the hub can be self-hosted.',
           ],

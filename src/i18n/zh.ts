@@ -7,7 +7,7 @@ export const zh: Dict = {
   otherLang: { label: 'English' },
   meta: {
     title: 'Anycon — 给自己建一个分身：重复的活交给它，决定留给你',
-    description: '把清单交给 Twin，让流程串起你机器上的 coding agent，在手机上批准请求、验收改动。开源，可自建，端到端加密。',
+    description: '开发机主动连到 hub，不用 VPN，不用公网 IP。用手机让 agent 改代码，把重复的活交给 Twin 和流程，自己批准和验收。开源，可自建，端到端加密。'
   },
   figures: {
     "approval": "审批",
@@ -66,10 +66,21 @@ export const zh: Dict = {
       "手机验收",
       "订阅",
       "本机",
-      "多台机器"
+      "多台机器",
+      "远程开发"
     ],
     "fixtureTask": "修复解析器测试",
     "reason": "上一轮还在用旧样例排查失败的测试，等会话交回结果。",
+    projectForm: {
+      newTitle: '新建项目',
+      modeEmpty: '空项目',
+      modeClone: '从 Git 克隆',
+      modeExisting: '已有目录',
+      cloneUrl: '仓库地址',
+      cloneHint: 'https://、ssh:// 或 git@host:path',
+      nameOptional: '名称（可选）',
+      clone: '克隆',
+    },
     "ui": {
       "project": "项目",
       "due": "期望时间",
@@ -107,9 +118,10 @@ export const zh: Dict = {
   },
   nav: { docs: '文档', github: 'GitHub', publicHub: '公共 hub', security: '安全', install: '安装' },
   hero: {
+    tags: ['不用 VPN', '不用公网 IP', '手机上不用装 app'],
     title: '给自己建一个分身。',
     titleAccent: '重复的活交给它，决定留给你。',
-    lead: 'Anycon 跑在你自己的机器上，用你已经登录的 Claude Code、Codex 和其他 coding agent。把清单交给 Twin，它判断每一项该怎么办，开会话去做；大一点的活交给流程，让几个 agent 接力。等你的只有两件事：批准和验收，手机上就能做。',
+    lead: 'Anycon 跑在你自己的机器上，用你已经登录的 Claude Code、Codex 和其他 coding agent。把清单交给 Twin，它判断每一项该怎么办，开会话去做；大一点的活交给流程，让几个 agent 接力。等你的只有两件事：批准和验收，手机上就能做。那台机器自己连出来，不用 VPN，不用公网 IP。',
     primary: '试用公共 hub',
     secondary: '自建',
     tertiary: '在 GitHub 上查看',
@@ -397,6 +409,7 @@ export const zh: Dict = {
     },
   },
   why: {
+    network: ['VPN', '公网 IP', '端口转发'],
     overview: '为什么要这样分工',
     read: '读这一篇',
     setup: '设置 Twin',
@@ -407,6 +420,7 @@ export const zh: Dict = {
       {"title": "你来定", "body": "在手机上答复请求，看过改动再决定收不收。"},
     ],
     items: [
+      {"label": "远程开发", "title": "项目在那台机器上，你在任何地方。不用 VPN。", "body": "在手机浏览器里克隆仓库，让 agent 改代码。看完改动，让它提交、开 PR，全程用这一个网页，不用回到机器前，也不用配网络。"},
       {"label": "分身", "title": "每个工作日早上九点，有人替你把活派出去了。", "body": "等你打开清单，昨晚失败的测试可能已经修好了。给 Twin 配好做判断的模型，把检查测试的周期项交给它。"},
       {"label": "流程", "title": "一个规划，一个动手，一个挑毛病。", "body": "你在清单项上开始「规划、实现、审查」，看过计划再放行。每一条没审过就带着意见再改，最多三轮。"},
       {"label": "各司其职", "title": "写代码的和审代码的，不该是同一个模型。", "body": "让 Claude Code 写，让 Codex 找漏掉的边界情况。流程里的每个角色都可以单独选 agent、模型和思考等级。"},
@@ -738,13 +752,13 @@ anycon agents    # 列出 daemon 找到的 agent`,
         {
           title: '一段话',
           paragraphs: [
-            'Anycon 跑在你自己的机器上，用你已经登录的 Claude Code、Codex 和其他 coding agent。把清单交给 Twin，它判断每一项该怎么办，开会话去做；大一点的活交给流程，让几个 agent 接力。等你的只有两件事：批准和验收，手机上就能做。',
+            'Anycon 跑在你自己的机器上，用你已经登录的 Claude Code、Codex 和其他 coding agent。把清单交给 Twin，它判断每一项该怎么办，开会话去做；大一点的活交给流程，让几个 agent 接力。等你的只有两件事：批准和验收，手机上就能做。那台机器自己连出来，不用 VPN，不用公网 IP。',
           ],
         },
         {
           title: '三段话',
           paragraphs: [
-            '每周都要检查依赖更新，可以只记一次。Anycon 的 Twin 到点查看清单，在你选定的项目里派会话去做，拿不准的事就问你。',
+            '开发机主动出站连到 hub，不用 VPN，也不用公网 IP。你在手机浏览器里就能给它派活。每周都要检查依赖更新，可以只记一次。Anycon 的 Twin 到点查看清单，在你选定的项目里派会话去做，拿不准的事就问你。',
             '大一点的改动，你可以从清单项开始一个流程。一个 agent 先拆出计划，你确认后再逐条实现和审查。审查意见会带到下一轮。',
             'Anycon 运行你机器上已经登录的 Claude Code、Codex 等 coding agent。Twin 不能批准权限请求，它派出的会话不 push、不开 PR。你用手机浏览器就能答复请求、验收改动。Anycon 以 Apache-2.0 发布，hub 可以自建。',
           ],

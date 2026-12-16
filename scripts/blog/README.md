@@ -70,6 +70,12 @@ Low angle close-up of the corner of a wooden desk in a dark room. A small dark s
 Two distant workstations in separate pools of blue light in a vast dark space, seen from high above at a diagonal. At lower center-right a minimal wooden desk with a tiny low silver square desktop computer with rounded corners beside a monitor, at upper far right a second distant desk with a tall dark tower workstation and a second monitor. A single bright curved thread of cyan light bridges the wide dark gap between computers. Screens are empty soft gradients. No people.
 ```
 
+### remote-development-without-a-vpn
+
+```text
+A night train passenger in the right foreground seen from behind and slightly to the side, an adult in dark silhouette by a rounded train window, head inclined toward the small glow of a phone in one hand, fingers hidden behind the phone. Outside, beyond a deep gulf of night, a distant apartment building with just one brightly lit window containing a small desktop computer and glowing blank monitor on a desk. A single hair-thin arc of luminous cyan light runs from this distant computer to the passenger’s phone across the night. The soft edge of the seat and the window frame convey the train interior. All important shapes including the lit window are on the right half. Contemplative and minimal, no facial detail.
+```
+
 把选中的 16:9 原图导出到 `public/blog/<slug>/cover.webp`，例如 `cwebp -q 89 -resize 1600 900 cover.png -o cover.webp`。每张成品小于 200,000 字节，封面由两种语言共用。
 
 ## 正文图和分享图

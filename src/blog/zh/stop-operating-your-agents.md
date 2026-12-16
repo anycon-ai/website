@@ -48,8 +48,8 @@ coverAlt: 你背对画面站着，面前几张亮着的工作台各自运转
 
 接下来这些文章，你可以从最舍不得交出去的那一件读起。担心分支被推走，先看[谁能点允许](/zh/blog/everything-except-allow/)。担心写代码的漏了东西，先看[谁来审](/zh/blog/the-writer-should-not-be-the-reviewer/)。
 
-![后续九篇目录卡片，涵盖分身、权限、流程、角色、规则、手机验收、订阅、本机和多台机器](/blog/stop-operating-your-agents/fig-2-zh.webp)
-*接下来的九篇，每篇讲一件你可以交出去的事。*
+![后续十篇目录卡片，涵盖分身、权限、流程、角色、规则、手机验收、订阅、本机、多台机器和不用 VPN 的远程开发](/blog/stop-operating-your-agents/fig-2-zh.webp)
+*接下来的十篇，从第一次派活到在外面完成一次改动。*
 
 想一件你这周做了三遍的事，把每次开头都会敲的那句话写下来。
 
