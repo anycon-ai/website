@@ -61,4 +61,4 @@ Keep that distinction in mind and try a dry run on the work you’ve given [Twin
 anycon twin dry-run
 ```
 
-Next up, how to get a look at the plan before anyone starts writing code.
+[Next up](/blog/one-plans-one-builds-one-reviews/), how to get a look at the plan before anyone starts writing code.

@@ -162,7 +162,7 @@ svg {
   padding: 60px 0 48px;
 }
 .tile::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -194,7 +194,7 @@ svg {
   position: relative;
 }
 .arrow::after {
-  content: '';
+  content: "";
   position: absolute;
   right: 0;
   top: -8px;
@@ -235,7 +235,7 @@ svg {
   font-size: 37px;
 }
 .event::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 50%;
   width: 100%;
@@ -298,4 +298,103 @@ h1.long:lang(zh) {
   font-size: 42px;
   line-height: 1.33;
   width: 458px;
+}
+
+.outline .box {
+  margin-top: 18px;
+}
+.outline .gate {
+  border: 2px dashed #a59afe;
+  color: #c8bcff;
+  background: #242044;
+}
+.outline .box .box {
+  background: #161b32;
+  border-left: 5px solid #8777ff;
+}
+.pair .box {
+  flex: 1;
+}
+.progress {
+  font-size: 31px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  padding: 17px;
+  border-top: 1px solid #343957;
+}
+.progress:first-of-type {
+  margin-top: 15px;
+}
+.progress span {
+  color: #70e6c3;
+  text-align: right;
+}
+.current {
+  background: #1c2854;
+  border-radius: 12px;
+}
+.current span {
+  color: #8ad8ff;
+}
+.role {
+  display: grid;
+  grid-template-columns: 245px 1fr 1fr;
+  gap: 18px 28px;
+  align-items: center;
+  border-top: 1px solid #414765;
+  margin-top: 28px;
+  padding-top: 14px;
+}
+.role > small {
+  grid-column: 2/-1;
+}
+.role .box {
+  margin-top: 5px;
+  font-size: 31px;
+}
+.routes {
+  display: grid;
+  gap: 30px;
+  font-size: 42px;
+}
+.routes .panel {
+  width: 490px;
+  padding: 35px 48px;
+}
+.routes .row:nth-child(2) {
+  color: #72deff;
+}
+.routes .row:nth-child(3) {
+  color: #c6bfff;
+}
+.sub {
+  margin-top: 36px;
+}
+.sub small {
+  margin-right: auto;
+}
+.sub a {
+  margin-left: auto;
+  font-size: 30px;
+}
+.sub svg,
+.routes svg {
+  width: 46px;
+  height: 46px;
+}
+.danger {
+  color: #ff929d;
+  border-color: #b45f74;
+}
+.tabs {
+  margin-top: 36px;
+  gap: 52px;
+  color: #a8acc9;
+  border-bottom: 2px solid #353953;
+}
+.tabs > * {
+  padding: 14px 8px;
+}
+.tabs em {
+  border-bottom: 5px solid #827dff;
 }

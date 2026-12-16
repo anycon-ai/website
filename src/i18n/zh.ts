@@ -10,6 +10,14 @@ export const zh: Dict = {
     description: '把清单交给 Twin，让流程串起你机器上的 coding agent，在手机上批准请求、验收改动。开源，可自建，端到端加密。',
   },
   figures: {
+    "loop": "循环，最多 3 轮",
+    "items": "最多 12 项",
+    "pending": "待确认（1）",
+    "active": "已生效（3）",
+    "confirm": "确认",
+    "editConfirm": "改一下再确认",
+    "reject": "否决",
+    "rule": "导出文件名里的日期，按下载时浏览器所在的时区算。",
     "task": "盘点旧分支",
     "note": "列出已经合进主分支的本地分支，排除发版分支。每个名字旁边写上最后一次提交的标题。只列出来，别删。",
     "timeline": [

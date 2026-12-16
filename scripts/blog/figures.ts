@@ -27,7 +27,10 @@ function illustrations(lang: Lang) {
   const t = dicts[lang]
   const f = t.figures
   const u = f.ui
-  const time = new Date(2026, 11, 21, 9).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' })
+  const time = new Date(2026, 11, 21, 9).toLocaleString(lang, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  })
   const circle = (name: keyof typeof paths) => `<div class="ring">${icon(name)}</div>`
   const steps = (['list', 'code', 'ok'] as const).map(
     (name, i) => `<section class="panel tile">${circle(name)}${t.why.steps[i].title}</section>`,
@@ -39,6 +42,31 @@ function illustrations(lang: Lang) {
   const events = (['copy', 'twin', 'code', 'ok'] as const).map(
     (name, i) => `<section class="event">${circle(name)}${f.timeline[i]}</section>`,
   )
+  const w = t.demo.work
+  const ui = t.demo.ui
+  const s = w.flows_builtin_steps
+  const roles = Object.values(w.flows_builtin_roles)
+  const agents = ['OpenCode', 'Claude Code', 'Codex']
+  const item = (i: number) => w.flows_mapItem.replace('{{number}}', String(i))
+  const round = (i: number) => w.flows_loopRound.replace('{{number}}', String(i))
+  const select = (value: string) => `<div class="box row space">${value}<small>⌄</small></div>`
+  const roleRows = roles
+    .map((role, i) => {
+      const agent = agents[i]!
+      const confirm = w.confirmPush.replace('{{agent}}', agent).replace('{{role}}', role)
+      return `<div class="role"><b>${role}</b><div><small>${w.agent}</small>${select(agent)}</div>
+      <div><small>${w.model}</small>${select(w.modelDefault)}</div>
+      <small>${i === 1 ? w.dispatch_noPush : '□ ' + confirm}</small></div>`
+    })
+    .join('')
+  const progress = (
+    step: string,
+    index: number,
+    attempt: number,
+    running = false,
+  ) => `<div class="row progress ${running ? 'current' : ''}">
+    <b>${step}</b><small>${item(index)}</small><small>${round(attempt)}</small>
+    <span>${running ? w.flows_runStatus_running : w.flows_execStatus_ok}</span></div>`
   return [
     {
       slug: 'stop-operating-your-agents',
@@ -96,6 +124,61 @@ function illustrations(lang: Lang) {
         ],
       ],
     },
+    {
+      slug: 'one-plans-one-builds-one-reviews',
+      figures: [
+        [
+          936,
+          `<section class="panel outline"><h2>${w.flows_builtin_name}</h2>
+      <div class="box">${s.plan}</div><div class="box gate">${s.approve}</div>
+      <div class="box"><div class="row space">${s.each}<small>${f.items}</small></div>
+      <div class="box"><div class="row space"><em>${s.work}</em><small>${f.loop}</small></div>
+      <div class="row pair"><div class="box">${s.build}</div><div class="box">${s.review}</div></div></div></div>
+      <div class="box">${s.wrap}</div></section>`,
+        ],
+        [
+          816,
+          `<section class="panel"><div class="row space"><h2>${w.flows_builtin_name}</h2><a>${w.flows_runStatus_running}</a></div>
+       <div class="row space sub"><small>${w.flows_dispatches.replace('{{used}}', '6').replace('{{limit}}', '74')}</small><button>${w.flows_pause}</button><button>${w.flows_cancelRun}</button></div>
+       <div class="box"><em>${s.work}</em>
+       ${progress(s.build, 1, 1)}${progress(s.review, 1, 1)}${progress(s.build, 2, 1)}${progress(s.review, 2, 1)}${progress(s.build, 2, 2, true)}
+       </div></section>`,
+        ],
+      ],
+    },
+    {
+      slug: 'the-writer-should-not-be-the-reviewer',
+      figures: [
+        [1000, `<section class="panel"><h2>${w.flows_builtin_name}</h2>${roleRows}</section>`],
+        [
+          712,
+          `<section class="routes">${roles
+            .map(
+              (role, i) => `<div class="row">
+        <div class="panel row">${icon((['list', 'code', 'ok'] as const)[i]!)}${role}</div><span class="arrow"></span>
+        <div class="panel">${agents[i]}</div></div>`,
+            )
+            .join('')}</section>`,
+        ],
+      ],
+    },
+    {
+      slug: 'it-remembers-why-you-said-no',
+      figures: [
+        [
+          550,
+          `<section class="panel"><h2>Edit　<code>src/export/date.ts</code></h2>
+       <div class="box"><small>⌄　${ui.details}</small></div>
+       <div class="row sub"><button class="primary">Allow</button><button class="danger">Deny</button>
+       <a class="row">${icon('book')}${ui.record}</a></div></section>`,
+        ],
+        [
+          670,
+          `<section class="panel"><h2>${w.rules_title}</h2><div class="row tabs"><em>${f.pending}</em><span>${f.active}</span></div>
+      <div class="box">${f.rule}<div class="row sub"><button class="primary">${f.confirm}</button><button>${f.editConfirm}</button><button>${f.reject}</button></div></div></section>`,
+        ],
+      ],
+    },
   ] as const
 }
 
@@ -140,11 +223,15 @@ async function save(page: Page, path: string) {
   throw Error(path)
 }
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+const selected = process.argv.slice(2)
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH,
+})
 try {
   const page = await browser.newPage()
   for (const lang of ['zh', 'en'] as const) {
     for (const { slug, figures } of illustrations(lang)) {
+      if (selected.length && !selected.includes(slug)) continue
       const dir = 'public/blog/' + slug
       for (const [index, [height, html]] of figures.entries()) {
         await render(page, lang, 1440, height, `<main>${html}</main>`)
