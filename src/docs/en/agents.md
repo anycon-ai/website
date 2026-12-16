@@ -155,3 +155,5 @@ You can also turn this off from any paired device under **Node settings → Limi
 The node keeps default choices for new sessions. Set them under **Node settings → Agents** in each agent's **Defaults for new sessions**, then press **Save as node default**. They apply to new sessions from all your devices.
 
 [Sessions and approvals](/docs/sessions/) shows how to pick these for a session and change them later. If an agent is missing or won't start, see [Troubleshooting](/docs/troubleshooting/#agents).
+
+If the agent is installed on another node, use [mirroring](/docs/mirror/) to make it available here.

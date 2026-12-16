@@ -3,8 +3,8 @@
 // 'index' 是 /docs 本身。这里列出的每个 slug 在 en 和 zh 下都必须有文件，构建时检查。
 export const docsNav = [
   { group: 'start', pages: ['index', 'how-it-works', 'install', 'agents'] },
-  { group: 'devices', pages: ['devices', 'notifications'] },
-  { group: 'work', pages: ['web-ui', 'projects', 'sessions', 'worktrees', 'preview', 'inbox-todos', 'twin', 'rules', 'spaces'] },
+  { group: 'devices', pages: ['devices', 'mirror', 'notifications'] },
+  { group: 'work', pages: ['web-ui', 'projects', 'sessions', 'worktrees', 'preview', 'inbox-todos', 'twin', 'flows', 'rules', 'spaces'] },
   { group: 'automation', pages: ['cli', 'sdk', 'mcp'] },
   { group: 'selfHost', pages: ['self-host', 'hub-accounts', 'hub-operations'] },
   { group: 'reference', pages: ['privacy', 'configuration', 'troubleshooting', 'faq'] },

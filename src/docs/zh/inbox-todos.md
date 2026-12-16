@@ -134,3 +134,4 @@ anycon todo done 3f2a
 - [会话与审批](/zh/docs/sessions/)：权限请求、计划和提问长什么样。
 - [Worktree 与改动](/zh/docs/worktrees/)：agent 干活用的分支之后怎么处理。
 - [通知](/zh/docs/notifications/)：「现在」段有新的事时提醒你。
+- [运行流程](/zh/docs/flows/)，让几个 agent 接力处理一项。
