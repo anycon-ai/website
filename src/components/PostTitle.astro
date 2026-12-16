@@ -1,0 +1,6 @@
+---
+// 中文标题优先在逗号后换行，单个短句超出可用宽度时仍可折行。
+interface Props { title: string }
+const { title } = Astro.props
+---
+{title.split(/(?<=，)/u).map(part => <span class:list={[title.includes('，') && 'inline-block']}>{part}</span>)}
