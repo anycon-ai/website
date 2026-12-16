@@ -667,3 +667,55 @@ h1.long:lang(zh) {
   padding-inline: 40px;
   font-size: 32px;
 }
+
+/* 教程中只保留示例要讲的那部分界面。 */
+main.guide {
+  height: auto;
+  padding: 58px;
+  gap: 22px;
+  font-size: 32px;
+}
+.guide .panel {
+  width: 900px;
+  display: grid;
+  gap: 23px;
+  padding: 40px;
+}
+.guide .box { margin: 0; padding: 14px 20px; }
+.guide .segments {
+  display: flex;
+  background: #090b18;
+  border-radius: 16px;
+  padding: 5px;
+  color: #c1c7e0;
+  font-size: 28px;
+}
+.guide .segments span { padding: 14px 20px; text-align: center; flex: 1 0 auto; }
+.guide .segments span:first-child:nth-last-child(2),
+.guide .segments span:nth-child(2):nth-last-child(2) {
+  color: white;
+  background: #35467a;
+  border-radius: 12px;
+}
+.guide small { display: block; }
+.guide small + .box { margin-top: 9px; }
+.guide hr { margin: 0; border: 0; border-top: 2px solid #3c425e; }
+.guide > .row { width: 800px; justify-content: space-around; }
+.guide .route { display: flex; align-items: center; width: 100%; gap: 16px; }
+.guide .route > :is(.tile,.panel) { flex: 1; min-width: 0; width: auto; text-align: center; }
+.guide .route .panel { text-align: left; padding: 30px; font-size: 29px; }
+.guide .tile {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  background: linear-gradient(145deg, #1b2345, #101328);
+  border: 2px solid #3f4c7d;
+  border-radius: 26px;
+  padding: 38px 10px;
+  font-size: 31px;
+}
+.guide .tile svg[viewBox="0 0 110 95"] { width: 145px; height: 125px; }
+.guide .loop { width: 100%; border: 2px dashed #6258f5; padding: 20px; border-radius: 26px; display: grid; gap: 14px; text-align: center; }
+.guide .down, .guide .loop > a { font-size: 46px; line-height: 1; }
+.og h1.guide { font-size: 43px; width: 490px; top: 55%; }
+.og h1.guide:lang(zh) { font-size: 44px; width: 525px; }

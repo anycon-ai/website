@@ -7,6 +7,8 @@ Anycon 让你的 coding agent 在你离开电脑后继续干活。agent 跑在�
 
 这一页带你从零走到第一个会话。下面用 [hub.anycon.ai](https://hub.anycon.ai) 上的公共 hub，这是试用 Anycon 最快的办法。想全部自己来的话，先读[自建 hub](/zh/docs/self-host/)，再回到第 2 步。
 
+跟着[完整教程](/zh/blog/anycon-from-zero/)在手机上修一个 bug，再让 Twin 每个工作日检查一次。
+
 ## 开始之前
 
 需要三样东西：

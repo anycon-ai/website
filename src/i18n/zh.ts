@@ -110,6 +110,7 @@ export const zh: Dict = {
     }
   },
   blog: {
+    guide: '教程',
     label: '博客', title: 'Anycon 博客', latest: '近期文章', empty: '还没有发布文章。', minutes: ' 分钟读完', previous: '上一篇', next: '下一篇',
     description: '从清单到验收，看看你和 coding agent 可以怎样分工。',
   },
@@ -449,6 +450,7 @@ export const zh: Dict = {
     },
   },
   tryPublic: {
+    tutorial: '读完整教程',
     heading: '在公共 hub 上试用',
     lead: '不用自己搭服务器：hub.anycon.ai 上的公共 hub 已经开放注册。你只需要在跑 agent 的机器上装 daemon。',
     steps: [

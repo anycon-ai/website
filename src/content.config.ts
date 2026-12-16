@@ -21,11 +21,12 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.preprocess(value => value instanceof Date ? value.toISOString().slice(0, 10) : value, z.iso.date()),
-    order: z.number().int(),
+    kind: z.enum(['series', 'guide']).default('series'),
+    order: z.number().int().optional(),
     cover: z.string(),
     coverAlt: z.string(),
     draft: z.boolean().optional(),
-  }),
+  }).refine(post => (post.kind === 'series') === (post.order !== undefined), 'Only series posts require an order'),
 })
 
 export const collections = { docs, blog }

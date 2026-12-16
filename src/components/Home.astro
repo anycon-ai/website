@@ -110,6 +110,7 @@ const items = t.why.items.map((item,i) => ({...item, href: articles.get(slugs[i]
     <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
       <a href={links.hub} class="rounded-md bg-accent px-5 py-2.5 font-medium text-accent-fg hover:bg-accent-hover">{t.tryPublic.open} →</a>
       <a href={pagePath(lang, 'docs')} class="rounded-md border border-border-strong px-5 py-2.5 font-medium hover:bg-bg-subtle">{t.tryPublic.guide}</a>
+      {articles.has('anycon-from-zero') && <a class="text-accent-text hover:underline" href={articles.get('anycon-from-zero')}>{t.tryPublic.tutorial} →</a>}
       <p class="max-w-2xl text-sm text-fg-subtle">
         {t.tryPublic.plan}<br />
         {t.tryPublic.agree[0]}<a href={pagePath(lang, 'terms')} class="text-accent-text hover:underline">{t.tryPublic.terms}</a>{t.tryPublic.agree[1]}<a

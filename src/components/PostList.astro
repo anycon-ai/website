@@ -7,7 +7,7 @@ interface Props { lang: Lang; latest?: boolean }
 const { lang, latest } = Astro.props
 const t = dicts[lang].blog
 const all = await posts(lang)
-const entries = latest ? all.filter(post => !post.data.draft).slice(0, 3) : all
+const entries = latest ? all.filter(post => !post.data.draft).slice(0, 3) : all.sort((a,b) => Number(b.data.kind === 'guide') - Number(a.data.kind === 'guide'))
 const home = pagePath(lang, 'blog')
 ---
 
@@ -23,6 +23,7 @@ const home = pagePath(lang, 'blog')
         <li>
           <a class="group block" href={href}>
             <img class="mb-4 aspect-video w-full rounded-xl object-cover" src={data.cover} alt={data.coverAlt} />
+            {data.kind === 'guide' && <span class="mr-3 rounded-md bg-bg-subtle px-2 py-1 text-sm font-medium text-accent-text">{t.guide}</span>}
             <time class="text-sm text-fg-subtle">{data.date}</time>
             <h2 class="mt-2 text-xl font-semibold tracking-tight text-balance group-hover:text-accent-text"><PostTitle title={data.title} /></h2>
             <p class="mt-2 leading-relaxed text-fg-muted">{data.description}</p>
