@@ -67,6 +67,20 @@ function illustrations(lang: Lang) {
   ) => `<div class="row progress ${running ? 'current' : ''}">
     <b>${step}</b><small>${item(index)}</small><small>${round(attempt)}</small>
     <span>${running ? w.flows_runStatus_running : w.flows_execStatus_ok}</span></div>`
+  const actions = (last: string, danger = false) => `<div class="row actions">
+    <button class="primary">${f.approve}</button><button>${f.redo}</button>
+    <button class="${danger ? 'danger' : ''}">${last}</button></div>`
+  const toReview = (task: string, summary: string, project: string) => `<div class="box todo">
+   <b>${task}</b><small>${project}</small><p>${summary}</p>
+   ${actions(f.openChanges)}</div>`
+  const day = Array.from(
+    { length: 24 },
+    (_, i) =>
+      `<i class="${[9, 10, 14, 15, 19].includes(i) ? 'person' : [0, 1, 6, 7, 12, 17, 22, 23].includes(i) ? 'auto' : ''}"></i>`,
+  ).join('')
+  // 手机局部画面用较窄的画幅，保证正文宽度下能看清操作。
+  const portable = (height: number, html: string) => [height, html, 1040] as const
+  const relay = `<div class="relay"><small>${f.cipher}</small><div></div>${icon('lock')}</div>`
   return [
     {
       slug: 'stop-operating-your-agents',
@@ -179,6 +193,93 @@ function illustrations(lang: Lang) {
         ],
       ],
     },
+    {
+      slug: 'a-days-decisions-in-one-elevator-ride',
+      figures: [
+        portable(
+          1150,
+          `<section class="panel portable">
+  <h2>${ui.inbox}</h2>
+  <div class="group">${w.inbox_sections_now}　1</div>
+  <div class="box selected">
+    <div class="row space"><b>Run command</b><em>${f.approval}</em></div>
+    <small>linux · upgrade</small>
+    <div class="box"><code>$ pytest -k test_upgrade</code><small>${ui.cwd} /work/upgrade/v1</small></div>
+    <div class="row actions"><button class="primary">Allow</button><button class="danger">Deny</button><a>${ui.record}</a></div>
+  </div>
+  <div class="group">${w.inbox_sections_review}　1</div>
+  ${toReview(f.picker, f.resultText, 'laptop · web')}
+  </section>`,
+        ),
+        portable(
+          990,
+          `<section class="panel portable">
+  <small>${ui.todos}　/　${f.reviewPage}</small><h2>${f.picker}</h2>
+  <div class="group">${f.result}</div><div class="box">${f.resultText}</div>
+  <div class="group">${f.fileChanged} <a>+1</a> <span class="red">−1</span></div>
+  <div class="box patch"><code>src/picker.ts</code>
+  <code>− "${f.before}"</code><code>+ "${f.after}"</code></div>
+  ${actions(f.drop, true)}
+</section>`,
+        ),
+      ],
+    },
+    {
+      slug: 'your-subscription-sleeps-eight-hours',
+      figures: [
+        [
+          572,
+          `<section class="panel day"><div class="row space"><span>☾</span><span>☀</span><span>☾</span></div><div class="track">${day}</div>
+<div class="row"><i class="person"></i>${f.atDesk}<i class="auto"></i>${f.twinTime}</div></section>`,
+        ],
+        [
+          896,
+          `<section class="panel morning"><h2>${w.inbox_sections_review}　2</h2>
+${toReview(f.repro, f.reproResult, 'mac-mini · api')}${toReview(f.compare, f.compareResult, 'mac-mini · cli')}</section>`,
+        ],
+      ],
+    },
+    {
+      slug: 'agents-belong-where-the-code-lives',
+      figures: [
+        [
+          628,
+          `<h2>${f.encrypted}</h2><div class="row endpoints">
+<section class="panel">${icon('computer')}${f.machine}</section>${relay}
+<section class="panel">${icon('machines')}hub</section>${relay}
+<section class="panel">${icon('mobile')}${f.phone}</section></div>`,
+        ],
+        portable(
+          1090,
+          `<section class="panel portable">
+<div class="row space"><b>${ui.preview}</b><small>mac-mini · storefront</small></div>
+<div class="row bar"><code>4173　⌄</code><code>/orders/184</code><span>↻</span></div>
+<div class="shop"><h2>${f.order} #184</h2><div class="shipping"><b>${f.address}</b><p>${f.addressText}</p>
+<div>https://example.com/pickup/north-entrance/building-3/locker-184</div>
+<button>${f.editAddress}</button></div></div></section>`,
+        ),
+      ],
+    },
+    {
+      slug: 'two-machines-one-crew',
+      figures: [
+        [
+          502,
+          `<section class="panel"><small>Linux · parser</small><div class="group">${w.agent}</div>
+${select(`<span class="row">Claude Code · Mac mini ${icon('copy')}</span>`)}
+<p class="muted">${f.location}</p></section>`,
+        ],
+        [
+          680,
+          `<section class="panel">
+<div class="row space"><h2>${w.flows_runs}</h2><a>${w.flows_runStatus_running}</a></div>
+<div class="box"><div class="row"><b>${f.check}</b><code>test</code><em>${f.onLinux}</em><span class="red">${f.failed}</span></div>
+<div class="group">${f.output}</div>
+<div class="box terminal"><code>parser.test.ts<br>ENOENT: no such file or directory,<br>open 'src/Parser.ts'</code></div>
+</div></section>`,
+        ],
+      ],
+    },
   ] as const
 }
 
@@ -233,8 +334,8 @@ try {
     for (const { slug, figures } of illustrations(lang)) {
       if (selected.length && !selected.includes(slug)) continue
       const dir = 'public/blog/' + slug
-      for (const [index, [height, html]] of figures.entries()) {
-        await render(page, lang, 1440, height, `<main>${html}</main>`)
+      for (const [index, [height, html, width = 1440]] of figures.entries()) {
+        await render(page, lang, width, height, `<main>${html}</main>`)
         await save(page, `${dir}/fig-${index + 1}-${lang}.webp`)
       }
       const cover = readFileSync(dir + '/cover.webp').toString('base64')

@@ -46,6 +46,30 @@ An overhead editorial closeup. Two large hands in two different ink colors poise
 An open clothbound notebook seen at a slight angle from above. Luminous lavender pages gently curl at the gutter. Along the outer margins only, overlapping clusters of tiny abstract dry brush dashes and smudges of blue ink in several different tones suggest notes made at different times. Absolutely no legible writing. A single slim blue pencil and a thin ribbon bookmark cast long shadows.
 ```
 
+### a-days-decisions-in-one-elevator-ride
+
+```text
+Close-up from the passenger’s point of view inside a quiet elevator. A single natural left hand coming up from the bottom right in a dark jacket sleeve holds a slim upright phone. The thumb rests along the left edge and the other fingers curl behind it. The completely blank pale blue screen casts bright light onto the fingertips. Behind, brushed metallic elevator doors meet at a vertical seam, a thin horizontal handrail. No buttons or indicators, no reflections of people.
+```
+
+### your-subscription-sleeps-eight-hours
+
+```text
+A desk late at night, seen from just behind an empty office chair with a gently curved back. A monitor still glowing, completely blank in pale blue, throws a rectangle of light onto a keyboard and a mug. The chair is pulled out slightly, no one there. Through a high window, just a few distant specks of blue light in the night.
+```
+
+### agents-belong-where-the-code-lives
+
+```text
+Low angle close-up of the corner of a wooden desk in a dark room. A small dark square desktop computer with rounded aluminum corners and one bright indicator light sits in the near foreground. A single delicate cyan filament of light rises in a long graceful arc from the computer to a much smaller upright mobile phone with an empty indigo screen on a far surface in the background to its right. No monitors, no hands, no icons.
+```
+
+### two-machines-one-crew
+
+```text
+Two distant workstations in separate pools of blue light in a vast dark space, seen from high above at a diagonal. At lower center-right a minimal wooden desk with a tiny low silver square desktop computer with rounded corners beside a monitor, at upper far right a second distant desk with a tall dark tower workstation and a second monitor. A single bright curved thread of cyan light bridges the wide dark gap between computers. Screens are empty soft gradients. No people.
+```
+
 把选中的 16:9 原图导出到 `public/blog/<slug>/cover.webp`，例如 `cwebp -q 89 -resize 1600 900 cover.png -o cover.webp`。每张成品小于 200,000 字节，封面由两种语言共用。
 
 ## 正文图和分享图

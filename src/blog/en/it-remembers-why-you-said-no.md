@@ -65,4 +65,4 @@ Some habits travel well across projects. You can even sync [rules](/docs/rules/)
 
 Next time you’re about to hit Deny, take a moment to click Record as a rule first. Write a sentence that will still make sense with the filename gone.
 
-Next up, take the decisions that still need you into the elevator.
+[Next up](/blog/a-days-decisions-in-one-elevator-ride/), take the decisions that still need you into the elevator.

@@ -398,3 +398,200 @@ h1.long:lang(zh) {
 .tabs em {
   border-bottom: 5px solid #827dff;
 }
+
+.group {
+  margin: 36px 0 15px;
+  color: #b8bddb;
+  font-size: 31px;
+  font-weight: 600;
+}
+.group + .box {
+  margin: 0;
+}
+.portable {
+  width: 880px;
+  padding: 43px;
+  font-size: 34px;
+}
+.portable small,
+.todo small {
+  display: block;
+  margin-top: 10px;
+}
+.portable h2 {
+  margin-top: 10px;
+}
+.selected {
+  border-color: #717fea;
+}
+.actions {
+  margin-top: 32px;
+  gap: 14px;
+}
+.actions a {
+  font-size: 28px;
+  margin-left: auto;
+}
+.actions button {
+  padding-inline: 18px;
+}
+.todo p {
+  font-size: 30px;
+  color: #cdd1e4;
+  margin: 15px 0;
+}
+.todo {
+  padding: 28px;
+}
+.red {
+  color: #ff9eac;
+  margin-left: auto;
+}
+.patch {
+  padding: 0;
+  overflow: hidden;
+}
+.patch code {
+  display: block;
+  padding: 22px 30px;
+}
+.patch code:nth-child(2) {
+  background: #411d2d;
+  color: #ffb8c8;
+}
+.patch code:nth-child(3) {
+  background: #0c372e;
+  color: #a0f4d2;
+}
+.day {
+  padding: 50px 70px;
+}
+.day > .row:last-child {
+  justify-content: center;
+  font-size: 32px;
+}
+.day .row:first-child {
+  color: #bdbfff;
+  font-size: 52px;
+}
+.track {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 7px;
+  margin: 30px 0 56px;
+}
+.day i {
+  display: block;
+  background: #343956;
+  border-radius: 9px;
+  height: 90px;
+}
+.day .row i {
+  width: 28px;
+  height: 28px;
+  margin-left: 30px;
+}
+.day .auto {
+  background: #47c9fc;
+  box-shadow: 0 0 25px #43c7fa33;
+}
+.day .person {
+  background: #a29bff;
+}
+.morning .todo {
+  padding: 30px 38px;
+}
+.morning .actions {
+  margin-top: 23px;
+}
+.endpoints {
+  margin-top: 25px;
+  gap: 0;
+}
+.endpoints .panel {
+  width: 296px;
+  height: 246px;
+  display: grid;
+  gap: 24px;
+  justify-items: center;
+  padding: 46px 16px;
+}
+.endpoints .panel:nth-child(3) svg {
+  color: #bbb8ff;
+}
+.relay {
+  position: relative;
+  width: 184px;
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+.relay div {
+  position: absolute;
+  top: 50%;
+  height: 3px;
+  background: #7574e7;
+  width: 100%;
+}
+.relay small {
+  position: absolute;
+  bottom: 110%;
+}
+.relay svg {
+  padding: 8px;
+  border-radius: 50%;
+  background: #10142d;
+  z-index: 1;
+  width: 56px;
+  height: 56px;
+  color: #b6b4ff;
+}
+.bar {
+  margin: 28px 0;
+  font-size: 28px;
+}
+.bar code {
+  padding: 12px 20px;
+  background: #080a15;
+  border-radius: 12px;
+}
+.bar code + code {
+  flex: 1;
+}
+.shop {
+  padding: 50px 40px;
+  background: #f5f3ed;
+  color: #242638;
+  border-radius: 15px;
+}
+.shipping {
+  padding: 38px;
+  background: white;
+  border-radius: 18px;
+  margin-top: 36px;
+}
+.shipping div {
+  overflow-wrap: anywhere;
+  color: #234abe;
+  font-size: 30px;
+}
+.shipping button {
+  margin: 42px 0 0 auto;
+  display: block;
+  background: #2736aa;
+  color: white;
+  font-size: 32px;
+  border: none;
+}
+.box .row svg {
+  width: 37px;
+  height: 37px;
+}
+.panel > p.muted {
+  margin: 28px 0 0;
+  font-size: 30px;
+}
+.terminal {
+  font-size: 30px;
+  line-height: 1.6;
+}
