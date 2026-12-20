@@ -25,18 +25,20 @@ Rules never change permissions. They don't approve or deny requests, don't chang
 ## Add a rule
 
 1. Open **Twin** at the bottom of the left sidebar and switch to the **Rules** tab. On a node without Twin, the entry is called **Rules**. You can also type "Rules" in the command palette.
-2. Choose **Add a rule**.
+2. Choose **Add a rule**. A draft card opens above the tabs.
 3. Write the rule in your own words, up to 600 characters. Line breaks are kept.
 4. Under **Applies to**, choose **All projects** or a project.
 5. Choose **Save**.
 
 You should see the rule under **Active**, and the size meter at the top of the page shows how much of the limit is used. A rule you write yourself takes effect at once: the next session you hand a to-do to gets it.
 
+To change a rule, choose **Edit** at the top right of its card. The form opens inside the card. Switching tabs keeps your drafts on the page. Save each change you want to apply.
+
 There are three other ways to get a rule:
 
 - **Record as a rule.** On a permission request or question card, **Record as a rule** sits next to the answer buttons. It opens the editor with a sentence filled in from the request and your choice. It doesn't answer the request, and you have to change the text into your own words before you can save it.
 - **Always do this.** When you answer an agent's question or a Twin question, tick **Always do this**. After the answer goes through, the same editor opens.
-- **Extract rules.** In a session's **More** menu, **Extract rules** sends the decisions you made in that session (your answers, interjections and what you said after cancelling, with a little of the agent's text around them) to the judgment backend you configured, which suggests rules. They arrive as rules to review. It needs a judgment backend in `config.toml`, see [Configuration](/docs/configuration/). Automatic extraction is off unless you turn on **Extract rules automatically**.
+- **Extract rules.** In a session's **More** menu, **Extract rules** sends the decisions you made in that session (your answers, interjections and what you said after cancelling, with a little of the agent's text around them) to the judgment backend you configured, which suggests rules. They arrive as rules to review. It needs a judgment backend under **Node settings → Twin** or in `config.toml`. See [Twin](/docs/twin/). Automatic extraction is off unless you turn on **Extract rules automatically**.
 
 ## Review rules an agent proposes
 

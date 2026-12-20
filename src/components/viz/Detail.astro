@@ -12,7 +12,7 @@ const { demo: {work:w,ui}, why } = dicts[lang]
     <div class="detail">
       {index===0 && <div class="tile">
         <div class="line"><Icon name="terminal" />bun test</div>
-        <div class="line mt-4"><span class="chip">{why.viz.deny}</span><span class="chip focus-chip">{why.viz.allow}</span></div>
+        <div class="line mt-4"><span class="chip focus-chip">{why.viz.allow}</span><span class="chip">{why.viz.deny}</span></div>
       </div>}
       {index===1 && <div class="tile">
         <p class="mb-3 text-(--s-lavender)">{ui.record}</p>

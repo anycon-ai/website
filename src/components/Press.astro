@@ -2,7 +2,7 @@
 // 媒体资料页：给写文章、做视频的人一处拿全素材。两种语言共用，文案按 lang 从字典取。
 // 全部是静态内容，零客户端 JS；文字块是普通可选中的文本，不做复制按钮。
 import { statSync } from 'node:fs'
-import { dicts, links, type Lang } from '../i18n'
+import { dicts, links, shareImagePath, type Lang } from '../i18n'
 import Code from './Code.astro'
 import Inline from './Inline.astro'
 
@@ -26,7 +26,7 @@ const nav = [
 ] as const
 // 讲解视频：营销仓库 Remotion 工程渲染的不点名版本（ep01-zh-neutral / ep01-en-neutral），
 // 每种语言的页面内嵌自己那一版，下载链接两种语言都给。文件大小在构建时读出来，写进链接文字。
-const videoLangs: readonly Lang[] = ['en', 'zh']
+const mediaLangs: readonly Lang[] = ['en', 'zh']
 const videoPath = (l: Lang) => `/press/${l}/explainer.mp4`
 const videoMb = (l: Lang) => (statSync(`public${videoPath(l)}`).size / 1e6).toFixed(1)
 const h2 = 'text-2xl font-semibold tracking-tight'
@@ -155,10 +155,10 @@ const link = 'text-accent-text hover:underline'
           <p class="font-semibold text-fg">{t.media.videoDownloads}</p>
           <ul class="mt-1 space-y-1">
             {
-              videoLangs.map((l) => (
+              mediaLangs.map((l) => (
                 <li>
                   <a href={videoPath(l)} download class={link}>
-                    {t.media.videoFiles[l]} · MP4 · {videoMb(l)} MB
+                    {t.media.mediaLabels[l]} · MP4 · {videoMb(l)} MB
                   </a>
                 </li>
               ))
@@ -172,6 +172,19 @@ const link = 'text-accent-text hover:underline'
         </p>
       </div>
     </div>
+
+    <h3 class="mt-12 font-semibold">{t.media.shareHeading}</h3>
+    <ul class="mt-4 grid gap-6 sm:grid-cols-2">
+      {mediaLangs.map(l => (
+        <li>
+          <a href={shareImagePath(l)} download class={link}>
+            <img src={shareImagePath(l)} alt={dicts[l].share.alt} width="1200" height="630"
+              loading="lazy" decoding="async" class="mb-2 rounded-xl border border-border shadow-card" />
+            {t.media.mediaLabels[l]} · JPG · 1200 × 630
+          </a>
+        </li>
+      ))}
+    </ul>
 
     <h3 class="mt-12 font-semibold">{t.media.imagesHeading}</h3>
     <ul class="mt-4 grid gap-6 sm:grid-cols-2">

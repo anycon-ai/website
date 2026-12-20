@@ -28,7 +28,7 @@ By default the node only lets you reach servers the session started:
 - the listening process was started by the session's agent, or
 - its working folder is inside the session's working folder, so a dev server keeps counting after the agent process has exited.
 
-On macOS and Linux, the second rule also covers a server you started yourself in that folder. On Windows the node can't see a process's working folder, so only the first rule applies. To preview any other port, list it on the machine:
+On macOS and Linux, the second rule also covers a server you started yourself in that folder. On Windows the node can't see a process's working folder, so only the first rule applies. To preview another port, open **Node settings → Preview** and choose **Allow** beside it, or list the port on the machine.
 
 ```bash
 anycon config set preview.allow_ports '[3000, 8000]'
@@ -43,7 +43,7 @@ The node finds listening ports with `lsof` on macOS and Linux. If `lsof` isn't i
 - **Stop preview** in the view disconnects the preview of that port on all your devices. You can start it again at any time.
 - **Node settings → Preview** lists every open preview, with the device that opened it and when it expires. **Close** disconnects one.
 - A preview link is valid for 24 hours. Change that with **Preview link lifetime** under **Node settings → Limits**.
-- **Dev server preview** under **Node settings → Limits** turns previews off for the whole node and closes every open one. From a browser you can only turn it off. To turn it on again, run this on the machine:
+- Turn off **Dev server preview** under **Node settings → Limits** to close all previews on the node. To turn it back on, confirm with the node password or run this command on the machine.
 
 ```bash
 anycon config set preview.enabled true

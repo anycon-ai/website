@@ -62,12 +62,13 @@ export function guideFigures(
       line(t['workspace.label'], segment(t['workspace.worktree'], t['workspace.local'])) +
         line(t['workspace.basedOn'], '<div class="box">cart-demo　⌄</div>') +
         line(t['workspace.branch'], `<div class="box muted">${t['workspace.branchAuto']}</div>`) +
-        line(t['options.mode'], 'Default'),
+        line(t['options.agent'], 'Claude Code') +
+        line(t['options.mode'], 'Always Ask'),
     ),
     // 命令和选项来自 agent，和演示一样不翻译。
     9: pane(
       line('Run command', `<em>${t['permission.waiting']}</em>`) +
-        `<div class="box">$ npm test -- cart</div><small>${t['permission.cwd'].replace('{{cwd}}', '/work/shop-cart')}</small>
+        `<div class="box">$ npm test -- cart</div>
       <small>› ${t['permission.details']}</small><div class="box muted">${t['permission.note']}</div>` +
         line(button('Allow', true), button('Allow Bash for this session'), button('Deny')) +
         line(button(t['rules.record.button'])),
@@ -83,6 +84,7 @@ export function guideFigures(
       `<b>${t['dispatch.title']}</b>` +
         line(t['todos.project'], 'shop') +
         line(t['options.agent'], 'Claude Code') +
+        line(t['options.mode'], 'Always Ask') +
         `<small>${t['dispatch.workspace']}</small>
       <div><a>◉</a> ${t['dispatch.workspaceWorktree']}</div><div>○ ${t['dispatch.workspaceLocal']}</div>` +
         check(t['dispatch.noPush']) +

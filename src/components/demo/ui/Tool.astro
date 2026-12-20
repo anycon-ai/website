@@ -1,35 +1,36 @@
 ---
-// 一行工具调用：说明或路径，改文件时带 +N −M，运行中转圈。和 Web UI 一样默认折叠，只露一行灰字。
+// 和对话里的步骤同一行：图标（运行中换成转圈）、动词和对象、附加信息、展开箭头。
 import type { Attrs } from '../timeline'
+import type { IconName } from '../icons'
 import Icon from './Icon.astro'
 
 interface Props {
+  icon?: IconName | 'thinking'
   label: string
-  // 路径、命令用等宽字，agent 写的说明用正文字体
+  object?: string
   mono?: boolean
-  stats?: [number, number]
-  // 转圈的时间窗
+  stats?: readonly [number, number]
+  results?: string
+  approval?: string
   spin?: Attrs
   attrs?: Attrs
 }
-const { label, mono = false, stats, spin, attrs } = Astro.props
+const { icon = 'square-terminal', label, object, mono, stats, results, approval, spin, attrs } = Astro.props
 ---
 
 <div class="tool" {...attrs}>
-  <span class:list={['truncate', mono && 'font-mono text-[0.8125rem]']}>{label}</span>
-  {
-    stats && (
-      <span class="shrink-0 font-mono text-xs">
-        <span class="text-success">+{stats[0]}</span> <span class="text-danger">−{stats[1]}</span>
-      </span>
-    )
-  }
-  {
-    spin && (
-      <span class="fx-none flex" {...spin}>
-        <Icon name="loader-circle" class="spin size-3.5" />
-      </span>
-    )
-  }
+  <span class="step-icon grid size-3.5 shrink-0 place-items-center">
+    {spin && <span class="fx-none" {...spin}><Icon name="loader-circle" class="spin size-3.5" /></span>}
+    {icon === 'thinking' ? <span class="anycon-mark" /> : <Icon name={icon} class="size-3.5" />}
+  </span>
+  <span class:list={['truncate', mono && 'font-mono text-[13px]']}>{label}</span>
+  {object && <span class="truncate font-mono text-[13px]">{object}</span>}
+  {results && <span class="shrink-0 text-xs">{results}</span>}
+  {stats && (
+    <span class="shrink-0 font-mono text-xs">
+      <span class="text-success">+{stats[0]}</span> <span class="text-danger">−{stats[1]}</span>
+    </span>
+  )}
+  {approval && <span class="flex shrink-0 items-center gap-1 text-xs"><Icon name="shield-check" class="size-3.5" />{approval}</span>}
   <Icon name="chevron-right" class="size-3.5" />
 </div>

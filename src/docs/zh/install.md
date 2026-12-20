@@ -33,7 +33,7 @@ curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.
 要装指定版本或装到别的目录，把环境变量设在管道里 `sh` 的那一侧：
 
 ```bash
-curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | ANYCON_VERSION=0.4.6 ANYCON_INSTALL_DIR=/opt/anycon/bin sh
+curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | ANYCON_VERSION=0.6.3 ANYCON_INSTALL_DIR=/opt/anycon/bin sh
 ```
 
 ### Homebrew（macOS、Linux）
@@ -50,7 +50,7 @@ brew install anycon-ai/tap/anycon
 irm https://github.com/anycon-ai/anycon/releases/latest/download/install.ps1 | iex
 ```
 
-它会校验 SHA-256，装到 `%LOCALAPPDATA%\Programs\anycon\bin`，并把这个目录加进用户的 `PATH`，不需要管理员权限。装完新开一个终端，新的 `PATH` 才生效。要装指定版本，先运行 `$env:ANYCON_VERSION = '0.4.6'`。Windows 上 daemon 不能自己更新，升级时再运行一遍同样的命令。
+它会校验 SHA-256，装到 `%LOCALAPPDATA%\Programs\anycon\bin`，并把这个目录加进用户的 `PATH`，不需要管理员权限。装完新开一个终端，新的 `PATH` 才生效。要装指定版本，先运行 `$env:ANYCON_VERSION = '0.6.3'`。Windows 上 daemon 不能自己更新，升级时再运行一遍同样的命令。
 
 ### 从源码构建
 
@@ -172,7 +172,7 @@ daemon 在当前终端里运行、日志也打在这里，直到你按 `Ctrl+C` 
 anycon doctor
 ```
 
-`anycon doctor` 逐项检查，哪一项不通过就给出修复办法：配置和密钥、hub 是否连得上、daemon 是否在跑、workspace 文件夹、每个 agent 以及它是否登录、服务、睡眠设置，以及有没有新版本。有检查不通过时退出码不为 0。在 Web UI 里，节点设置的**关于**标签显示它的版本，以及有没有新版本。
+`anycon doctor` 逐项检查，哪一项不通过就给出修复办法：配置和密钥、hub 是否连得上、daemon 是否在跑、workspace 文件夹、每个 agent 以及它是否登录、服务、睡眠设置，以及有没有新版本。有检查不通过时退出码不为 0。在 Web UI 里，**节点设置 → 关于**显示它的版本，以及有没有新版本。
 
 接下来配对一台设备（如果在 `anycon init` 里还没配对）：运行 `anycon pair`，在浏览器里输入短码。见[配对浏览器和手机](/zh/docs/devices/)。
 
@@ -193,7 +193,7 @@ daemon 可以自己安装更新。下面几种方式都能开始：
   ```
 
   它检查最新版本，请你确认后安装。`anycon update --check` 只显示有没有新版本，`-y` 跳过确认。
-- 在 Web UI 里打开节点设置，进入**关于**标签，选**立即更新**。已配对的设备可以这样安装每日检查发现的那个版本。不想让设备这样做，在机器上运行 `anycon config set update.remote false`。
+- 在 Web UI 里打开**节点设置 → 关于**，选**立即更新**。已配对的设备可以这样安装每日检查发现的那个版本。不想让设备这样做，在机器上运行 `anycon config set update.remote false`。
 - 在机器上打开自动安装。它默认是关的：
 
   ```bash

@@ -10,6 +10,7 @@ This page explains what stays on your machine, what the hub can see, and which s
 - Session history is stored **on your machine** (the daemon), never on the hub.
 - The daemon and every client talk over **Noise end-to-end encryption**. The hub sees metadata: which device talks to which, when, and how many bytes, plus account-level data like device names and account identifiers.
 - **The Web UI's code is served by the hub.** Using the Web UI means trusting the operator of that hub. For sensitive use, **self-host the hub**, or use the **CLI / SDK**, whose code you install yourself.
+- With a [local direct connection](/docs/devices/#local-direct-connection), the browser and node send their encrypted session traffic over loopback. The hub still serves the Web UI and handles sign-in and the device list.
 - Pairing codes are generated on the daemon and never sent to the hub. The default 16-character code holds up against offline guessing even by a malicious hub.
 - **Dev server previews** run on a separate domain and travel through their own Noise tunnel to the daemon. The hub sees that a preview is open and how much traffic it carries, not the pages. The preview loader is also served by the hub, like the Web UI.
 - **What agents can do through Anycon is limited by guardrails, not isolation.** `anycon mcp`, to-dos, rules, and Twin each restrict what an agent may do (none of them can approve a permission request), but an agent with a shell can work around most of those limits.
@@ -38,7 +39,7 @@ The hub stores little:
 - your device list, with when each device was last seen and the network prefix of the IP address it last connected from (the first 24 bits of an IPv4 address or 48 bits of an IPv6 address, never the full address)
 - audit records such as sign-ins
 
-You can delete your account under **Account settings → Delete account**. The hub removes those records and keeps only a deletion record without an IP address. Your session history was never on the hub, so deleting the account doesn't touch it.
+You can delete your account under **Account settings → Profile → Delete account…**. The hub removes those records and keeps only a deletion record without an IP address. Your session history was never on the hub, so deleting the account doesn't touch it.
 
 ## What a hub's admins can see and do
 
@@ -60,7 +61,7 @@ The Web UI keeps a device key, a token, and a cache of recent sessions in the br
 
 ## Agents and Anycon's guardrails
 
-Anycon is not a sandbox. Agents run as your user on your machine, with your files and credentials. What keeps an agent inside a project is the agent's own permission prompts, not an operating-system boundary. Review permission requests the way you would at your desk.
+Anycon is not a sandbox. Agents run as your user on your machine, with access to your files and credentials. Review the permission mode before you start a [session](/docs/sessions/) or hand a to-do to an agent. A dangerous mode can be preselected with a warning and no further confirmation if the node allows it. The agent may then run commands or edit files without asking.
 
 Several Anycon features let agents do more on their own. Each has limits, and none of them can approve a permission request:
 

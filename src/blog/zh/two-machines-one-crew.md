@@ -50,7 +50,7 @@ Mac 把这一步的提交传过去。Linux 在临时工作目录里跑自己定�
 挑两台手头的机器，按[自建文档](/zh/docs/self-host/)起一个 hub 容器。把示例域名换成你的。
 
 ```sh
-docker run -d --name anycon-hub -p 127.0.0.1:8900:8900 -v anycon-data:/data -e ANYCON_PUBLIC_URL=https://hub.example.com ghcr.io/anycon-ai/hub:0.6.0
+docker run -d --name anycon-hub -p 127.0.0.1:8900:8900 -v anycon-data:/data -e ANYCON_PUBLIC_URL=https://hub.example.com ghcr.io/anycon-ai/hub:0.6.3
 ```
 
 把两台机器接到[同一个 hub](/zh/docs/spaces/)，配好对，从那个只在一边报错的项目开始。

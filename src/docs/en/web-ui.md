@@ -24,16 +24,16 @@ On a wide screen you can unpin the sidebar with the pin button next to the logo,
 
 The sidebar, from top to bottom:
 
-- **The node filter.** Choose which nodes' items you see. Its menu also has **Node home**, **Node settings**, and **Pair another node**. With grouped nodes it becomes a space switcher; see [Several machines and spaces](/docs/spaces/).
+- **The node filter.** Choose which nodes' items you see. Its menu also has **Manage nodes** and **Pair another node**. With grouped nodes it becomes a space switcher; see [Several machines and spaces](/docs/spaces/).
 - The search button and the **New project** button.
 - **Inbox**, with the number of things waiting for you: approvals, plans, questions, device requests, and sessions that failed, across your nodes. Anycon opens here. See [Inbox and to-dos](/docs/inbox-todos/).
 - **To-dos**, with the number of open items and a **+** to add one.
 - **Recent**: the sessions running right now.
 - **Your projects** and their sessions. The **+** on a project row starts a new session in it. Sessions started from a to-do fold into one row per project. **Temporary sessions** are listed below the projects. See [Projects](/docs/projects/) and [Sessions and approvals](/docs/sessions/).
-- **Twin**, at the bottom, when one of your nodes supports it. It leads to the [Twin](/docs/twin/) and [Rules](/docs/rules/) pages.
+- **Twin**, at the bottom, when one of your nodes supports it. It leads to the [Twin](/docs/twin/), [Rules](/docs/rules/), and [Flows](/docs/flows/) pages.
 - **The account menu**: **Account settings**, **Notification settings**, **Scan to approve a new device**, **Help & feedback**, **Sign out**, and **Sign out and remove this device**.
 
-**Node home** lists a node's projects, temporary sessions, and recent sessions. **Node settings** has tabs for the node's agents, devices, access, workspace, limits, and more; see [Configuration](/docs/configuration/).
+Open **Manage nodes** to see all your nodes, even those outside the filter. Select a node's name for its projects, temporary sessions, and recent sessions. Select **Settings** on the same row to open **Node settings**. On desktop, choose a section in the left column. On a phone, tap a section in the list and use the back button to return. See [Configuration](/docs/configuration/).
 
 Two markers show up on session rows. A flag means you asked to be told when the session is done ([Notifications](/docs/notifications/#get-notified-when-one-session-is-done)). A bold title with a red dot means it has output you haven't read.
 
@@ -110,11 +110,12 @@ These work on a desktop keyboard. `⌘` is `Ctrl` on Windows and Linux. Single-l
 
 ## Language and theme
 
-**Account settings → Appearance** has:
+In **Account settings**, look under **This browser** and choose **Appearance**.
 
 - **Theme**: **System**, **Light**, or **Dark**. **System** follows your device.
 - **Language**: **Automatic** (your browser's language), English, or 中文.
 - **Text size**, **Compact mode**, and **Thinking blocks**, which sets how the agent's reasoning is shown.
+- **Tool steps** groups steps by default (**Collapsed**). Choose **Show all** to see individual steps in the [conversation](/docs/sessions/).
 - **Enter key**: whether Enter sends or starts a new line.
 - **Sound when a turn finishes** and, on Android, **Vibrate when a turn finishes**.
 - **Block page zoom**, on phones, which stops the page from zooming, for example when you tap a text box on an iPhone.

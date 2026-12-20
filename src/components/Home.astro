@@ -20,7 +20,7 @@ const articles = new Map((await posts(lang)).filter(p => !p.data.draft).map(p =>
 const phrases = (title: string) => lang === 'zh' ? title.split(/(?<=[，。])/u) : [title]
 // 把导语末尾的短语留在同一行。
 const lead = lang === 'zh' ? t.hero.lead.split(/(?<=，)(?=[^，]+$)/u) : [t.hero.lead]
-const overview = articles.get('stop-operating-your-agents')
+const overview = pagePath(lang, 'docs') + (lang === 'zh' ? '#出门前检查' : '#before-you-leave-home')
 const highlights = ['remote', 'twin', 'flow', 'roles'] as const
 const slugs = [
   'remote-development-without-a-vpn',
@@ -49,7 +49,7 @@ const items = t.why.items.map((item,i) => ({...item, href: articles.get(slugs[i]
   <ul class="tags mt-5 flex flex-wrap items-center gap-y-2 text-xs font-medium text-fg-muted sm:justify-center sm:text-sm">
     {t.hero.tags.map(tag => <li class="whitespace-nowrap">{tag}</li>)}
   </ul>
-  {overview && <a href={overview} class="mt-5 inline-block text-sm text-accent-text hover:underline">{t.why.overview} →</a>}
+  <a href={overview} class="mt-5 inline-block text-sm text-accent-text hover:underline">{t.why.overview} →</a>
 </section>
 
 <section class="mx-auto max-w-5xl px-5 pb-16" aria-label={t.demo.label}>
@@ -153,6 +153,10 @@ const items = t.why.items.map((item,i) => ({...item, href: articles.get(slugs[i]
     .actions a { padding-inline: .65rem; }
     .actions a:last-child { padding-inline: 0; }
     .actions { column-gap: .65rem; }
+  }
+  @media (max-width: 359px) {
+    .actions:lang(en) { font-size: .8125rem; column-gap: .5rem; }
+    .tags:lang(en) { column-gap: .45rem; font-size: .6875rem; }
   }
   h1 { font-size: clamp(2rem, 8.8vw, 4.6rem); line-height: 1.1; }
   h1 > span { font-size: clamp(1.65rem, 5vw, 3.15rem); line-height: 1.14; max-width: 26ch; }

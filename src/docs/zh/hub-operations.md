@@ -88,7 +88,7 @@ anycon service start
 拉取新版本，删掉容器，用同样的参数和新的标签重新创建。`docker restart` 用的还是旧镜像。
 
 ```bash
-docker pull ghcr.io/anycon-ai/hub:0.4.6
+docker pull ghcr.io/anycon-ai/hub:0.6.3
 docker stop anycon-hub
 docker rm anycon-hub
 docker run -d --name anycon-hub \
@@ -96,7 +96,7 @@ docker run -d --name anycon-hub \
   -p 127.0.0.1:8900:8900 \
   -v anycon-data:/data \
   -e ANYCON_PUBLIC_URL=https://hub.example.com \
-  ghcr.io/anycon-ai/hub:0.4.6
+  ghcr.io/anycon-ai/hub:0.6.3
 ```
 
 用 Compose 的话，改掉 `compose.yml` 里的标签，运行 `docker compose pull` 和 `docker compose up -d`。hub 启动时会自动升级数据库。确认一下它报的版本：

@@ -135,7 +135,7 @@ function illustrations(lang: Lang) {
         [
           670,
           `<section class="panel history">
-        <h2>${u.runs}</h2>
+        <h2>${u.runs}</h2><small>⌄　2026-12-18</small>
         <div class="row"><span class="dot"></span>09:00<span class="muted">${u.tick} · ${u.done}</span>
         <small style="margin-left:auto">${u.processed.replace('{{count}}', '2')} · ${u.runJudges.replace('{{count}}', '2')}　⌄</small></div>
         <small>${u.agentWritten}</small>
@@ -187,9 +187,9 @@ function illustrations(lang: Lang) {
       figures: [
         [
           550,
-          `<section class="panel"><h2>Edit　<code>src/export/date.ts</code></h2>
+          `<section class="panel"><h2>${ui.edit}　<code>src/export/date.ts</code></h2>
        <div class="box"><small>⌄　${ui.details}</small></div>
-       <div class="row sub"><button class="primary">Allow</button><button class="danger">Deny</button>
+       <div class="row sub"><button class="primary">Allow</button><button>Allow Edit for this session</button><button>Deny</button>
        <a class="row">${icon('book')}${ui.record}</a></div></section>`,
         ],
         [
@@ -211,7 +211,7 @@ function illustrations(lang: Lang) {
     <div class="row space"><b>Run command</b><em>${f.approval}</em></div>
     <small>linux · upgrade</small>
     <div class="box"><code>$ pytest -k test_upgrade</code><small>${ui.cwd} /work/upgrade/v1</small></div>
-    <div class="row actions"><button class="primary">Allow</button><button class="danger">Deny</button><a>${ui.record}</a></div>
+    <div class="row actions"><button class="primary">Allow</button><button>Allow Bash for this session</button><button>Deny</button></div><div class="row"><a>${ui.record}</a></div>
   </div>
   <div class="group">${w.inbox_sections_review}　1</div>
   ${toReview(f.picker, f.resultText, 'laptop · web')}

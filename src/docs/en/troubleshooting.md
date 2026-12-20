@@ -160,6 +160,12 @@ sudo pmset -a sleep 0
 
 Turning on **Wake for network access** also helps. A laptop also sleeps when you close its lid.
 
+## A workspace disk is unavailable
+
+If you see *the disk is not responding* or a message saying a workspace root is unavailable, open **Node settings → Workspace** and check the path. On the machine, reconnect or mount the disk at that path. Run `anycon doctor` to check it. Projects return automatically within a few seconds. Restart only if you changed the configured workspace paths.
+
+You can still work in a project on another disk or start a [temporary session](/docs/projects/#temporary-sessions). A temporary session created in the fallback folder can't be converted directly into a project.
+
 ## Agents
 
 ### An agent is missing or not installed
@@ -196,7 +202,7 @@ Send the message again. If it keeps happening, raise the agent's start timeout i
 
 ### A permission mode is missing
 
-Modes in which the agent acts without asking, such as `bypassPermissions` or `full_access`, are hidden when the node doesn't allow them, and the Web UI says *Not allowed by this node's settings*. To allow them again, run this on the machine:
+A node can disallow dangerous modes such as `bypassPermissions` or `full_access`. If you want to allow them again, enable **Node settings → Limits → Allow dangerous permission modes** with the node password, or run this on the machine.
 
 ```bash
 anycon config set permissions.allow_dangerous_modes true

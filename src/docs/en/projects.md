@@ -17,7 +17,7 @@ When you ran `anycon init`, you chose a workspace folder, for example `~/anycon`
 mkdir ~/anycon/my-app
 ```
 
-The project list shows each project's name, Git branch, whether it has uncommitted changes, when it was last modified, and how many sessions are running in it. Anycon reads all of this from the folder each time. Nothing is stored about it, so there are no stale entries.
+The project list shows each project's name, Git branch, whether it has uncommitted changes, when it was last modified, and how many sessions are running in it.
 
 The node only watches the top level of the workspace folder: a folder that is added, removed or renamed. It doesn't watch the files inside a project. To see what an agent changed, use the session's **Changes** view (see [Worktrees and changes](/docs/worktrees/)) or the project's **Files** button.
 
@@ -52,7 +52,7 @@ You don't have to move code into the workspace folder. You can open a folder tha
 
 The project shows a **Linked** badge and its path. Anycon remembers the path only: nothing is moved or copied, and Anycon never moves or deletes your files in a linked folder. Its menu has **Remove from list** instead of **Move to trash**. Removing it doesn't touch the folder, and its sessions stay in your history: link the same folder again and they can continue.
 
-Which folders you can link is decided on the machine, by `workspace.link_roots` in its config. The default, `["~"]`, allows any folder in your home folder. Hidden folders can only be linked if they are listed there explicitly, and system or credentials folders such as `~/.ssh` can never be linked. Set it to `[]` to turn linking off. See [Configuration](/docs/configuration/).
+Under **Node settings → Workspace → Folders that can be linked**, check which folders you can link (`workspace.link_roots`). Adding a path here requires the node password. The default, `["~"]`, covers your home folder. Hidden folders can only be linked if they are listed there explicitly, and system or credentials folders such as `~/.ssh` can never be linked. Set it to `[]` to turn linking off. See [Configuration](/docs/configuration/).
 
 If a linked folder is deleted or moved, its project shows **Folder not found** and you can't start new sessions in it. Put the folder back, or remove the project from the list.
 
@@ -65,9 +65,11 @@ anycon config set workspace.extra_roots '["/Volumes/External/projects"]'
 anycon service restart
 ```
 
-The node reads its workspace folders only when it starts, so restart it after a change. Once it has more than one, **New project** shows a **Location** menu for creating or cloning into a particular folder. The main workspace folder is the default.
+Restart the daemon after changing the configured paths. Once it has more than one, **New project** shows a **Location** menu for creating or cloning into a particular folder. The main workspace folder is the default.
 
-If an extra folder is missing when the node starts, for example because the disk isn't mounted, the node starts anyway, marks that folder **Not available** under **Node settings → Workspace**, and leaves its projects out. Mount the disk and restart the node. An extra folder that overlaps another workspace folder, sits inside or contains Anycon's data folder, or is the root of a disk is a configuration error: the daemon refuses to start, and `anycon config set` warns you as soon as you set it.
+If a workspace disk is disconnected or stops responding, the node can still start and serve projects on other disks. Check **Node settings → Workspace** for folders marked **Not available**. Once the disk is back, its projects reappear within a few seconds without a restart.
+
+An extra folder that overlaps another workspace folder, sits inside or contains Anycon's data folder, or is the root of a disk is a configuration error: the daemon refuses to start, and `anycon config set` warns you as soon as you set it.
 
 ## Rename a project
 
@@ -90,7 +92,9 @@ Sometimes you just want to try something, like *write me a script that renames t
 - On the node's home page, choose **New temporary session**, or
 - on the new session page, pick **Temporary session (no project)** in the project menu.
 
-The agent works in a fresh folder of its own inside the main workspace folder. If you like what it produced, choose **Make project** next to the session on the node's home page and give it a name: its folder becomes a regular project. Otherwise, deleting the session deletes its folder.
+Normally the session gets its own folder under `.scratch/` in the main workspace. To keep it, choose **Make project** next to the session on the node's home page and give the project a name. Deleting a temporary session also deletes its files.
+
+If the main workspace is unavailable, a **new** temporary session can use a folder beside the node's data directory (`~/.anycon-scratch/` by default). It stays there even after the disk returns. You can't turn that session directly into a project. To keep the work, copy its files into a project before deleting the session. Existing sessions on the disconnected disk need that disk back to continue.
 
 ## From the CLI
 
@@ -106,7 +110,7 @@ The same operations are available from the `anycon` command. It talks to the loc
 | Remove a linked project from the list | `anycon projects unlink my-app` |
 | Rename | `anycon projects rename my-app my-web-app` |
 | Move to the trash | `anycon projects trash my-app` |
-| Turn a temporary session into a project | `anycon promote <session> my-script` |
+| Turn a temporary session in the main workspace into a project | `anycon promote <session> my-script` |
 
 `create` and `clone` take `--root <path>` to pick a workspace folder other than the main one. Restoring from the trash is only in the Web UI.
 

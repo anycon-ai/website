@@ -54,7 +54,7 @@ For separate views of the machines at home and at work, group them in Spaces.
 Start by bringing up one hub container with the [self-hosting guide](/docs/self-host/). Substitute your own domain below.
 
 ```sh
-docker run -d --name anycon-hub -p 127.0.0.1:8900:8900 -v anycon-data:/data -e ANYCON_PUBLIC_URL=https://hub.example.com ghcr.io/anycon-ai/hub:0.6.0
+docker run -d --name anycon-hub -p 127.0.0.1:8900:8900 -v anycon-data:/data -e ANYCON_PUBLIC_URL=https://hub.example.com ghcr.io/anycon-ai/hub:0.6.3
 ```
 
 Connect both machines to [the same hub](/docs/spaces/), pair them and pick the project that only breaks on one of them.

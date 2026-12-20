@@ -35,13 +35,14 @@ You should see `work-pc` open, and it now appears in the node menu.
 
 ### 3. Unlock it on your other devices
 
-Pairing is per device, so your phone doesn't know `work-pc` yet. In the phone's node menu, it is listed with a lock as **Not unlocked in this browser**. Tap it to open the unlock page. The browser you just paired counts as a paired device for `work-pc`, so **Approve on a paired device** works: see [Pair browsers and phones](/docs/devices/#add-a-device-without-a-pairing-code).
+Pairing is per device, so your phone doesn't know `work-pc` yet. On your phone, open the node menu and choose **Manage nodes**. Tap `work-pc` under **Not unlocked in this browser** to unlock it. The browser you just paired counts as a paired device for `work-pc`, so **Approve on a paired device** works: see [Pair browsers and phones](/docs/devices/#add-a-device-without-a-pairing-code).
 
 The CLI on another computer connects to each node separately; see [Use the CLI](/docs/cli/).
 
 ## How several nodes show up
 
 - **The node filter** at the top of the sidebar decides which nodes you see. Tick one or more; the button reads **All nodes**, a node's name, or for example *2 of 3 nodes*. Your choice is remembered in this browser.
+- **Manage nodes** shows the full list regardless of the filter. Select a node to open its home page or **Settings** to configure it.
 - **Inbox, To-dos, the session tree, Recent, and conversation search** only include the selected nodes, and so does the count on the app icon. When something waits on a node you haven't ticked, a dot on the filter button tells you.
 - **Rows show the node** when more than one is selected, so you can tell `my-app` on `mac-mini` from `my-app` on `work-pc`.
 - **New projects and sessions** go to the node you are looking at. The **New project** dialog lets you pick another node.

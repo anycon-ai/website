@@ -85,6 +85,12 @@
   background: var(--bg);
   color: var(--fg);
   box-shadow: var(--shadow);
+  --header-h: 40px;
+  --control-h: 32px;
+  --step-h: 28px;
+  --text-sm: 13px;
+  --text-sm--line-height: 1.385;
+  --small: 12px;
   font-size: 1rem;
   line-height: 1.5;
   text-align: left;
@@ -177,6 +183,12 @@
   display: none;
 }
 .demo .app[data-variant='phone'] {
+  --header-h: 48px;
+  --control-h: 36px;
+  --step-h: 32px;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.43;
+  --small: 13px;
   border: 10px solid #1c1c1e;
   border-radius: 52px;
   box-shadow:
@@ -204,9 +216,9 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 34px;
+  min-height: var(--control-h);
   padding-inline: 8px;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 .demo .pill {
   border-radius: 999px;
@@ -229,10 +241,9 @@
   display: flex;
   gap: 2px;
   padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg-subtle);
-  font-size: 13px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+  font-size: var(--text-sm);
   color: var(--fg-muted);
 }
 .demo .seg-item {
@@ -241,18 +252,29 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  border-radius: 8px;
+  min-height: calc(var(--control-h) - 6px);
+  padding-inline: 10px;
+  border-radius: 4px;
 }
 .demo .seg-item:has(> .seg-on:not([hidden])) {
-  color: var(--fg);
+  color: var(--fg-strong);
+  font-weight: 500;
 }
 .demo .seg-on {
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: 8px;
-  background: var(--bg-muted);
+  border-radius: inherit;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+.demo .ui-dark .seg-on {
+  background: color-mix(in srgb, var(--fg) 15%, transparent);
+}
+/* 审批画面里浏览器和手机并排，顶栏只保留标题和视图图标。 */
+.demo .approvals-desk .session-header > :first-child > :not(.stack),
+.demo .approvals-desk .view-name {
+  display: none;
 }
 
 /* ---- 对话：内容从上往下排，超出时贴着底部、顶上的被裁掉（像一直滚到底）。
@@ -283,11 +305,24 @@
 .demo .tool {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  min-height: var(--step-h);
   max-width: 100%;
-  padding-block: 2px;
-  font-size: 14px;
-  color: var(--fg-subtle);
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+.demo .anycon-mark {
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url('/logo-mono-white.svg') center / 110% no-repeat;
+}
+.demo .step-icon > :not([hidden]) + *,
+.demo .stop:not([hidden]) + .send {
+  display: none;
+}
+.demo .reply strong {
+  color: var(--fg-strong);
 }
 .demo .reply {
   font-size: 15px;
@@ -305,9 +340,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
+  height: var(--control-h);
   padding-inline: 14px;
-  border-radius: 10px;
+  border-radius: 6px;
   white-space: nowrap;
 }
 
@@ -319,69 +354,18 @@
   margin-inline: auto;
   padding: 0.5rem 2rem 1.25rem;
 }
-.demo .composer-box {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  padding: 8px;
-  border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  background: var(--bg);
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
-}
-.demo .composer-box[data-focus] {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
-}
-.demo .composer-input {
-  flex: 1;
-  min-width: 0;
-  min-height: 36px;
-  padding: 6px;
-  font-size: 15px;
-  line-height: 24px;
-}
-/* 占位文字放不下时截断，不换行（光标在它前面，留出光标的宽度） */
-.demo .composer-input .stack {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: calc(100% - 4px);
-  vertical-align: top;
-}
-.demo .caret {
-  display: none;
-  width: 1.5px;
-  height: 18px;
-  margin-inline: 1px;
-  vertical-align: -3px;
-  background: var(--fg);
-}
-.demo .composer-box[data-focus] .caret {
-  display: inline-block;
-  animation: demo-blink 1s step-end infinite;
-}
-.demo .btn-icon {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-}
-.demo .send {
-  opacity: 0.5;
-}
-.demo .send[data-ready] {
-  opacity: 1;
+.demo .permission .btn {
+  padding-inline: 12px;
+  height: calc(var(--control-h) - 4px);
+  font-size: var(--small);
 }
 .demo .opt {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 4px 8px;
-  border-radius: 8px;
+  white-space: nowrap;
+  border-radius: 6px;
 }
 
 /* ---- 改动视图 ---- */
@@ -389,13 +373,13 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  padding: 1.25rem 1.5rem;
+  padding: 1rem;
 }
 .demo .file-row {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-top: 1px solid var(--border);
 }
 .demo .file-row:first-child {
@@ -427,12 +411,26 @@
   background: color-mix(in srgb, var(--danger) 14%, transparent);
 }
 
-/* ---- 审批场景：浏览器窗口在左，手机压在右边 ---- */
+/* ---- 审批场景：浏览器窗口在左，手机在右 ---- */
 .demo .approvals-desk {
   position: absolute;
   top: 0;
   left: 0;
-  width: 820px;
+  width: 780px;
+}
+.demo .approvals-desk :is(.composer, .chat-col) {
+  padding-inline: 1rem;
+}
+.demo .approvals-desk .opt {
+  padding-inline: 3px;
+  gap: 4px;
+}
+.demo .phone .chat-col {
+  gap: .5rem;
+  padding-block: .25rem;
+}
+.demo .phone:has(.permission:not([hidden])) .message-button {
+  padding-bottom: .5rem;
 }
 .demo .phone-wrap {
   position: absolute;
@@ -548,7 +546,7 @@
     filter 0.15s,
     box-shadow 0.2s;
 }
-.demo.playing [data-target][data-pressed]:not(.composer-box) {
+.demo.playing [data-target][data-pressed] {
   transform: scale(0.95);
   filter: brightness(0.92);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
@@ -628,6 +626,12 @@
     display: flex;
   }
   .demo .app[data-variant='auto'] {
+    --header-h: 48px;
+    --control-h: 36px;
+    --step-h: 32px;
+    --text-sm: 14px;
+    --text-sm--line-height: 1.43;
+    --small: 13px;
     border: 10px solid #1c1c1e;
     border-radius: 52px;
     box-shadow:
@@ -636,6 +640,16 @@
   }
   .demo .app[data-variant='auto'] :is(.chat-col, .composer, .changes) {
     padding-inline: 1rem;
+  }
+  .demo .file-row {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .demo .file-row > :last-child {
+    width: 3.25rem;
+  }
+  .demo .diff-row {
+    grid-template-columns: 28px 28px 1fr;
   }
   .demo .only-wide,
   .demo .cursor {
@@ -674,11 +688,12 @@
   display: flex;
   align-items: center;
   gap: .6rem;
-  height: 52px;
+  height: var(--header-h);
+  flex-shrink: 0;
   padding-inline: 1rem;
   border-bottom: 1px solid var(--border);
   font-weight: 600;
-  font-size: .9375rem;
+  font-size: var(--text-sm);
 }
 .demo .work-label {
   font-size: .8125rem;
@@ -692,7 +707,7 @@
   padding: .875rem;
   border-radius: .75rem;
   margin-block: .625rem;
-  font-size: .875rem;
+  font-size: var(--text-sm);
 }
 .demo .work-button {
   display: inline-block;
@@ -707,6 +722,10 @@
 @media (max-width: 520px) {
   .demo-tab { padding-inline: .5rem; font-size: .8125rem; }
   .demo-progress { inset-inline: .5rem; }
+}
+@media (max-width: 359px) {
+  .demo-tab { padding-inline: .25rem; font-size: .75rem; }
+  .demo-progress { inset-inline: .25rem; }
 }
 .demo .work-box.selected {
   background: var(--accent-subtle);

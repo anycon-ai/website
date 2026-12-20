@@ -18,6 +18,8 @@ export type Dict = Widen<typeof en>
 
 export const dicts: Record<Lang, Dict> = { en, zh }
 
+export const shareImagePath = (lang: Lang) => `/og-${lang}.jpg?v=063`
+
 export const links = {
   hub: 'https://hub.anycon.ai',
   repo: 'https://github.com/anycon-ai/anycon',

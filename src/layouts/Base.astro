@@ -3,7 +3,7 @@
 import '../styles/global.css'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
-import { dicts, isDocsPage, pagePath, type Lang, type Page } from '../i18n'
+import { dicts, isDocsPage, pagePath, shareImagePath, type Lang, type Page } from '../i18n'
 
 interface Props {
   lang: Lang
@@ -23,6 +23,8 @@ const t = dicts[lang]
 const title = Astro.props.title ?? t.meta.title
 const description = Astro.props.description ?? t.meta.description
 const site = Astro.site ?? new URL('https://anycon.ai')
+const shareImage = new URL(Astro.props.og ?? shareImagePath(lang), site).href
+const shareAlt = Astro.props.og ? title : t.share.alt
 const canonical = new URL(Astro.url.pathname, site)
 const enUrl = new URL(pagePath('en', page), site)
 const zhUrl = new URL(pagePath('zh', page), site)
@@ -58,11 +60,16 @@ const zhUrl = new URL(pagePath('zh', page), site)
     {!noindex && <meta property="og:url" content={canonical.href} />}
     <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
     {/* 分享卡片图：1200 × 630，文章没有专用图时使用全站图 */}
-    <meta property="og:image" content={new URL(Astro.props.og ?? `/og-${lang}.jpg`, site).href} />
+    <meta property="og:image" content={shareImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={Astro.props.og ? title : t.meta.title} />
+    <meta property="og:image:alt" content={shareAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Anyconai" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareAlt} />
     <link rel="alternate" type="application/rss+xml" href={pagePath(lang, 'blog') + 'rss.xml'} title={t.blog.title} />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>

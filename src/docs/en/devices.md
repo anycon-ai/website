@@ -126,6 +126,16 @@ For a scan request, open the account menu and choose **Scan to approve a new dev
 
 > Only approve the device right in front of you. A request you didn't start can mean someone with access to your account is trying to reach your node: deny it.
 
+## Local direct connection
+
+When the browser and the node are on the **same machine**, you can send session traffic directly over an encrypted loopback connection. This is off by default.
+
+1. In that machine's paired browser, open **Node settings → Devices** and select **Local direct connection**.
+2. Allow local network access if your browser asks. Look for **Using a local direct connection**. If the connection drops, the browser switches back to the hub and retries in the background.
+3. To switch it off, use the same control and choose **Turn off in this browser only** or **Turn off on the node**.
+
+Sign-in, the device list and the Web UI code still come from the hub. Using the Web UI still means [trusting the hub operator](/docs/privacy/). To revoke a device, revoke it on the node too. A device revoked only on the hub can keep an existing direct connection.
+
 ## See, rename, and remove devices
 
 In the Web UI:

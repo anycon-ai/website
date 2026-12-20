@@ -33,7 +33,7 @@ This is the only installation that can [update itself](#update): the script leav
 To install a specific version or into another folder, set these on the `sh` side of the pipe:
 
 ```bash
-curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | ANYCON_VERSION=0.4.6 ANYCON_INSTALL_DIR=/opt/anycon/bin sh
+curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | ANYCON_VERSION=0.6.3 ANYCON_INSTALL_DIR=/opt/anycon/bin sh
 ```
 
 ### Homebrew (macOS, Linux)
@@ -50,7 +50,7 @@ Homebrew manages this installation, so you upgrade it with `brew upgrade anycon`
 irm https://github.com/anycon-ai/anycon/releases/latest/download/install.ps1 | iex
 ```
 
-It checks the checksum, installs to `%LOCALAPPDATA%\Programs\anycon\bin`, and adds that folder to your user `PATH`. No administrator rights are needed. Open a new terminal afterwards so the new `PATH` takes effect. To pin a version, run `$env:ANYCON_VERSION = '0.4.6'` first. On Windows the daemon can't update itself: to upgrade, run the same command again.
+It checks the checksum, installs to `%LOCALAPPDATA%\Programs\anycon\bin`, and adds that folder to your user `PATH`. No administrator rights are needed. Open a new terminal afterwards so the new `PATH` takes effect. To pin a version, run `$env:ANYCON_VERSION = '0.6.3'` first. On Windows the daemon can't update itself: to upgrade, run the same command again.
 
 ### From source
 
@@ -172,7 +172,7 @@ The daemon reconnects by itself after the machine wakes from sleep, but it can't
 anycon doctor
 ```
 
-`anycon doctor` runs its checks one by one and prints a fix for anything that fails: the configuration and keys, whether the hub is reachable, whether the daemon is running, the workspace folders, each agent and whether it is signed in, the service, the sleep setting, and whether a newer release exists. It exits with a non-zero code if a check fails. In the Web UI, the node's settings show its version and whether an update is available, in the **About** tab.
+`anycon doctor` runs its checks one by one and prints a fix for anything that fails: the configuration and keys, whether the hub is reachable, whether the daemon is running, the workspace folders, each agent and whether it is signed in, the service, the sleep setting, and whether a newer release exists. It exits with a non-zero code if a check fails. In the Web UI, **Node settings → About** shows the node's version and whether an update is available.
 
 Next, pair a device, if you didn't during `anycon init`: run `anycon pair` and enter the code in a browser. See [Pair browsers and phones](/docs/devices/).
 
@@ -193,7 +193,7 @@ The daemon can install the update itself. Start it in any of these ways:
   ```
 
   It checks for the latest release, asks you to confirm, and installs it. `anycon update --check` only shows what is available. `-y` skips the question.
-- In the Web UI, open the node's settings, go to the **About** tab, and choose **Update now**. A paired device can do this for the release the daily check found, unless you turn it off on the machine with `anycon config set update.remote false`.
+- In the Web UI, choose **Node settings → About** and select **Update now**. A paired device can do this for the release the daily check found, unless you turn it off on the machine with `anycon config set update.remote false`.
 - Turn on automatic installation on the machine. It is off by default:
 
   ```bash

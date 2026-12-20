@@ -11,8 +11,8 @@ A desktop workbench puts several coding agents in front of you. Anycon lets you 
 
 Here's the acceptance test for this guide. Add a product to a cart. Remove it. There's still a little red 1 in the corner of the screen. You'll fix that on a branch, load the actual development build on your phone, and try to break it again before asking for a pull request. Then you'll turn the regression check into a weekday task.
 
-![A request arrives on desktop and phone during a test fix](/blog/anycon-from-zero/hero-en.webp)
-*The same request on the desktop and the phone.*
+![A command request opens in Inbox on a phone, with a different project in the background](/blog/anycon-from-zero/hero-en.webp)
+*Example session in v0.6.3 · Approve the test command on your phone and check the result.*
 
 **Contents**
 
@@ -38,7 +38,7 @@ For a first pass, stop after chapter 4. If you already have a paired machine, ju
 ![Diagram showing the client, hub, daemon and who delivers the web code](/blog/anycon-from-zero/fig-1-en.webp)
 *The hub relays traffic between the client and the node.*
 
-This guide covers [Anycon v0.6.1](https://github.com/anycon-ai/anycon/releases/tag/v0.6.1), released and checked on December 15, 2026. The [repository](https://github.com/anycon-ai/anycon) is licensed under Apache-2.0. The host can be an Intel or Apple silicon Mac, a Linux box running x86_64 or arm64 with glibc 2.35 or later, or an x64 Windows machine running Windows 10 version 1809 or later.
+This guide covers [Anycon v0.6.3](https://github.com/anycon-ai/anycon/releases/tag/v0.6.3), released on December 19, 2026. The [repository](https://github.com/anycon-ai/anycon) is licensed under Apache-2.0. The host can be an Intel or Apple silicon Mac, a Linux box running x86_64 or arm64 with glibc 2.35 or later, or an x64 Windows machine running Windows 10 version 1809 or later.
 
 Think of a switchboard with two incoming calls. A background process on your workstation calls out to the hub. Your phone calls the same hub. The switchboard puts them in touch. The process is the daemon. A machine running one is a node. You don't need an inbound port on the workstation or a VPN client on the phone. You do need the workstation awake, connected and backed up.
 
@@ -124,7 +124,7 @@ A project answers “which directory?” A session answers “which conversation
 
 If the question is “who's blocked on me?”, open **Inbox**. Start with **Now** for permission requests, questions and plans. Look under **To review** for results that need a decision. **To-dos** is where you put something you don't want to start yet. You can capture a sentence and decide who should do it later.
 
-In a Git session, **Chat** gives you the conversation, **Changes** gives you the patch, and **Preview** gives you the running app. On a narrow screen, check the overflow menu. For a setting that affects what a particular machine allows, start with **Node settings**. For a notification problem on this phone, start with **Account settings**.
+In a Git session, **Chat** gives you the conversation, **Changes** gives you the patch, and **Preview** gives you the running app. On a narrow screen, check the overflow menu. Open the node menu at the top of the sidebar and select **Manage nodes**. Tap a node’s name to open its home page or **Settings** on the same row for **Node settings**. On your phone, open the sidebar from the top left first. Notifications and appearance live under **Account settings**.
 
 You'll only need the project, Inbox and those session tabs for the first fix.
 
@@ -137,12 +137,16 @@ Use a practice storefront with a cart. If you don't have the bug, ask the agent 
 
 ### Step 1. Set up a branch on your phone
 
-Open `shop` and tap **New session**. Expand the settings with the gear. Under **Work in**, choose **New worktree**. Set **Based on** to the branch with the bug. Leave **Branch** blank for an automatic name. The new directory might need its own dependencies. Ask the agent to follow the repository's setup instructions and check with you before touching credentials.
+Open `shop` and tap **New session**. Check the project above the message box. Open **Work in** beside it and choose **New worktree**. Set **Based on** to the branch with the bug. Leave **Branch** blank for an automatic name. The new directory might need its own dependencies. Ask the agent to follow the repository's setup instructions and check with you before touching credentials.
 
 ![UI illustration of New worktree, Based on, Branch and Permission mode in the session composer](/blog/anycon-from-zero/fig-8-en.webp)
 *UI illustration · Start from the branch that contains the bug.*
 
-Pick Claude Code and a permission mode that asks before actions you want to review. Give it a stopping point. Here's a prompt you can adapt before tapping **Send**.
+Tap the sliders below the message box to open **Session options**. Choose Claude Code and set **Permission mode** to **Always Ask**. On desktop, use the toolbar below the message box.
+
+New sessions and manual to-do dispatches preselect the last-used or default mode. If the node permits it, this can be a dangerous mode such as Claude Code’s **Bypass Permissions**. You’ll see a warning, with no further prompt when you send. Switching to a dangerous mode manually still requires confirmation.
+
+Give the agent a stopping point. Here's a prompt you can adapt before tapping **Send**.
 
 > Add a product, remove the last item, and look at the cart badge. The cart is empty but the badge still says 1. Write a failing test and show why it fails. Fix only this regression. Run the relevant tests, start the dev server in the background and tell me the port. Leave the changes uncommitted and don't push.
 
@@ -150,12 +154,14 @@ Pick Claude Code and a permission mode that asks before actions you want to revi
 
 Watch for a failure that actually demonstrates the problem. A missing dependency is a setup failure. A test expecting no badge and finding a 1 after the last removal is evidence for the fix. If the runner can't even start, ask the agent to resolve the setup problem and show the failing assertion before changing the implementation.
 
+After a turn finishes, four or more consecutive thinking and tool steps collapse into a summary. Expand it, then open the test command to read the output. To keep every step visible, select **Account settings → Appearance → Tool steps → Show all**. Tap a screenshot in the conversation to open it and tap again to see it at actual size.
+
 ### Step 3. Decide what to allow
 
-![UI illustration of Needs approval with the full command and working directory, using choices supplied by the agent](/blog/anycon-from-zero/fig-9-en.webp)
-*UI illustration · Check both the command and its directory.*
+![UI illustration of Needs approval with the test command and approval choices from Claude Code](/blog/anycon-from-zero/fig-9-en.webp)
+*Inside the session · Choose Allow to approve just this test run.*
 
-An action outside the current mode's permissions can put the session in **Needs approval**. In **Inbox → Now**, expand the card and check the node, directory and full command. If it's the test invocation you expected, choose the one-time approval offered by the agent. If it wants to reset a database, decline and ask for a disposable fixture instead.
+An action outside the current mode's permissions can put the session in **Needs approval**. In **Inbox → Now**, check the node and full command. If the agent provides a working directory, check that path too. If it's the test invocation you expected, select Claude Code’s **Allow** to approve it once. If it wants to reset a database, decline and ask for a disposable fixture instead.
 
 The agent supplies the choices. An action that's already allowed may run without prompting. If two paired devices have the request open, the first answer wins. There's no need to send a second approval from your desk.
 
@@ -191,7 +197,7 @@ Open the phone menu and tap the plus beside **To-dos**. On desktop, press `C`. W
 ![UI illustration of a project, work location, No push, no pull request and Hand over](/blog/anycon-from-zero/fig-13-en.webp)
 *UI illustration · Check the project, worktree and push setting.*
 
-Open the item and select **Let an agent handle it**. Choose Claude Code, a model and a permission mode. Keep the separate worktree and **No push, no pull request**. Expand the first message. Would someone who never saw the previous chat know what to test? Edit the note if necessary, then choose **Hand over**.
+Open the item and select **Let an agent handle it**. Choose Claude Code and a model. Check that **Permission mode** still says **Always Ask**. Keep the separate worktree and **No push, no pull request**. Expand the first message. Would someone who never saw the previous chat know what to test? Edit the note if necessary, then choose **Hand over**.
 
 The guard checks command forms. A push buried in a script can get past it. An agent without the option requires you to uncheck it before dispatch. For this exercise, pick an agent that supports it and keep the guard on.
 
@@ -235,7 +241,7 @@ Save and check the `judge` entry in `anycon doctor`. This section reloads withou
 ![UI illustration of Allowed projects, Concurrent sessions, Daily dispatches and Save scope](/blog/anycon-from-zero/fig-16-en.webp)
 *UI illustration · Start with one project and a limit of one in each field.*
 
-Open **Node settings → Twin**. In **Scope and budget**, select only `shop` under **Allowed projects**, and pick Claude Code as the agent. Set **Concurrent sessions** and **Daily dispatches** to one each for this first pass. Choose **Save scope**.
+Open **Node settings → Twin**. In **Scope and budget**, select only `shop` under **Allowed projects**, and pick the local Claude Code. Twin can currently dispatch only to this agent and cannot use mirrored agents. Set **Concurrent sessions** and **Daily dispatches** to one each for this first pass. Choose **Save scope**.
 
 The configuration above allows twenty calls per day across judgment tasks. One call might result in a question and no dispatch. A dispatch can start a session that runs for a while. The three controls limit different resources, so hitting one limit doesn't tell you how much of the others is left.
 
@@ -396,7 +402,7 @@ Pick a domain reachable from the node and your devices. Prepare DNS, a certifica
 
 ```sh
 docker run -d --name anycon-hub -p 127.0.0.1:8900:8900 -v anycon-data:/data \
-  -e ANYCON_PUBLIC_URL=https://hub.your-domain.com ghcr.io/anycon-ai/hub:0.6.1
+  -e ANYCON_PUBLIC_URL=https://hub.your-domain.com ghcr.io/anycon-ai/hub:0.6.3
 docker logs anycon-hub
 ```
 
@@ -422,6 +428,9 @@ Run `anycon doctor` on the node. Check `anycon service status` and inspect recen
 | Too many attempts | Code entry was rate limited | Wait a minute and generate a new code | [Troubleshooting § Too many attempts](/docs/troubleshooting/#too-many-attempts) |
 | A second machine won't pair | A device, node or daily pairing limit was reached | Inspect **Account settings → Quota** before removing anything | [Troubleshooting § The account has reached a limit](/docs/troubleshooting/#the-account-has-reached-a-limit) |
 | Remote clients fail but local commands work | The hub may be down | Use the local CLI socket on the host until service returns | [FAQ § What if the hub goes down?](/docs/faq/#what-if-the-hub-goes-down) |
+| Only some projects are unavailable | An external drive is disconnected or unresponsive | Keep working on other drives. Projects reappear within seconds of reconnecting the drive | [A workspace disk is unavailable](/docs/troubleshooting/#a-workspace-disk-is-unavailable) |
+
+If the primary workspace is unavailable, you can still start a temporary session without a project. Files go next to the data directory, under `~/.anycon-scratch/` by default. Existing sessions stay where they started. You cannot convert a fallback session into a project directly, even after reconnecting the drive. Copy the files you want to keep into a project.
 
 Skip reinitialization while you're still diagnosing. Keep the next two tables handy.
 
@@ -443,6 +452,7 @@ Skip reinitialization while you're still diagnosing. Keep the next two tables ha
 
 | Goal | Path |
 |---|---|
+| Open node settings | Node menu → Manage nodes → Settings |
 | Link a checkout | New project → Existing folder → Link folder |
 | Start a separate branch | New session → Work in → New worktree |
 | Answer a request or inspect a result | Inbox → Now or To review |

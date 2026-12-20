@@ -27,6 +27,10 @@ const s = d.sessions
 const ui = d.ui
 const w = d.work
 const tasks = [s.prompt, ...w.tasks]
+const run = new Date(2026, 11, 18, 9)
+const runDay = run.toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' })
+const runTime = run.toLocaleTimeString(lang, { timeStyle: 'short' })
+const runInfo = dicts[lang].figures.ui
 
 const tl = new Timeline()
 const wake = tl.wait(2)
@@ -34,23 +38,23 @@ const decisions = tasks.map(() => tl.wait(.65))
 const sent = tl.wait(2)
 const started = tl.wait(0.5)
 const thought = tl.wait(0.8)
-// 工具调用一条接一条：每条出现时转圈，下一条出现时转完
+// 跟 Web UI 的默认工具步骤一致：运行中的连续步骤只露出最近三步，回复开始时收成一行摘要。
 const tools = [
-  { label: s.read, mono: true, at: tl.wait(0.6) },
-  { label: s.search, mono: true, at: tl.wait(0.5) },
-  { label: 'src/rateLimit.js', mono: true, stats: [25, 0] as [number, number], at: tl.wait(0.6) },
-  { label: 'src/server.js', mono: true, stats: [18, 3] as [number, number], at: tl.wait(0.6) },
-  { label: 'test/rateLimit.test.js', mono: true, stats: [125, 0] as [number, number], at: tl.wait(0.6) },
-  { label: 'README.md', mono: true, stats: [5, 1] as [number, number], at: tl.wait(0.5) },
-  { label: s.test, mono: false, at: tl.wait(0.5) },
-]
+  { icon: 'thinking', label: ui.thought, at: thought },
+  { icon: 'file-text', label: ui.read, object: 'src/server.js', at: tl.wait(0.6) },
+  { icon: 'search', label: ui.search, object: ui.query, results: ui.noResults, at: tl.wait(0.5) },
+  { icon: 'file-pen', label: ui.edit, object: 'src/rateLimit.js', stats: [25, 0], at: tl.wait(0.6) },
+  { icon: 'file-pen', label: ui.edit, object: 'src/server.js', stats: [18, 3], at: tl.wait(0.6) },
+  { icon: 'file-pen', label: ui.edit, object: 'test/rateLimit.test.js', stats: [125, 0], at: tl.wait(0.6) },
+  { icon: 'file-pen', label: ui.edit, object: 'README.md', stats: [5, 1], at: tl.wait(0.5) },
+  { icon: 'square-terminal', label: s.test, at: tl.wait(0.5) },
+] as const
 const tested = tl.wait(1.6)
 tl.wait(0.3)
 const reply = tl.stream(s.reply)
 const done = tl.wait(0.3)
 const inbox = tl.wait(1.6)
 const scene = tl.scene(5)
-const ends = [...tools.slice(1).map((x) => x.at), tested]
 const running = win([sent, done])
 ---
 
@@ -86,21 +90,39 @@ const running = win([sent, done])
         <div class="flex">
           <div class="flex-1 p-4">
             <p class="work-label">{w.todos_groups_open}　3</p>
-            {tasks.map(task => <div class="work-box">{task}<div class="mt-2 flex items-center gap-2 text-xs text-fg-muted"><Icon name="bot" />Twin · mac-mini · api-gateway</div></div>)}
+            {tasks.map(task => <div class="work-box">{task}<div class="mt-2 flex items-center gap-2 text-xs text-fg-muted"><Icon name="blend" />Twin · mac-mini · api-gateway</div></div>)}
           </div>
           <p class="d-only flex-1 border-l border-border p-6 text-sm text-fg-muted">{w.todos_pickOne}</p>
         </div>
       </div>
       <div {...win([wake,sent])}>
-        <div class="work-bar"><Icon name="bot" />Twin　<span class="text-fg-muted">{w.rules_title}　{w.flows_title}</span></div>
-        <div class="mx-auto max-w-2xl p-5">
-          <b>{w.twin_runs}</b>
+        <div class="work-bar">
+          <Icon name="menu" class="m-only size-5 text-fg-muted" />
+          <span class="flex h-full items-center gap-1.5 border-b-2 border-accent px-2 text-fg-strong"><Icon name="blend" />{ui.twin}</span>
+          <span class="flex items-center gap-1.5 text-fg-muted"><Icon name="scroll-text" />{w.rules_title}</span>
+          <span class="flex items-center gap-1.5 text-fg-muted"><Icon name="workflow" />{w.flows_title}</span>
+        </div>
+        <div class="mx-auto max-w-2xl p-4 text-sm">
+          <h3 class="work-label">{w.twin_runs}</h3>
+          <div class="mt-2 flex items-center gap-2 font-medium">
+            <Icon name="chevron-down" class="size-3.5 text-fg-muted" />{runDay}
+            <span class="text-xs font-normal text-fg-muted">{w.dayRuns}</span>
+            <Icon name="trash" class="ml-auto text-fg-muted" />
+          </div>
           <div class="work-box">
-            <div class="flex items-center gap-2 text-fg-muted"><Icon name="chevron-down" />09:00 · {w.twin_trigger_tick} · {w.twin_result_done}</div>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="size-2 rounded-full bg-success"></span>{runTime}
+              <span class="text-fg-muted">{w.twin_trigger_tick} · {w.twin_result_done}</span>
+              <span class="ml-auto flex items-center gap-2 text-xs text-fg-muted">
+                {runInfo.processed.replace('{{count}}', String(tasks.length))} · {runInfo.runJudges.replace('{{count}}', '3')}
+                <Icon name="chevron-down" class="size-3.5" />
+              </span>
+            </div>
+            <p class="mt-2 border-t border-border pt-2 text-xs text-fg-muted">{w.twin_agentWritten}</p>
             {tasks.map((task,i) => <div class="mt-2 rounded border border-border p-2" {...from(decisions[i])}>
               <p class="text-accent-text">{task}</p><p>{[w.twin_action_dispatch,w.twin_action_ask_user,w.twin_action_wait][i]}</p>
               <p class="mt-1 text-fg-muted">{w.reasons[i]}</p>
-              {i===1 && <p>{w.question} · {w.options.join(' / ')}</p>}
+              {i===1 && <><p>{w.question}</p><ul class="list-inside list-disc">{w.options.map(option => <li>{option}</li>)}</ul></>}
             </div>)}
           </div>
         </div>
@@ -114,42 +136,38 @@ const running = win([sent, done])
             { tone: 'accent', label: ui.running, pulse: true, attrs: running },
             { tone: 'neutral', label: ui.idle, attrs: from(done) },
           ]}
-          views={{ chat: from(sent), count: from(done) }}
+          views={{ chat: from(sent), count: { attrs: from(done), value: 4 } }}
         />
         <div class="chat">
           <div class="chat-col">
             <User text={s.prompt} attrs={from(sent)} />
             <p class="border-t border-border pt-4 text-sm text-fg-subtle" {...from(started)}>{s.started}</p>
             <div class="tools" {...from(thought)}>
-              <div class="tool">{ui.thought}<Icon name="chevron-right" class="size-3.5" /></div>
-              {
-                tools.map((x, i) => (
-                  <Tool label={x.label} mono={x.mono} stats={x.stats} attrs={from(x.at)} spin={win([x.at, ends[i] ?? done])} />
-                ))
-              }
+              {tools.slice(3).map(({ at }, i) => (
+                <Tool icon="list-tree" label={i === 0 ? ui.earlierOne : ui.earlier.replace('{{count}}', String(i + 1))} attrs={win([at, tools[i + 4]?.at ?? reply.a])} />
+              ))}
+              {tools.map(({ at, ...tool }, i) => (
+                <Tool {...tool} attrs={win([at, tools[i + 3]?.at ?? reply.a])} spin={i === 0 ? undefined : win([at, tools[i + 1]?.at ?? tested])} />
+              ))}
+              <Tool icon="list-tree" label={ui.summary} attrs={from(reply.a)} />
             </div>
             <Reply text={s.reply} attrs={text(reply)} />
             <TurnEnd text={s.footer} attrs={from(done)} />
           </div>
         </div>
-        <Composer
-          lang={lang}
-          placeholders={[{ text: ui.placeholder }]}
-          stop={running}
-        >
-          <div class="d-only mb-2 flex items-center justify-end gap-3" {...from(started)}>
-            <span class="flex items-center gap-1 text-xs text-fg-subtle"><Icon name="flag" class="size-3.5" />{ui.notify}</span>
+        <Composer lang={lang} stop={running}>
+          <span class="flex min-w-0" {...from(started)}>
             <Branch branch={s.branch}><span class="fx-none" {...from(done)}>· {ui.uncommitted}</span></Branch>
-          </div>
+          </span>
         </Composer>
       </div>
       <div {...from(inbox)}>
         <div class="work-bar"><Icon name="inbox" />{ui.inbox}</div>
         <div class="inbox-split">
-          <div class="p-5">
+          <div class="p-4">
             <h3 class="work-label">{w.inbox_sections_now}　1</h3>
             <div class="work-box selected">
-              <div class="mb-2 flex items-center gap-2 text-warning"><Icon name="bot" />{w.twin_questionTitle}</div>
+              <div class="mb-2 flex items-center gap-2 text-warning"><Icon name="blend" />{w.twin_questionTitle}</div>
               {tasks[1]}
               <p class="mt-1 text-xs text-fg-muted">mac-mini · api-gateway</p>
 

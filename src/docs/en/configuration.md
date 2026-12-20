@@ -65,9 +65,9 @@ The daemon notices changes to the file within a second, whichever way you make t
 
 ### From the Web UI
 
-**Node settings → Limits** lists the settings you can change from any paired device, such as how many sessions run at once or when an unanswered approval is denied. They apply right away.
+Open the node menu at the top of the sidebar, choose **Manage nodes**, then **Settings** beside your machine. **Node settings → Limits** lists the settings you can change from any paired device, such as how many sessions run at once or when an unanswered approval is denied. They apply right away.
 
-A few switches that protect the machine can only be turned off from there: dangerous permission modes, dev server preview, and Twin. Turning them back on takes `anycon config set` on the machine itself. Agent commands, folders, and the hub address can only be changed on the machine.
+A paired device can turn off dangerous permission modes, dev server preview or Twin. Turning them back on from that device requires the node password. Adding a path under **Node settings → Workspace → Folders that can be linked** also requires it. Only the machine itself can change the workspace roots, hub address and agent commands, or enable [remote checks](/docs/mirror/).
 
 Per-agent settings are under **Node settings → Agents**. See [Agents](/docs/agents/).
 
@@ -76,7 +76,7 @@ Per-agent settings are under **Node settings → Agents**. See [Agents](/docs/ag
 Most settings apply as soon as you save them. The main exceptions, read only when the daemon starts, are:
 
 - `hub.url` and `hub.name`
-- `workspace.root`, `workspace.extra_roots`, and the trash and scratch retention days
+- `workspace.root` and `workspace.extra_roots`
 - `command` and `env` of Claude Code, Codex, and Antigravity CLI, and `agents.env`. Everything under `agents.acp.` applies right away.
 - `log.retention_days`
 
@@ -98,7 +98,8 @@ These are the settings you are most likely to change. Durations are written like
 | `workspace.root` | `~/anycon` | The main folder for projects. Restart. |
 | `workspace.extra_roots` | `[]` | More folders whose subfolders are projects, such as `'["/Volumes/work/projects"]'`. Restart. See [Projects](/docs/projects/). |
 | `workspace.link_roots` | `["~"]` | Where you may link existing folders as projects. `[]` turns linking off. |
-| `workspace.trash_retention_days` | `30` | How long deleted projects stay in the trash. Restart. |
+| `workspace.trash_retention_days` | `30` | Days to keep deleted projects in the trash. `0` disables automatic cleanup. |
+| `workspace.scratch_retention_days` | `7` | Days to keep files from ended temporary sessions. `0` disables automatic cleanup. |
 | `sessions.max_concurrent` | `6` | How many sessions can run a turn at the same time. The rest wait in a queue. |
 | `sessions.idle_timeout` | `20m` | How long an idle agent process stays alive. `0` keeps it running. |
 | `sessions.max_attachment_bytes` | `10MiB` | The largest single attachment. |
@@ -139,7 +140,7 @@ The daemon reads these from its own environment, for example when you run `anyco
 
 A few minutes after it starts, and then about once a day, the daemon asks `https://anycon.ai/releases.json` whether a newer release exists. If there is one, you see it in `anycon doctor`, under **Updates** in **Node settings → About**, and in the daemon's log. The check only reports the new version. The daemon installs it by itself only if you turn on `update.auto`. [Install the daemon](/docs/install/#update) explains how to update, and which installations can update themselves.
 
-The request carries only a `User-Agent` with the version, OS, and architecture, such as `anycon/0.4.6 (macos; aarch64)`. It carries no account, device, or node identifier and no session content. anycon.ai's server and the network provider in front of it see the request's IP address and time. The project keeps these requests in an access log for at most 30 days, uses them to count active daemons by country, version, and platform, and afterwards keeps only the counts.
+The request carries only a `User-Agent` with the version, OS, and architecture, such as `anycon/0.6.3 (macos; aarch64)`. It carries no account, device, or node identifier and no session content. anycon.ai's server and the network provider in front of it see the request's IP address and time. The project keeps these requests in an access log for at most 30 days, uses them to count active daemons by country, version, and platform, and afterwards keeps only the counts.
 
 Only the daemon makes this request on a schedule. `anycon update` makes the same request when you run it and the daemon is not running. The other `anycon` commands, `anycon mcp`, and the SDK never contact anycon.ai. If the check fails, nothing else is affected.
 

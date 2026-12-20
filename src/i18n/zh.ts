@@ -6,8 +6,13 @@ export const zh: Dict = {
   htmlLang: 'zh-CN',
   otherLang: { label: 'English' },
   meta: {
-    title: 'Anycon — 给自己建一个分身：重复的活交给它，决定留给你',
-    description: '开发机主动连到 hub，不用 VPN，不用公网 IP。用手机让 agent 改代码，把重复的活交给 Twin 和流程，自己批准和验收。开源，可自建，端到端加密。'
+    title: 'Anycon · 用轻薄本远程开发，无需 VPN',
+    description: '让家里的 Mac mini 跑 Claude Code 或 Codex。出门带轻薄本，打开浏览器就能派任务、批准命令、看改动和预览网页。开源，可自建。'
+  },
+  share: {
+    first: '主机放家里，', second: '轻薄本写代码。',
+    detail: 'Claude Code · Codex · 无需 VPN',
+    alt: '轻薄本的浏览器显示家里 Mac mini 上的代码改动。通过 Anycon 使用 Claude Code 和 Codex，无需 VPN。'
   },
   figures: {
     "approval": "审批",
@@ -115,18 +120,18 @@ export const zh: Dict = {
     description: '从清单到验收，看看你和 coding agent 可以怎样分工。',
   },
   cta: {
-    heading: '今晚就交给它一项。', body: '在跑 agent 的机器上装好 anycon，记下那件你每周都在重复的事，交给 Twin。明天早上来验收。',
+    heading: '用轻薄本试跑一次测试。', body: '在家里的开发机上安装 Anycon，配对轻薄本和手机。用轻薄本发出测试任务，再用手机打开同一个会话看结果。',
   },
   nav: { docs: '文档', github: 'GitHub', publicHub: '公共 hub', security: '安全', install: '安装' },
   hero: {
     tags: ['不用 VPN', '不用公网 IP', '手机上不用装 app'],
-    title: '给自己建一个分身。',
-    titleAccent: '重复的活交给它，决定留给你。',
-    lead: 'Anycon 跑在你自己的机器上，用你已经登录的 Claude Code、Codex 和其他 coding agent。把清单交给 Twin，它判断每一项该怎么办，开会话去做；大一点的活交给流程，让几个 agent 接力。等你的只有两件事：批准和验收，手机上就能做。那台机器自己连出来，不用 VPN，不用公网 IP。',
+    title: '开发机留在家里。',
+    titleAccent: '出门带台轻薄本，打开浏览器就能开发。',
+    lead: '让 Claude Code 或 Codex 在家里的 Mac mini 上改代码、跑测试。你在轻薄本上看代码改动、预览网页，换到手机也能批准命令。',
     primary: '试用公共 hub',
     secondary: '自建',
-    tertiary: '在 GitHub 上查看',
-    status: 'v0.6 · Apache-2.0 · 支持 Claude Code、Codex、Antigravity 和 ACP agent',
+    tertiary: 'GitHub',
+    status: 'v0.6.3 · 开源 · Apache-2.0',
     whatsNew: '更新了什么',
   },
   demo: {
@@ -152,6 +157,7 @@ export const zh: Dict = {
       "inbox_sections_now": "现在",
       "inbox_sections_review": "待验收",
       "twin_runs": "运行记录",
+      "dayRuns": "1 次",
       "twin_action_dispatch": "派发",
       "twin_action_ask_user": "问你",
       "twin_action_wait": "等待",
@@ -223,25 +229,25 @@ export const zh: Dict = {
         "v3"
       ],
       "reasons": [
-        "The rate limit and endpoint are specified.",
-        "The target version is missing.",
-        "Wait for the release freeze to end."
+        "接口和限额已明确，可以动手。",
+        "还缺目标版本。",
+        "等发布冻结期结束后再清理。"
       ],
-      "goal": "给订单导出加上 CSV",
+      "goal": "把订单导出为 CSV",
       "plan": [
         [
-          "CSV encoder",
-          "Quote fields",
-          "Commas round-trip"
+          "CSV 编码",
+          "给字段加上引号",
+          "含逗号的字段能原样读回"
         ],
         [
-          "Export route",
-          "Wire up GET",
-          "Returns CSV"
+          "导出接口",
+          "接入 GET 请求",
+          "返回 CSV 文件"
         ]
       ],
-      "notes": "Escape embedded quotes.",
-      "fix": "Doubled embedded quotes and added a test."
+      "notes": "字段里的双引号需要转义。",
+      "fix": "已将双引号写成两个，并补了测试。"
     },
     ui: {
       inbox: '待处理',
@@ -252,11 +258,19 @@ export const zh: Dict = {
       running: '运行中',
       idle: '空闲',
       needsApproval: '等待审批',
-      online: '在线',
       placeholder: '给 agent 发消息…',
       more: '更多',
       notify: '完成后提醒',
       thought: '思考了 2 秒',
+      allowed: '已允许',
+      edit: '编辑',
+      read: '读取',
+      search: '搜索',
+      query: '「rateLimit」',
+      noResults: '0 个结果',
+      earlierOne: '前面还有 1 步',
+      earlier: '前面还有 {{count}} 步',
+      summary: '8 步 · 编辑 4 · 思考 1 · 读取 1 · 搜索 1 · 运行 1',
       waiting: '等待中',
       cwd: '目录',
       details: '详情',
@@ -274,6 +288,7 @@ export const zh: Dict = {
       untracked: '未跟踪',
       added: '新增',
       uncommitted: '4 个未提交',
+      oneUncommitted: '1 个未提交',
       ahead: '领先 1',
       now: '现在',
       // 左栏底部的 Twin 入口：名字和它现在的状态，照抄 Web UI
@@ -281,6 +296,7 @@ export const zh: Dict = {
       twinStatus: '处理中 0 项 · 等你 0 项 · 开着',
     },
     sidebar: {
+      times: { now: '刚刚', billing: '5 分', storefront: '3 时' },
       billing: '主分支上的单元测试挂了，查一下原因并修好。',
       pipeline: '每天夜里跑哪些任务，按什么顺序？',
       storefront: '在后台启动开发服务器',
@@ -291,8 +307,6 @@ export const zh: Dict = {
       // 提示词里的英文单词是 POST、orders、API、key
       branch: 'anycon/post-orders-api-key',
       started: '已在 worktree anycon/post-orders-api-key 中开始（基于 main）',
-      read: '读取 src/server.js',
-      search: '搜索「rateLimit」→ 0 个结果',
       test: 'Run the test suite',
       reply:
         '已给 `POST /orders` 加上按 key 限流：任意 60 秒内最多 10 次，第 11 次返回 `429` 并带上 `Retry-After`，其他 key 不受影响。15 个测试全部通过，其中 11 个是新加的。改动还没提交，在 `anycon/post-orders-api-key` 的 worktree 里。',
@@ -302,15 +316,8 @@ export const zh: Dict = {
       // 提示词里没有英文单词，daemon 随机取了一个名字
       branch: 'anycon/steady-heron',
       started: '已在 worktree anycon/steady-heron 中开始（基于 main）',
-      list: 'List files and recent commit changes',
-      inspect: 'Show last commit, sources, and run tests',
-      cwd: '/Users/robin/anycon/billing-service/.anycon/worktrees/steady-heron',
       pushTitle: '主分支上的单元测试挂了，查一下原因并修好。 在等你审批',
       pushBody: '来自 mac-mini',
-      resolvedHere: 'Run command — 已由 你 允许 (Allow)',
-      resolvedElsewhere: 'Run command — 已由 iPhone 允许 (Allow)',
-      read: '读取 billing/invoices.py',
-      rerun: 'Run the tests again',
       reply: '找到了：`invoice_total()` 先把每一行取整再相加，有些总额会差一分钱。现在改成最后只取整一次。24 个测试全部通过。',
       footer: '用时 1 分 48 秒 · 改了 1 个文件 · claude-opus-5-5',
     },
@@ -376,7 +383,7 @@ export const zh: Dict = {
         title: '只有两端能完成的握手',
         body: '新设备和 daemon 经 hub 交换三条 Noise 握手消息。预共享密钥在第三条混入，没有配对码就完成不了握手；默认的 16 位配对码即使面对恶意 hub 也扛得住离线穷举。之后每次重连用 Noise IK，一个往返。',
         spec: ['Noise_XXpsk3_25519_ChaChaPoly_BLAKE2s', '重连：Noise_IK'],
-        summary: '动画示意：三条握手消息在 MacBook 和 Mac mini 上的 daemon 之间往返，hub 只负责转交。第三条带上预共享密钥。它到达之后，两端都拿到会话密钥，加密通道建立。',
+        summary: '动画示意：三条握手消息在 MacBook 和 Mac mini 上的 daemon 之间往返，hub 只负责转交。第三步，两端各自使用预共享密钥，密钥留在设备上。它到达之后，两端都拿到会话密钥，加密通道建立。',
       },
       {
         title: '路上是密文，历史留在家里',
@@ -411,21 +418,21 @@ export const zh: Dict = {
   },
   why: {
     network: ['VPN', '公网 IP', '端口转发'],
-    overview: '为什么要这样分工',
+    overview: '出门前，用手机热点试连一次',
     read: '读这一篇',
     setup: '设置 Twin',
     rule: '先写失败的测试',
     steps: [
-      {"title": "交出去", "body": "把每周都要做的事记进清单，设好重复时间。"},
-      {"title": "它去做", "body": "Twin 挑出能开工的项，派会话去做。"},
-      {"title": "你来定", "body": "在手机上答复请求，看过改动再决定收不收。"},
+      {"title": "在家里配对", "body": "在开发机上运行 anycon init，把轻薄本和手机的浏览器配对。"},
+      {"title": "在外面开工", "body": "用轻薄本打开项目，让 agent 在家里的环境里修一个失败的测试。"},
+      {"title": "换台设备继续", "body": "手机上核对并批准测试命令。回到轻薄本，打开同一个会话看改动。"},
     ],
     items: [
-      {"label": "远程开发", "title": "项目在那台机器上，你在任何地方。不用 VPN。", "body": "在手机浏览器里克隆仓库，让 agent 改代码。看完改动，让它提交、开 PR，全程用这一个网页，不用回到机器前，也不用配网络。"},
+      {"label": "远程开发", "title": "家里的项目，出门也能接着做。", "body": "浏览器和开发机都主动连接 hub，无需给家里的路由器开端口。通过 Anycon 看会话、改动和网页预览。需要操作桌面应用或处理系统弹窗时，保留远程桌面等备用方式。"},
       {"label": "分身", "title": "每个工作日早上九点，有人替你把活派出去了。", "body": "等你打开清单，昨晚失败的测试可能已经修好了。给 Twin 配好做判断的模型，把检查测试的周期项交给它。"},
       {"label": "流程", "title": "一个规划，一个动手，一个挑毛病。", "body": "你在清单项上开始「规划、实现、审查」，看过计划再放行。每一条没审过就带着意见再改，最多三轮。"},
       {"label": "各司其职", "title": "写代码的和审代码的，不该是同一个模型。", "body": "让 Claude Code 写，让 Codex 找漏掉的边界情况。流程里的每个角色都可以单独选 agent、模型和思考等级。"},
-      {"label": "敢放手", "title": "它什么都能替你做，除了点「允许」。", "body": "权限请求等你答复。Twin 派出的会话不 push、不开 PR，改动留在分支上等你验收。"},
+      {"label": "敢放手", "title": "它什么都能替你做，除了点「允许」。", "body": "Twin 用本机的 Claude Code 执行任务，开启「不 push、不开 PR」选项。权限请求由你答复，改动留在分支上等你验收。"},
       {"label": "越用越像你", "title": "你上次说「不」的理由，它记下了。", "body": "「先写失败的测试」只要说一次。答复时点「记成规则」，改好保存，之后派出的会话就会带上它。"},
       {"label": "你的订阅", "title": "你睡着的八小时，订阅也在睡。", "body": "今晚让 Twin 把依赖升级派给你已经登录的 agent。每天最多派几次，由你设。"},
       {"label": "你的机器", "title": "agent 应该待在代码待的地方。", "body": "复现一个数据库错误，直接用本机的库和工具。agent 就在你的项目目录里动手。"},
@@ -461,14 +468,14 @@ export const zh: Dict = {
       },
       {
         title: '安装并设置 daemon',
-        body: '在跑 agent 的那台机器上执行。anycon init 会问 hub（默认就是公共 hub）、工作区文件夹和这台机器的名字，每项按回车就用默认值。然后它问要不要在后台启动 daemon 并在登录时自动启动，以及要不要打印配对码。hub 的首次设置页面也会按你的平台给出命令。',
+        body: '先在开发机上安装并登录一个支持的 agent。以下命令适用于 macOS 和 Linux，Windows 命令见安装指南。运行 anycon init，按回车采用默认的 hub、工作区和机器名。选择立即启动 daemon、登录时自启，并获取配对码。',
         code: `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"    # 新机器上 ~/.local/bin 可能还不在 PATH 里
-anycon init               # 引导设置：hub、工作区、名字、daemon、配对码`,
+export PATH="$HOME/.local/bin:$PATH"
+anycon init`,
       },
       {
         title: '输入配对码',
-        body: '回到浏览器，输入 anycon init 打印的 16 位配对码，或打开配对链接。~/anycon/ 下的每个文件夹现在都是一个可以在任何地方操作的项目。手机和其他浏览器也用同样的方式配对。',
+        body: '在轻薄本或手机的浏览器输入 16 位配对码，或打开配对链接。选一个项目，核对权限模式，再发送第一条消息。用 anycon pair 为其他设备生成新码。',
         code: null,
       },
     ],
@@ -485,19 +492,19 @@ anycon init               # 引导设置：hub、工作区、名字、daemon、�
     steps: [
       {
         title: '启动 hub',
-        body: '可以和 agent 在同一台机器上，也可以放在两边都能访问的任何地方。TLS 和域名由你的反向代理处理。',
-        code: `docker run -d --name anycon-hub -p 8900:8900 -v anycon-data:/data \\
-  -e ANYCON_PUBLIC_URL=https://hub.example.com ghcr.io/anycon-ai/hub:latest
-docker logs anycon-hub    # 首次启动会打印一次管理员 token`,
+        body: '下面的命令只在本机开放 HTTP 端口。请在同一台机器上配置 TLS 反向代理，把 hub.example.com 换成你的域名。首次启动时日志会打印一次管理员 token。',
+        code: `docker run -d --name anycon-hub -p 127.0.0.1:8900:8900 -v anycon-data:/data \\
+  -e ANYCON_PUBLIC_URL=https://hub.example.com ghcr.io/anycon-ai/hub:0.6.3
+docker logs anycon-hub`,
       },
       {
         title: '安装并配对 daemon',
-        body: '在跑 agent 的那台机器上执行。也可以只运行 anycon init，在问 hub 的那一步输入你的 hub 地址。',
+        body: '在运行 agent 的 Mac 或 Linux 机器上执行。将示例域名换成自己的 hub 地址。也可以运行 anycon init，按提示填写地址并启动服务。',
         code: `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"    # 新机器上 ~/.local/bin 可能还不在 PATH 里
+export PATH="$HOME/.local/bin:$PATH"
 anycon init --hub https://hub.example.com --workspace ~/anycon --name mac-mini --yes
-anycon service install    # 在后台运行 daemon，登录时自动启动
-anycon pair               # 打印 16 位配对码和配对链接`,
+anycon service install
+anycon pair`,
       },
       {
         title: '在浏览器里打开 hub',
@@ -594,6 +601,10 @@ anycon pair               # 打印 16 位配对码和配对链接`,
       faq: [
         { q: '支持哪些 Codex 版本？', a: 'codex-cli 0.157.0 及以上。Anycon 通过 codex app-server 和它通信。' },
         {
+          q: '为什么新会话已经选了 Full Access？',
+          a: '新会话和手动派发的清单项会沿用上次使用的权限模式或默认模式。如果节点允许，Full Access 也会被预选。此时页面会显示警告，发送前不会再次要求确认。请先核对模式，Full Access 下 Codex 可以直接修改文件和运行命令。',
+        },
+        {
           q: '自定义的 model_provider 能用吗？',
           a: '能。~/.codex/config.toml 里设的模型即使不在 Codex 的模型列表里，也会作为选项出现。Codex 0.168 及以上，每个会话一直用它开始时的服务商，切换 model_provider 只影响新会话。',
         },
@@ -664,9 +675,9 @@ anycon pair               # 打印 16 位配对码和配对链接`,
     metaDescription:
       'Claude Code、Codex、Antigravity CLI 走原生 adapter；OpenCode、Gemini CLI、Goose、Kimi Code、Qwen Code、Cursor、GitHub Copilot、Pi 以及其他 ACP agent 走 ACP adapter。都能在手机浏览器里驱动。',
     eyebrow: '支持的 agent',
-    title: '你机器上的每个 agent，',
+    title: '你常用的编程 agent，',
     titleAccent: '都在同一个页面里。',
-    lead: '只要 agent 在你的机器上装好并登录了，Anycon 就能运行它。Claude Code、Codex 和 Antigravity CLI 有原生 adapter，能控制的最多；所有说 Agent Client Protocol（ACP）的 agent 共用一个 adapter。',
+    lead: '先在开发机上安装并登录要用的 agent。Claude Code、Codex 和 Antigravity CLI 各有原生适配器。OpenCode 等工具通过 ACP v1 接入，可用的模型、权限模式和操作取决于对应的 agent。',
     shotAlt: 'Anycon 的待处理页：一条等待批准的命令，带「允许」和「拒绝」按钮，旁边是一项已完成、等待验收的待办',
     tableHeading: 'Anycon 现在能运行的 agent',
     cols: { agent: 'Agent', how: 'Adapter', command: '命令', notes: '说明' },
@@ -749,21 +760,21 @@ anycon agents    # 列出 daemon 找到的 agent`,
         {
           title: '一句话',
           paragraphs: [
-            'Anycon 让你用自己机器上的 coding agent 建一个分身，把重复的活交给它，批准和验收留给你。',
+            'Anycon 让 Claude Code 或 Codex 在家里的开发机上运行，出门用轻薄本或手机打开浏览器就能接着工作，无需 VPN。',
           ],
         },
         {
           title: '一段话',
           paragraphs: [
-            'Anycon 跑在你自己的机器上，用你已经登录的 Claude Code、Codex 和其他 coding agent。把清单交给 Twin，它判断每一项该怎么办，开会话去做；大一点的活交给流程，让几个 agent 接力。等你的只有两件事：批准和验收，手机上就能做。那台机器自己连出来，不用 VPN，不用公网 IP。',
+            '把开发机留在家里，出门只带轻薄本。打开浏览器，让 Claude Code 或 Codex 在原来的项目里改代码、跑测试，直接看改动和网页预览。把每周的检查交给 Twin，复杂任务用流程安排实现和审查。打开「待处理」，就能批准命令、回答问题、验收改动。',
           ],
         },
         {
           title: '三段话',
           paragraphs: [
-            '开发机主动出站连到 hub，不用 VPN，也不用公网 IP。你在手机浏览器里就能给它派活。每周都要检查依赖更新，可以只记一次。Anycon 的 Twin 到点查看清单，在你选定的项目里派会话去做，拿不准的事就问你。',
+            '轻薄本和手机都能接上家里的同一个项目。浏览器和开发机各自主动连接 hub，无需 VPN 或公网 IP。每周都要检查依赖更新，可以只记一次。Anycon 的 Twin 到点查看清单，在你选定的项目里派会话去做，拿不准的事就问你。',
             '大一点的改动，你可以从清单项开始一个流程。一个 agent 先拆出计划，你确认后再逐条实现和审查。审查意见会带到下一轮。',
-            'Anycon 运行你机器上已经登录的 Claude Code、Codex 等 coding agent。Twin 不能批准权限请求，它派出的会话不 push、不开 PR。你用手机浏览器就能答复请求、验收改动。Anycon 以 Apache-2.0 发布，hub 可以自建。',
+            'Anycon 运行你机器上已经登录的 Claude Code、Codex 等 coding agent。Twin 不能批准权限请求。它用节点本机的 Claude Code 派发任务，并开启「不 push、不开 PR」选项。你用手机浏览器就能答复请求、验收改动。Anycon 以 Apache-2.0 发布，hub 可以自建。',
           ],
         },
       ],
@@ -773,9 +784,9 @@ anycon agents    # 列出 daemon 找到的 agent`,
       items: [
         {
           term: '是什么',
-          desc: ['Anycon 让你用自己机器上的 coding agent 建一个分身，把重复的活交给它，批准和验收留给你。'],
+          desc: ['Anycon 让 Claude Code 或 Codex 在家里的开发机上运行，出门用轻薄本或手机打开浏览器就能接着工作，无需 VPN。'],
         },
-        { term: '版本系列', desc: ['v0.6'] },
+        { term: '当前版本', desc: ['v0.6.3'] },
         { term: '许可证', desc: ['Apache-2.0'] },
         {
           term: '目前的形态',
@@ -802,7 +813,7 @@ anycon agents    # 列出 daemon 找到的 agent`,
         },
         {
           term: '手机怎么连',
-          desc: ['用任何现代浏览器打开一个网页，什么都不用装：不用应用商店，不用 VPN app，不用 SSH 客户端。要不要添加到主屏幕随你。'],
+          desc: ['用任何现代浏览器打开一个网页，什么都不用装：不用应用商店，不用 VPN app，不用 SSH 客户端。iPhone 和 iPad 上要接收推送，先添加到主屏幕。'],
         },
         {
           term: '机器怎么连',
@@ -829,7 +840,7 @@ anycon agents    # 列出 daemon 找到的 agent`,
         '判断后端只有你配了才用。配了之后，Twin 和规则提炼会把清单项、规则和会话摘录发给它：api 后端由 daemon 经 HTTPS 直接发给你配置的模型服务，不经 hub；agent 后端由本机的 agent CLI 发给它自己的模型服务。',
       ],
       moreBefore: '这里只是要点。全文在 ',
-      moreAfter: '：账号里存了什么、hub 的管理员看得到什么和能做什么、浏览器里存了什么、配对短码、dev server 预览、已配对设备能改哪些节点设置、daemon 检查和安装更新时联系谁，以及 MCP、清单、规则、Twin 和 Twin 连接各自的确切限制。',
+      moreAfter: '：账号里存了什么、hub 的管理员看得到什么和能做什么、浏览器里存了什么、配对短码、dev server 预览、已配对设备能改哪些节点设置、daemon 检查和安装更新时联系谁，以及 MCP、清单、规则、Twin、镜像、流程和远程检查的权限边界。',
       threatBefore: '威胁模型见 ',
       threatMid: ' 和 ',
       threatAfter: '。',
@@ -847,18 +858,21 @@ anycon agents    # 列出 daemon 找到的 agent`,
     },
     media: {
       heading: '图片和视频',
-      lead: '可以自由使用，署名与否都行。点图片打开原图。',
+      lead: '截图和动图使用 0.6.3 界面和示例会话。点图片打开原图，可自由使用，无需署名。',
       videoHeading: '讲解视频',
       videoLabel: 'Anycon 讲解视频，中文字幕',
       videoCaption: '74 秒，竖屏（1080 × 1920），字幕在画面里，没有声音。讲 Anycon 做什么、daemon 怎么连到 hub、端到端加密、自建，以及支持的 agent。',
       videoDownloads: '下载 MP4',
-      videoFiles: { en: '英文版', zh: '中文版' },
+      mediaLabels: { en: '英文版', zh: '中文版' },
       videoPrivacyBefore: '视频里对加密只简短说了一句。完整的说法，包括 Web UI 的代码由 hub 下发，见本页的',
       videoPrivacyLink: '隐私要点',
       videoPrivacyAfter: '一节。',
+      shareHeading: '首页分享卡',
       imagesHeading: '截图和示意图',
       images: [
         { file: 'hero.webp', caption: '动图：请求到了，在手机上点允许，agent 把失败的测试修好。', alt: '动图：手机在前，后面是桌面上的 Anycon Web UI。「待处理」本来是空的，agent 的权限请求到了，点开会话，点了三次「允许」，agent 把失败的测试修好' },
+        { file: 'mobile.webp', caption: 'Twin 分拣清单，你在手机上回答问题、验收改动。', alt: '三张手机画面依次展示 Twin 运行记录、待处理中的问题和代码改动' },
+        { file: 'flow.webp', caption: '用「规划、实现、审查」流程给订单加上 CSV 导出。', alt: '你批准计划，Claude Code 实现，Codex 要求返工，修好后由你验收' },
         { file: 'phone.webp', caption: '手机上：一个已完成的会话、一个等待批准的请求，以及清单。', alt: '三个手机界面：一个已完成的会话、一个等待批准命令的会话，以及清单' },
         { file: 'session.webp', caption: 'Web UI 里的 Claude Code 会话。', alt: 'Web UI 里的一个 Claude Code 会话：左边是项目树，右边是对话，里面有行内 diff、工具调用和已批准的请求' },
         { file: 'changes.webp', caption: '「改动」页：agent 在自己的分支上改了什么。', alt: '会话的「改动」页，显示 agent 在它的分支上改动的文件，以及其中一个文件的 diff' },
@@ -880,7 +894,7 @@ anycon agents    # 列出 daemon 找到的 agent`,
         { term: 'Anycon', body: '首字母大写，一个词。正文里不写「AnyCon」或「anycon」；只有二进制和它的命令才用代码格式的 `anycon`。' },
         { term: 'hub', body: '小写：「hub」「hub.anycon.ai 上的公共 hub」。它是你的机器和你的浏览器都连得到的那个小中继。' },
         { term: 'daemon', body: '跑在你机器上、负责启动 agent 的那一部分，和 CLI 是同一个二进制。' },
-        { term: 'CLI、Web UI、TypeScript SDK', body: '驱动会话的三种方式。Web UI 是浏览器里的一个网页，不用从应用商店安装任何东西；要不要添加到主屏幕随你。' },
+        { term: 'CLI、Web UI、TypeScript SDK', body: '驱动会话的三种方式。Web UI 是浏览器里的一个网页，不用从应用商店安装任何东西；iPhone 和 iPad 上要接收推送，先添加到主屏幕。' },
         { term: '节点', body: '一台运行 daemon 的机器，比如「每个账号一个节点」。' },
         { term: '谈隐私时', body: '请写「hub 只看到元数据」和「Web UI 的代码由 hub 下发」，不要写成 hub 永远看不到内容。' },
       ],

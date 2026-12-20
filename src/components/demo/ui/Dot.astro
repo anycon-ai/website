@@ -1,5 +1,6 @@
 ---
-// 状态圆点，运行中的会慢慢呼吸。
+// 会话等待审批时用感叹号，别的状态用圆点。运行中的圆点会慢慢呼吸。
+import Icon from './Icon.astro'
 import type { Tone } from './types'
 
 interface Props {
@@ -17,4 +18,8 @@ const colors: Record<Tone, string> = {
 }
 ---
 
-<span class:list={['inline-block size-2 shrink-0 rounded-full', colors[tone], pulse && 'pulse']}></span>
+{tone === 'warning' ? (
+  <Icon name="circle-exclamation-point" class="size-3 text-warning" />
+) : (
+  <span class:list={['inline-block size-2 shrink-0 rounded-full', colors[tone], pulse && 'pulse']}></span>
+)}

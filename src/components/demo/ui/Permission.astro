@@ -1,5 +1,5 @@
 ---
-// 等你审批的权限请求卡片。按钮文字是 agent 给的选项，Web UI 不翻译。
+// Claude Code 的 Bash 请求：没有额外说明，命令就在会话目录里执行。选项文字来自 adapter。
 import { dicts, type Lang } from '../../../i18n'
 import type { Attrs } from '../timeline'
 import Chip from './Chip.astro'
@@ -8,30 +8,28 @@ import Icon from './Icon.astro'
 interface Props {
   lang: Lang
   command: string
-  cwd: string
   allowTarget?: string
   attrs?: Attrs
 }
-const { lang, command, cwd, allowTarget, attrs } = Astro.props
+const { lang, command, allowTarget, attrs } = Astro.props
 const ui = dicts[lang].demo.ui
 ---
 
-<div class="rounded-[14px] border border-warning/50 bg-surface p-4" {...attrs}>
-  <div class="flex items-center gap-2">
-    <Icon name="square-terminal" class="size-4 text-fg-muted" />
-    <span class="font-medium">Run command</span>
-    <Chip tone="warning" class="ml-auto">{ui.waiting}</Chip>
+<div class="permission space-y-3 rounded-xl border border-warning/50 bg-surface p-3 text-sm" {...attrs}>
+  <div class="flex items-start gap-2">
+    <Icon name="square-terminal" class="mt-0.5 text-warning" />
+    <div class="min-w-0 flex-1">
+      <p class="font-semibold">Run command</p>
+      <pre class="mt-1 rounded-md bg-bg-muted px-2.5 py-1.5 whitespace-pre-wrap [overflow-wrap:anywhere]">$ {command}</pre>
+      <p class="mt-1.5 flex items-center gap-1 text-xs text-fg-muted"><Icon name="chevron-right" class="size-3.5" />{ui.details}</p>
+    </div>
+    <Chip tone="warning">{ui.waiting}</Chip>
   </div>
-  <div class="pl-6">
-    <pre class="mt-2 rounded-[10px] bg-bg-muted px-3 py-2 text-[0.8125rem] whitespace-pre-wrap text-fg">$ {command}</pre>
-    <p class="mt-2 font-mono text-xs break-all text-fg-subtle">{ui.cwd} {cwd}</p>
-    <p class="mt-2 flex items-center gap-1 text-xs text-fg-subtle"><Icon name="chevron-right" class="size-3" />{ui.details}</p>
-  </div>
-  <div class="mt-3 rounded-[10px] border border-border-strong px-3 py-2 text-sm text-fg-subtle">{ui.note}</div>
-  <div class="mt-3 flex flex-wrap gap-2 text-sm font-medium">
+  <div class="rounded-md border border-border-strong bg-bg px-3 py-2 text-fg-subtle">{ui.note}</div>
+  <div class="flex flex-wrap items-center gap-2 font-medium">
     <span class="btn bg-accent text-accent-fg" data-target={allowTarget}>Allow</span>
-    <span class="btn border border-success/60 text-success">Allow Bash for this session</span>
-    <span class="btn border border-danger/50 text-danger">Deny</span>
-    <span class="btn border border-border-strong"><Icon name="scroll-text" />{ui.record}</span>
+    <span class="btn border border-border-strong">Allow Bash for this session</span>
+    <span class="btn border border-border-strong">Deny</span>
+    <span class="btn ml-auto text-fg-muted"><Icon name="scroll-text" class="size-3.5" />{ui.record}</span>
   </div>
 </div>

@@ -65,9 +65,9 @@ anycon config edit
 
 ### 在 Web UI 里改
 
-**节点设置 → 限制**列出了可以在任何已配对设备上改的设置，比如同时运行几个会话、没人回答的审批多久后拒绝。改了马上生效。
+打开左栏顶部的节点菜单，点**管理节点**，再点机器名旁边的**设置**。**节点设置 → 限制**列出了可以在任何已配对设备上改的设置，比如同时运行几个会话、没人回答的审批多久后拒绝。改了马上生效。
 
-有几个保护机器的开关在那里只能关、不能开：危险权限模式、开发服务器预览和 Twin。要重新打开，得在那台机器上用 `anycon config set`。agent 的命令、目录和 hub 地址只能在机器上改。
+已配对的设备可以关掉危险权限模式、开发服务器预览或 Twin。要从设备上重新打开，或在**节点设置 → Workspace → 可以关联的目录**里添加路径，都需要节点口令。工作区根目录、hub 地址和 agent 命令只能在机器上改。[远程检查](/zh/docs/mirror/)也只能在机器上开启。
 
 每个 agent 自己的设置在**节点设置 → Agent** 里，见 [Agent](/zh/docs/agents/)。
 
@@ -76,7 +76,7 @@ anycon config edit
 大多数设置保存后马上生效。主要的例外是下面这些，只在 daemon 启动时读取：
 
 - `hub.url` 和 `hub.name`
-- `workspace.root`、`workspace.extra_roots`，以及回收站和临时会话的保留天数
+- `workspace.root` 和 `workspace.extra_roots`
 - Claude Code、Codex 和 Antigravity CLI 的 `command` 和 `env`，以及 `agents.env`。`agents.acp.` 下面的都马上生效。
 - `log.retention_days`
 
@@ -98,7 +98,8 @@ anycon service restart
 | `workspace.root` | `~/anycon` | 放项目的主目录。要重启。 |
 | `workspace.extra_roots` | `[]` | 另外几个目录，它们的子文件夹同样是项目，比如 `'["/Volumes/work/projects"]'`。要重启。见[项目](/zh/docs/projects/)。 |
 | `workspace.link_roots` | `["~"]` | 可以把哪些范围里的已有目录关联为项目。`[]` 表示不允许关联。 |
-| `workspace.trash_retention_days` | `30` | 删掉的项目在回收站里留多久。要重启。 |
+| `workspace.trash_retention_days` | `30` | 已删除的项目在回收站里保留几天。`0` 表示不自动清理。 |
+| `workspace.scratch_retention_days` | `7` | 已结束的临时会话的文件保留几天。`0` 表示不自动清理。 |
 | `sessions.max_concurrent` | `6` | 同时最多几个会话在跑。其余的排队。 |
 | `sessions.idle_timeout` | `20m` | 空闲的 agent 进程保留多久。`0` 表示一直保留。 |
 | `sessions.max_attachment_bytes` | `10MiB` | 单个附件的上限。 |
@@ -139,7 +140,7 @@ daemon 从它自己的进程环境里读这些变量，比如你在终端或容�
 
 daemon 启动几分钟后，以及之后大约每天一次，会问 `https://anycon.ai/releases.json` 有没有新版本。有的话，你会在 `anycon doctor`、**节点设置 → 关于**的**更新**一栏，以及 daemon 的日志里看到。检查只提示新版本，只有打开了 `update.auto`，daemon 才会自己安装。怎么升级、哪些安装能自己更新，见[安装 daemon](/zh/docs/install/#升级)。
 
-请求里只有一个 `User-Agent`，写着版本、系统和架构，比如 `anycon/0.4.6 (macos; aarch64)`；没有账号、设备或节点的标识，也没有会话内容。anycon.ai 的服务器和它前面的网络服务商看得到请求的 IP 地址和时间。项目把这些请求记在访问日志里最多 30 天，用来按国家、版本和平台统计活跃的 daemon 数量，之后只保留计数。
+请求里只有一个 `User-Agent`，写着版本、系统和架构，比如 `anycon/0.6.3 (macos; aarch64)`；没有账号、设备或节点的标识，也没有会话内容。anycon.ai 的服务器和它前面的网络服务商看得到请求的 IP 地址和时间。项目把这些请求记在访问日志里最多 30 天，用来按国家、版本和平台统计活跃的 daemon 数量，之后只保留计数。
 
 只有 daemon 定期发这个请求。你运行 `anycon update` 而 daemon 没在跑时，它也会发同样的请求。`anycon` 的其他命令、`anycon mcp` 和 SDK 都不联系 anycon.ai。检查失败也不影响别的功能。
 

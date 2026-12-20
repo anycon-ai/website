@@ -36,12 +36,14 @@ If dispatching a to-do fails three times in a row, or one of its sessions shows 
 
 - Anycon 0.4.1 or later on the node.
 - Claude Code installed and signed in on the node, as the agent for Twin's sessions.
-- A judgment backend for triage, set up in `config.toml` on that machine (step 1).
+- A judgment backend for triage (step 1).
 - The projects Twin should work in are Git repositories with at least one commit. Twin only starts sessions in worktrees.
 
 ## 1. Set up a judgment backend
 
-On the machine that runs the daemon, open the config file:
+In **Node settings → Twin → Judgement backends**, choose **Use Claude Code for judgement** if offered. Otherwise, choose **Add backend**, select an agent already signed in on this node, save the backend and select it as the **Triage backend**.
+
+To configure it on the machine instead, open the config file.
 
 ```bash
 anycon config edit
@@ -92,6 +94,8 @@ Open **Twin** at the bottom of the left sidebar (on a phone, in the menu). For e
 - **Look now** wakes Twin within about a minute.
 - **Try a dry run** shows what Twin would do now, and executes nothing.
 
+**Run history** groups runs by day, newest first. Expand a day to see its decisions. **Delete this day's runs** permanently removes all finished runs that started that day from the node, including any you haven't loaded. It keeps the current run. Deleted records drop out of the trend, but today's judgment-call budget stays the same.
+
 **Questions.** When Twin asks you something, it shows up in **Inbox** under **Now**, with a notification. Answer there, and Twin wakes again. Questions don't expire. If you tick **Always do this** before you answer, Anycon opens the editor to turn your answer into a [rule](/docs/rules/).
 
 **Taking over.** If you send a message in a session Twin started, the to-do shows **You took over** and becomes yours. Twin leaves it alone until you give it back.
@@ -108,7 +112,7 @@ You need a browser paired with both nodes:
 2. Pick B and choose **Connect**. If the two nodes are in different [spaces](/docs/spaces/), you're asked to confirm, because work and to-do text will cross that line.
 3. Open **Node settings → Twin** for B. Under **Used by other nodes**, choose **Scope** next to A's Twin, open the projects it may use, and save.
 
-To stop, choose **Disconnect** on A, then revoke A's Twin device in the **Devices** tab of B. If B should never be used this way, run this on B:
+To stop, choose **Disconnect** on A, then revoke A's Twin device under **Node settings → Devices** on B. If B should never be used this way, run this on B:
 
 ```bash
 anycon config set twin.accept_links false
@@ -133,7 +137,7 @@ From the CLI, run `anycon twin link-code` on B, then `anycon twin link <code> --
 
 > Twin's limits are guardrails, not a sandbox. "No push, no PR" matches command patterns, so a script that pushes gets through. Triage sends the to-dos you gave Twin, earlier results, its questions and your answers, and your active rules to the judgment backend: with an `agent` backend your local agent CLI sends them to its model provider, with an `api` backend the daemon sends them over HTTPS to the model service, outside the hub. Text injected into a to-do or a report can at most make Twin pick a wrong action for a to-do. It can't make Twin approve a permission request or change a to-do's text. See [Privacy and security](/docs/privacy/#agents-and-anycons-guardrails).
 
-To switch Twin off on a machine entirely, set `twin.enabled` to `false` there with `anycon config set`. A paired device can turn it off remotely but not back on.
+To turn off Twin for the whole node, run `anycon config set twin.enabled false` on the machine or switch it off under **Node settings → Twin**. Turning it back on from a paired device requires the node password.
 
 ## Where to next
 
