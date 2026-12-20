@@ -6,13 +6,16 @@ export const zh: Dict = {
   htmlLang: 'zh-CN',
   otherLang: { label: 'English' },
   meta: {
-    title: 'Anycon · 用轻薄本远程开发，无需 VPN',
-    description: '让家里的 Mac mini 跑 Claude Code 或 Codex。出门带轻薄本，打开浏览器就能派任务、批准命令、看改动和预览网页。开源，可自建。'
+    title: 'Anycon · 用手机浏览器和 Agent 对话',
+    description: '让 Claude Code 或 Codex 在家里的 Mac mini 上写代码、跑测试。出门用手机浏览器就能发消息、批准命令、看改动，无需 VPN。开源，可自建。'
   },
   share: {
-    first: '主机放家里，', second: '轻薄本写代码。',
-    detail: 'Claude Code · Codex · 无需 VPN',
-    alt: '轻薄本的浏览器显示家里 Mac mini 上的代码改动。通过 Anycon 使用 Claude Code 和 Codex，无需 VPN。'
+    first: '用手机浏览器', second: '和 Agent 对话',
+    machine: '家里的 Mac mini',
+    status: '正在运行 Codex',
+    prompt: '帮我跑一下测试',
+    reply: '28 项测试全部通过。',
+    alt: '手机浏览器打开 hub.anycon.ai，用户让家里 Mac mini 上的 Codex 跑测试，Codex 回复 28 项测试全部通过。'
   },
   figures: {
     "approval": "审批",

@@ -18,7 +18,7 @@
 - `src/pages/index.astro` 英文首页（默认语言）、`src/pages/zh/index.astro` 中文首页。两页只传 `lang`，内容在组件里按 `lang` 取文案。
 - `src/i18n/` 文案字典，en 和 zh 的 key 必须一致（`Dict` 类型保证）。
 - `src/pages/claude-code.astro`、`codex.astro`、`antigravity.astro`（`zh/` 下同名）是按 agent 的落地页，内容在 `AgentPage.astro`、文案在字典的 `agents` 下；`agents.astro` 是支持的 agent 总页（`AgentsIndex.astro`、字典的 `agentList`）。说法以主仓库 README、CHANGELOG 和 `docs/spec/daemon.md` 为准；每页的前几条卖点和问答写只属于这个 agent 的内容，不要做只换名字的近似页。只走通用 ACP 的 agent 先放在总页里，不单独建页。页面截图在 `public/shots/`，从主仓库 `docs/assets/readme/` 复制，那边换图这边跟着换。
-- `public/og-en.jpg`、`og-zh.jpg` 是分享卡片图（1200 × 630），由首屏标题排成；首屏标题改了用 `bun scripts/og.ts` 重做（需要 Playwright Chromium）。
+- `public/og-en.jpg`、`og-zh.jpg` 是分享卡片图（1200 × 630）。修改字典里的 `share` 文案或模板后，用 `bun scripts/og.ts` 重做（需要 Playwright Chromium），并更新 `shareImagePath` 的版本参数。
 - `src/blog/{en,zh}/<slug>.md` 博客。两种语言的 slug、类型、order 和草稿状态要一致；图片在 `public/blog/<slug>/`，正文图下一行用斜体写图注。列表中教程在前，同类按日期倒序。系列按 order 排列。独立教程用 `kind: guide`，不填 order，封面用于列表和分享，首图写在正文里。两种语言各有 blog 路由和 rss.xml，公共组件是 Blog、PostList。用 `BLOG_DRAFTS=1 bun run build` 预览草稿；首页文章链接、导航和 RSS 只取已发布文章。
 - `src/docs/` 用户文档：`en/`、`zh/` 下每页一个 Markdown，侧栏顺序在 `nav.ts`，两种语言缺页构建就失败。写法见 `src/docs/README.md`；事实以主仓库的代码和规格为准，产品改了要跟着改。页面由 `src/pages/docs/[...slug].astro` 和 `src/components/DocPage.astro` 渲染。
 - `src/styles/global.css` 颜色 token 沿用主仓库 `web/src/index.css`，暗色跟随系统。
