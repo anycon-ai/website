@@ -5,12 +5,15 @@ export const en = {
   otherLang: { label: '简体中文' },
   meta: {
     title: 'Anycon · Remote coding without a VPN',
-    description: 'Run Claude Code or Codex on your home computer. Use a browser on any laptop to start tasks, approve commands, review code and preview your app. Open source and self-hostable.'
+    description: 'Run Claude Code or Codex on your Mac mini at home. Use your phone’s browser to send messages, approve commands and review changes. Open source and self-hostable.'
   },
   share: {
-    first: 'Agents at home.', second: 'Code anywhere.',
-    detail: 'Claude Code · Codex · No VPN',
-    alt: 'A laptop browser showing changes on a Mac mini at home. Work with Claude Code and Codex through Anycon without a VPN.'
+    first: 'Chat with your agent', second: 'in a mobile browser',
+    machine: 'Mac mini at home',
+    status: 'Running Codex',
+    prompt: 'Run the tests',
+    reply: 'All 28 tests passed.',
+    alt: 'In a phone browser at hub.anycon.ai, a user asks Codex on their Mac mini at home to run the tests. Codex replies that all 28 passed.'
   },
   figures: {
     "approval": "Approval",
