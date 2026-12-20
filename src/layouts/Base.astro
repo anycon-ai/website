@@ -71,6 +71,6 @@ const zhUrl = new URL(pagePath('zh', page), site)
     <main class="flex-1">
       <slot />
     </main>
-    <Footer lang={lang} wide={wide} />
+    <Footer lang={lang} page={page} wide={wide} />
   </body>
 </html>

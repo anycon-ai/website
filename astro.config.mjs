@@ -47,7 +47,7 @@ export default defineConfig({
     // 指定本站配置，避免嵌套 worktree 从外层仓库解析 tsconfig。
     tsconfig: './tsconfig.json',
     plugins: [tailwindcss()],
-    // 脚本一律打成 /_astro/ 下的外部文件，不内联进 HTML：线上的 CSP 是 script-src 'self'，内联的脚本会被拦掉
+    // 脚本一律打成 /_astro/ 下的外部文件，不内联进 HTML：官网 CSP 禁止内联脚本
     //（Astro 缺省把小于 4 KB 的脚本内联，文档页的复制按钮就是这样）。
     build: { assetsInlineLimit: 0 },
   },

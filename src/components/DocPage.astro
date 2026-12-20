@@ -120,6 +120,11 @@ const group = docsNav.find((g) => (g.pages as readonly DocSlug[]).includes(slug)
       btn.addEventListener('click', () => {
         const text = pre.textContent ?? ''
         navigator.clipboard.writeText(text.replace(/\n$/, '')).then(() => {
+          if (
+            text.trim() === 'curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh' ||
+            text.trim() === 'irm https://github.com/anycon-ai/anycon/releases/latest/download/install.ps1 | iex' ||
+            text.trim() === 'brew install anycon-ai/tap/anycon'
+          ) document.dispatchEvent(new Event('anycon:install-copy'))
           btn.textContent = copied
           setTimeout(() => (btn.textContent = copy), 1500)
         })
