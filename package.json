@@ -7,6 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test:analytics": "node tests/analytics.mjs",
     "typecheck": "astro check"
   },
   "dependencies": {

@@ -1,13 +1,18 @@
 ---
-import { dicts, links, pagePath, type Lang } from '../i18n'
+import Analytics from './Analytics.astro'
+import { dicts, links, pagePath, type Lang, type Page } from '../i18n'
 
 interface Props {
   lang: Lang
+  page: Page
   // 和页头同宽
   wide?: boolean
 }
-const { lang, wide = false } = Astro.props
+const { lang, page, wide = false } = Astro.props
 const t = dicts[lang]
+const container = import.meta.env.PROD && import.meta.env.GTM_CONTAINER_ID
+if (container && !/^GTM-[A-Z0-9]+$/.test(container)) throw new Error('Invalid GTM_CONTAINER_ID')
+const measure = !['privacy', 'websitePrivacy', 'terms', 'notFound'].includes(page)
 ---
 
 <footer class="border-t border-border bg-bg-subtle">
@@ -27,8 +32,10 @@ const t = dicts[lang]
       <a href={links.changelog} class="hover:text-fg">{t.footer.changelog}</a>
       <a href={links.security} class="hover:text-fg">{t.footer.security}</a>
       <a href={pagePath(lang, 'privacy')} class="hover:text-fg">{t.footer.privacy}</a>
+      <a href={pagePath(lang, 'websitePrivacy')} class="hover:text-fg">{t.footer.websitePrivacy}</a>
       <a href={pagePath(lang, 'terms')} class="hover:text-fg">{t.footer.terms}</a>
       <a href={pagePath(lang, 'press')} class="hover:text-fg">{t.footer.press}</a>
+      {container && <Analytics lang={lang} container={container} measure={measure} />}
     </nav>
   </div>
 </footer>

@@ -1,8 +1,8 @@
 ---
-updated: '2026-12-03'
+updated: '2026-12-19'
 ---
 
-本政策说明 Anycon 公共 hub **hub.anycon.ai**（下称「本服务」）和本网站 **anycon.ai** 处理哪些个人数据、为什么处理、保留多久。本政策也适用于 Anycon daemon 向 anycon.ai 发起的更新检查。
+本政策说明 Anycon 公共 hub **hub.anycon.ai**（下称「本服务」）处理哪些个人数据、为什么处理、保留多久。本政策也适用于 Anycon daemon 向 anycon.ai 发起的更新检查。
 
 ## 我们是谁
 
@@ -51,11 +51,9 @@ hub 的日志记录连接和断开（含设备 ID）、请求的路由（不含�
 
 ## Cookie 和浏览器存储
 
-hub.anycon.ai 用一个 cookie 保持你的登录状态，在 GitHub 或 Google 登录过程中另用一个短期 cookie。它不设置任何统计、广告或跟踪类 cookie。
+hub.anycon.ai 用一个 cookie 保持你的登录状态，在 GitHub 或 Google 登录过程中另用一个短期 cookie。它不设置任何统计、广告或跟踪类 cookie，也不运行统计脚本。
 
 Web UI 把它的密钥和会话缓存存在你设备上的浏览器存储（IndexedDB）里，这些数据不会发给我们。dev server 预览把访问令牌存在预览站点的浏览器存储里，也不设置我们的 cookie。
-
-anycon.ai 是静态网站，它的页面不设置 cookie，不运行统计脚本。Cloudflare 和我们的服务器可能保留访问它的常规访问日志，包括 IP 地址、时间、请求的地址和 user agent。这些请求里只有 daemon 的更新检查会用于统计，见下一节。
 
 ## daemon 更新检查
 
@@ -87,7 +85,7 @@ anycon.ai 经由 Cloudflare 传送，所以 Cloudflare 和我们的服务器看�
 ## 还有谁处理你的数据
 
 - **阿里云**：香港的服务器托管，以及我们邮件的投递。
-- **Cloudflare**：我们各个域名的 DNS，以及 anycon.ai 的网络传送与防护。Cloudflare 为 anycon.ai 终止 TLS，因此看得到访问本网站的请求的元数据（包括 daemon 发起的更新检查请求）和它传送的页面。hub.anycon.ai 和预览域名由我们的服务器直接提供，Cloudflare 对它们只应答 DNS 查询，不经手你的连接。
+- **Cloudflare**：为我们的域名提供 DNS 服务，并传送 daemon 的更新检查请求。hub.anycon.ai 和预览域名由我们的服务器直接提供，Cloudflare 对它们只应答 DNS 查询，不经手你的连接。
 - **GitHub 和 Google**：仅当你用它们登录时。你的登录经过它们，适用它们各自的隐私政策。
 - **浏览器推送服务**：仅当你开启推送通知时。
 

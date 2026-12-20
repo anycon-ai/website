@@ -19,6 +19,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run check
       - run: bun run build
+        env:
+          GTM_CONTAINER_ID: ${{ github.repository == 'anycon-ai/website' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.GTM_CONTAINER_ID || '' }}
       - uses: actions/upload-artifact@v7
         with:
           name: site

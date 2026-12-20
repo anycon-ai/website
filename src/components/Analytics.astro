@@ -1,0 +1,41 @@
+---
+import { dicts, pagePath, type Lang } from '../i18n'
+
+interface Props {
+  lang: Lang
+  container: string
+  measure: boolean
+}
+const { lang, container, measure } = Astro.props
+const t = dicts[lang]
+---
+
+<div id="analytics" data-container={container} data-measure={String(measure)} hidden>
+  <button type="button" data-settings aria-controls="cookie-choice" class="cursor-pointer hover:text-fg">
+    {t.analytics.settings}
+  </button>
+  <section
+    id="cookie-choice"
+    aria-labelledby="cookie-title"
+    hidden
+    class="fixed inset-x-4 bottom-4 z-50 mx-auto max-h-[85dvh] max-w-xl overflow-y-auto rounded-xl border border-border bg-surface p-5 text-sm text-fg-muted shadow-card"
+  >
+    <h2 id="cookie-title" class="font-semibold text-fg">{t.analytics.title}</h2>
+    <p class="my-2 leading-relaxed">
+      {t.analytics.notice}{' '}
+      <a href={pagePath(lang, 'websitePrivacy')} class="text-accent-text underline">{t.footer.websitePrivacy}</a>
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      {[['denied', t.analytics.deny], ['granted', t.analytics.allow]].map(([value, label]) => (
+        <button type="button" data-choice={value} class="grow cursor-pointer rounded-md border border-border-strong px-3 py-2 font-medium text-fg hover:bg-bg-hover">{label}</button>
+      ))}
+    </div>
+  </section>
+</div>
+
+<script>
+  import { setupAnalytics } from '../scripts/analytics'
+
+  const root = document.querySelector<HTMLElement>('#analytics')
+  if (root && location.origin === 'https://anycon.ai') setupAnalytics(root)
+</script>

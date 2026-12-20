@@ -1,8 +1,8 @@
 ---
-updated: '2026-12-03'
+updated: '2026-12-19'
 ---
 
-This policy explains what personal data the public Anycon hub at **hub.anycon.ai** (the "Service") and this website (**anycon.ai**) handle, why, and for how long. It also covers the Anycon daemon's update check to anycon.ai.
+This policy explains what personal data the public Anycon hub at **hub.anycon.ai** (the "Service") handles, why, and for how long. It also covers the Anycon daemon's update check to anycon.ai.
 
 ## Who we are
 
@@ -51,11 +51,9 @@ The hub's logs record connections and disconnections with device IDs, request ro
 
 ## Cookies and browser storage
 
-hub.anycon.ai sets a cookie to keep you signed in and a short-lived cookie during GitHub or Google sign-in. It sets no analytics, advertising, or tracking cookies.
+hub.anycon.ai sets a cookie to keep you signed in and a short-lived cookie during GitHub or Google sign-in. It sets no analytics, advertising, or tracking cookies and runs no analytics scripts.
 
 The Web UI keeps its keys and a cache of your sessions in your browser's storage (IndexedDB) on your device. This data is not sent to us. Dev server previews keep their access token in the preview site's browser storage and set no cookies of ours.
-
-anycon.ai is a static website. Its pages set no cookies and run no analytics scripts. Cloudflare and our server may keep standard access logs of requests to it, with the IP address, time, requested address, and user agent. Of these requests, only the daemon's update checks are used for statistics, as described in the next section.
 
 ## Daemon update check
 
@@ -87,7 +85,7 @@ We also record the public download counts of our release files and npm packages 
 ## Who else processes your data
 
 - **Alibaba Cloud**: server hosting in Hong Kong, and delivery of our emails.
-- **Cloudflare**: DNS for our domains, and network delivery and protection for anycon.ai. Cloudflare terminates TLS for anycon.ai, so it sees the metadata of requests to this website, including the daemon's update-check requests, and the pages it delivers. hub.anycon.ai and the preview domain are served directly by our server. For them, Cloudflare only answers DNS lookups and does not carry your connections.
+- **Cloudflare** provides DNS for our domains and handles daemon update checks. Our server serves hub.anycon.ai and the preview domain directly. For these domains, Cloudflare only answers DNS queries and does not carry your connections.
 - **GitHub and Google**, only if you sign in with them. Your sign-in goes through them under their own privacy policies.
 - **Browser push services**, only if you turn on push notifications.
 
