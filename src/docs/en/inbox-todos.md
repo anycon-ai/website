@@ -18,8 +18,8 @@ The Inbox has three sections:
 
 | Section | What's in it | What you can do there |
 | --- | --- | --- |
-| **Now** | Permission requests, plans, questions (from agents and from [Twin](/docs/twin/)), device requests, and sessions that failed in the last 7 days | Read the request and answer it, approve or deny a device, **Open** or **Archive** a failed session |
-| **To review** | To-dos an agent has finished | **Approve**, **Needs more work…**, **Open the changes** |
+| **Now** | Permission requests, plans, questions (from agents and from [Twin](/docs/twin/)), device requests, [flows](/docs/flows/) waiting for you, and sessions that failed in the last 7 days | Read the request and answer it, answer a flow gate or review a pause, approve or deny a device, **Open** or **Archive** a failed session |
+| **To review** | To-dos an agent or a flow has finished | **Approve**, **Needs more work…**, **Open the changes** |
 | **Later** | To-dos an agent added and [rules](/docs/rules/) an agent proposed | **Accept** or **Dismiss** a to-do; **Confirm**, **Edit, then confirm** or **Reject** a rule |
 
 Only **Now** counts toward the number on the Inbox tab, the app badge and the browser tab title. **To review** and **Later** show their count on the section heading, because nothing is blocked while they wait. At the bottom, **In progress** lists sessions that are still running and to-dos an agent is working on.
@@ -27,7 +27,7 @@ Only **Now** counts toward the number on the Inbox tab, the app badge and the br
 ### Clear it without opening sessions
 
 1. Open **Inbox**. On a desktop the first item in **Now** is selected and its details are on the right. On a phone it is expanded in place.
-2. Read the details. A permission request shows the same card as in the session: the command or file, the working directory, the node, the session and its project. There are no answer buttons on the row itself, so you always see the whole request before you answer.
+2. Read the details. Check the node, project, session, and the command or file in the request. The card also shows the working directory if the agent supplies one. There are no answer buttons on the row itself, so you always see the whole request before you answer.
 3. Pick one of the answers the agent offers. The next item is selected for you.
 4. Repeat until you see **Nothing is waiting for you**.
 
@@ -45,7 +45,7 @@ All of these open the same input:
 | Phone, in the app | Open the menu and tap **+** next to **To-dos** |
 | Desktop | Press `C` on any page |
 | Command palette | Press `⌘K`, type the to-do, then press `⌘Enter` |
-| A session | Select text in a message and choose **Add to to-dos**. The to-do links back to that message |
+| A session | On desktop, select text in a message and choose **Add to to-dos** to keep a link to the message. On a phone, copy the text and paste it into a new to-do using **+** |
 
 Type one line and choose **Add**. The first line is the title. Anything after a line break becomes the notes. Below the input are optional fields you can leave alone: **Node**, **Who does it**, **Project**, **Due** and **Repeat**. The input stays open so you can add the next one, and the confirmation has **Undo**.
 
@@ -56,9 +56,9 @@ You can add to-dos while the node is offline. They are marked **Not synced** and
 The node has to be online for this step.
 
 1. Open the to-do and choose **Let an agent handle it**.
-2. Pick the agent, model and permission mode, as for a new session. If the to-do has no project, choose one.
+2. For **Single session**, choose a project, agent and model. Check **Permission mode** before you hand it over. As in a [new session](/docs/sessions/), a saved dangerous mode may be preselected with a warning and no further prompt.
 3. Under **Where it works**, keep **In a new git worktree (isolated)** if you can. **Directly in the project directory** has no isolation: the agent's changes land in your working copy.
-4. Leave **No push, no pull request** ticked. The agent is told not to push or open pull requests, and Claude Code also blocks the `git push`, `gh pr create` and `gh pr merge` commands. That is a match on command patterns, so a script that pushes still gets through. Codex, Antigravity CLI and generic ACP agents can't block anything, so you have to untick the box to hand a to-do to them.
+4. Keep **No push, no pull request** checked when possible. Claude Code and [mirrored agents](/docs/mirror/) can block commands such as `git push` or `gh pr create` by matching command patterns. A script that pushes can still get through. If the agent can't enforce this option, you must untick it before handing over the to-do.
 5. Optionally open **Show the full first message**. The agent gets the title, the notes and a few lines Anycon adds, such as a request for a short report at the end. **Rules given to the agent** lists the [rules](/docs/rules/) that go into its system prompt.
 6. Choose **Hand over**.
 

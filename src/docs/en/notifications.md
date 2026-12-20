@@ -44,10 +44,11 @@ Where the system supports it, Android for example, long-press the icon for two s
 | **Security alerts for a node** | A device joined, the node password was mistyped 3 times, locked, or changed, or access settings changed | On | On |
 | **A session you asked to be notified about finished** | A session you marked [Notify when done](#get-notified-when-one-session-is-done) finished | On | — |
 | **Your twin has a question** | [Twin](/docs/twin/) needs your answer | On | — |
+| **A flow is waiting for you** | A [flow](/docs/flows/) needs your answer or paused for a reason that needs your attention | On | — |
 | **A turn finished** | An agent finished its reply | On | — |
 | **A session went idle** | A finished session sat unread for a while | Off | — |
 
-The table shows the defaults. Two node settings under **Node settings → Limits** shape the last two rows. **Notify when a turn finishes** is *Only when nobody is watching* by default: if the session is open on any of your devices, no notification is sent. **Remind about unread results after** sets how long an idle session waits before *A session went idle* (30 minutes by default).
+The table shows the defaults. The flow row appears once a paired node supports flows. Two node settings under **Node settings → Limits** shape the last two rows. **Notify when a turn finishes** is *Only when nobody is watching* by default: if the session is open on any of your devices, no notification is sent. **Remind about unread results after** sets how long an idle session waits before *A session went idle* (30 minutes by default).
 
 A notification shows the session's title and the node's name. Your device fills these in from what it has cached: the push message itself carries no session content. Tapping an approval notification opens **Inbox** with that request expanded. There is no Allow button on the notification on purpose, so you always see what you are approving. Device and security notifications open **Node settings → Access**.
 

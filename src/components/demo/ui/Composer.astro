@@ -1,51 +1,42 @@
 ---
-// 会话底部的输入框。上面的 slot 放分支 chip、审批横幅；宽屏下面是一行会话选项，手机上收进框里的「⚙」。
+// 已有会话。桌面输入和选项在同一张卡里，手机进入会话时收成「写消息」按钮。
 import { dicts, type Lang } from '../../../i18n'
 import type { Attrs } from '../timeline'
-import type { Variant } from './types'
 import Icon from './Icon.astro'
 
 interface Props {
   lang: Lang
-  placeholders: Variant[]
-  // 正在打的字：带 data-text 和时间窗
-  typed?: { text: string; attrs: Attrs }
-  // 输入框有焦点（光标在闪）、发送按钮可点、运行中显示停止按钮
-  focus?: Attrs
-  ready?: Attrs
-  stop?: Attrs
-  inputTarget?: string
-  sendTarget?: string
+  stop: Attrs
+  mode?: string
 }
-const { lang, placeholders, typed, focus, ready, stop, inputTarget, sendTarget } = Astro.props
+const { lang, stop, mode = 'Auto' } = Astro.props
 const ui = dicts[lang].demo.ui
 ---
 
-<div class="composer">
-  <slot />
-  <div class="composer-box" data-target={inputTarget} {...focus}>
-    <span class="m-only btn-icon text-fg-muted"><Icon name="sliders-horizontal" /></span>
-    <span class="btn-icon text-fg-muted"><Icon name="plus" class="size-5" /></span>
-    <span class="composer-input">
-      {typed && <span class="typed fx-none" {...typed.attrs}>{typed.text}</span>}<span class="caret"></span><span
-        class="stack"
-      >
-        {placeholders.map((p) => <span class="fx-none truncate text-fg-subtle" {...p.attrs}>{p.text}</span>)}
+<div class="composer d-only">
+  <div class="mb-1 flex items-center justify-end gap-2">
+    <span class="flex shrink-0 items-center gap-1 text-xs text-fg-subtle"><Icon name="flag" class="size-3.5" />{ui.notify}</span>
+    <slot />
+  </div>
+  <div class="composer-box rounded-xl border border-border-strong bg-surface shadow-sm">
+    <p class="truncate px-3 py-2 text-[15px] leading-6 text-fg-subtle">{ui.placeholder}</p>
+    <div class="flex items-center gap-1 px-1.5 pb-1.5 text-[13px] font-medium text-fg-muted">
+      <Icon name="plus" class="mx-1.5" />
+      <span class="opt"><Icon name="shield" class="size-3.5" />{mode}<Icon name="chevron-down" class="size-3.5 opacity-60" /></span>
+      <span class="opt"><Icon name="sliders-horizontal" class="size-3.5" />{ui.more}</span>
+      <Icon name="square-slash" class="mx-2 size-3.5" />
+      <span class="opt ml-auto">Opus 5.5<span class="anycon-mark ml-0.5"></span>Medium<Icon name="chevron-down" class="size-3.5 opacity-60" /></span>
+      <span class="stop fx-none grid size-8 shrink-0 place-items-center rounded-full bg-fg text-bg" {...stop}>
+        <Icon name="square" class="size-3.5 fill-current" />
       </span>
-    </span>
-    {
-      stop && (
-        <span class="btn-icon fx-none rounded-full bg-danger text-white" {...stop}>
-          <Icon name="square" class="size-3.5 fill-current" />
-        </span>
-      )
-    }
-    <span class="btn-icon send rounded-full bg-accent text-accent-fg" data-target={sendTarget} {...ready}><Icon name="arrow-up" /></span>
+      <span class="send grid size-8 shrink-0 place-items-center rounded-full bg-accent text-accent-fg opacity-50"><Icon name="arrow-up" /></span>
+    </div>
   </div>
-  <div class="d-only mt-1.5 flex items-center gap-1 text-sm text-fg-muted">
-    <span class="opt"><Icon name="shield" class="size-3.5" />Always Ask<Icon name="chevron-down" class="size-3.5 text-fg-subtle" /></span>
-    <span class="opt"><Icon name="sliders-horizontal" class="size-3.5" />{ui.more}</span>
-    <span class="opt ml-auto">Opus 5.5<Icon name="chevron-down" class="size-3.5 text-fg-subtle" /></span>
-    <span class="opt"><Icon name="brain" class="size-3.5" />Medium<Icon name="chevron-down" class="size-3.5 text-fg-subtle" /></span>
-  </div>
+</div>
+<div class="message-button m-only flex shrink-0 justify-end px-4 pb-5">
+  <span class="grid size-14 place-items-center rounded-full bg-accent text-accent-fg shadow-card">
+    <svg viewBox="10 12 240 240" width="40" height="40" aria-hidden="true">
+      <path fill="currentColor" fill-rule="evenodd" d="M119 38 C125 25 137 25 143 39 L211 190 C218 205 227 216 238 222 C219 231 198 226 187 211 L164 175 H94 L74 218 C69 228 59 232 48 230 L23 225 C37 218 47 208 53 194 Z M140 98 A10 10 0 0 0 120 98 V116 H102 A10 10 0 0 0 102 136 H120 V154 A10 10 0 0 0 140 154 V136 H158 A10 10 0 0 0 158 116 H140 Z"/>
+    </svg>
+  </span>
 </div>

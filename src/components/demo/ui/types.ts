@@ -23,6 +23,4 @@ export interface RowState {
   attrs?: Attrs
   // 状态点，可以按时间换颜色
   dots?: { tone: Tone; pulse?: boolean; attrs?: Attrs }[]
-  // 等你处理的数量「1」
-  badge?: Attrs
 }

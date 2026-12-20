@@ -160,6 +160,12 @@ sudo pmset -a sleep 0
 
 打开网络唤醒（Wake for network access）也有帮助。笔记本合上盖子同样会睡眠。
 
+## 工作区所在的磁盘不可用
+
+看到「the disk is not responding」或工作区根目录不可用的提示时，先到**节点设置 → Workspace** 核对路径。在机器上重新接好磁盘或挂载到原来的路径，再运行 `anycon doctor` 检查。项目会在几秒内自动恢复。只有改了工作区路径配置才需要重启。
+
+你仍能用其他磁盘上的项目，或新建[临时会话](/zh/docs/projects/#临时会话)。用备用目录创建的临时会话不能直接转为项目。
+
 ## Agent
 
 ### agent 不见了或者显示未安装
@@ -196,7 +202,7 @@ npm i -g @openai/codex@latest
 
 ### 少了某个权限模式
 
-agent 不问就动手的模式（比如 `bypassPermissions`、`full_access`）在节点不允许时会被隐藏，Web UI 上显示「这个节点的设置不允许」。要重新允许，在机器上运行：
+节点可以禁用 `bypassPermissions`、`full_access` 等危险模式。要重新允许，可以在**节点设置 → 限制**里打开**允许危险权限模式**，用节点口令确认，也可以在机器上运行下面的命令。
 
 ```bash
 anycon config set permissions.allow_dangerous_modes true

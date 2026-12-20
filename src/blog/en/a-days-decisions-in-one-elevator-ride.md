@@ -19,7 +19,7 @@ Before you left, an agent on the laptop was editing the wording on a file picker
 
 The test is blocked on a command. The copy change can sit for a minute. Answer the request and the workstation can be busy again for the rest of the ride.
 
-Permission requests, plans and questions from agents show up under Now. Open the command request and you get the machine, project, working directory and full command on the same card.
+Permission requests, plans and questions from agents show up under Now. Open a request to check the machine, project and full command. When the agent supplies a working directory, the card shows that path too.
 
 The directory earns its screen space. You recognize the test name immediately. Then you spot the checkout you keep around for the previous release. Good. This failure happens during an upgrade. You want to start from the old version.
 

@@ -142,7 +142,7 @@ Anycon 不内置模型和模式的列表，而是由 daemon 去问各个 agent�
 
 - **模型**：Claude Code 给出的列表和你在 Claude Code 里用 `/model` 看到的一样，随账号和 CLI 版本变化；`~/.claude/settings.json` 或 `ANTHROPIC_MODEL` 里设的模型也会加进来。你还可以选**自定义…**，填任何它接受的模型 ID。Codex 给出它自己报告的模型，再加上 `~/.codex/config.toml` 里设的模型。ACP agent 列出什么就是什么，一个都不列的话就没有模型选择。
 - **思考等级**：Claude Code 和 Codex 的等级随所选的模型变化。ACP agent 所有模型共用一组。
-- **权限模式**：每个 agent 有自己的一套。Claude Code 有 `default`、`acceptEdits`、`plan`、`bypassPermissions` 等模式，Codex 有 `read_only`、`workspace`、`auto_review` 和 `full_access`。agent 不问就动手的模式标为危险，在 Web UI 里切换过去之前会先让你确认。
+- **权限模式**：每个 agent 有自己的一套。Claude Code 有 `default`、`acceptEdits`、`plan`、`bypassPermissions` 等模式，Codex 有 `read_only`、`workspace`、`auto_review` 和 `full_access`。手动切换到危险模式时，Web UI 会要求确认。节点允许时，[新会话](/zh/docs/sessions/)或手动派发清单项时可以沿用 **Full Access** 等危险模式，此时会显示警告，不再要求确认。
 
 要在一个节点上彻底隐藏危险模式：
 
@@ -150,7 +150,7 @@ Anycon 不内置模型和模式的列表，而是由 daemon 去问各个 agent�
 anycon config set permissions.allow_dangerous_modes false
 ```
 
-在任何一台已配对设备上，也可以到**节点设置 → 限制**里关掉它。重新打开只能在那台机器上做。
+也可以在**节点设置 → 限制**里关掉**允许危险权限模式**。从已配对设备重新打开需要节点口令。
 
 节点会记住新会话的默认选项。在**节点设置 → Agent** 里，每个 agent 都有**新会话的默认选项**，选好后点**保存为节点默认**，你所有设备上的新会话都会用它。
 

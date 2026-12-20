@@ -98,7 +98,7 @@ const changesView = win([0, chat], [back])
           { tone: 'neutral', label: ui.idle, attrs: win([0, asked], [done]) },
           { tone: 'accent', label: ui.running, pulse: true, attrs: running },
         ]}
-        views={{ chat: win([chat, back]), changes: changesView, count: {}, changesTarget: 'changes' }}
+        views={{ chat: win([chat, back]), changes: changesView, count: { attrs: until(committed), value: files.length }, changesTarget: 'changes' }}
       />
       <div class="changes fx-none" {...changesView}>
         <div class="flex items-center gap-2 font-mono text-sm">
@@ -192,13 +192,11 @@ const changesView = win([0, chat], [back])
             <TurnEnd text={s.footer} attrs={from(done)} />
           </div>
         </div>
-        <Composer lang={lang} placeholders={[{ text: ui.placeholder }]} stop={running}>
-          <div class="d-only mb-2 flex justify-end">
-            <Branch branch={branch}>
-              <span class="fx-none" {...until(committed)}>· {ui.uncommitted}</span>
-              <span class="fx-none" {...from(committed)}>· {ui.ahead}</span>
-            </Branch>
-          </div>
+        <Composer lang={lang} stop={running}>
+          <Branch branch={branch}>
+            <span class="fx-none" {...until(committed)}>· {ui.uncommitted}</span>
+            <span class="fx-none" {...from(committed)}>· {ui.ahead}</span>
+          </Branch>
         </Composer>
       </div>
     </App>

@@ -4,8 +4,13 @@ export const en = {
   htmlLang: 'en',
   otherLang: { label: '简体中文' },
   meta: {
-    title: 'Anycon — Build yourself a twin for the repetitive dev work',
-    description: 'Your machine dials out to the hub. No VPN or public IP needed. Review work from Twin and flows on your phone. Open source, self-hostable and end-to-end encrypted.'
+    title: 'Anycon · Remote coding without a VPN',
+    description: 'Run Claude Code or Codex on your home computer. Use a browser on any laptop to start tasks, approve commands, review code and preview your app. Open source and self-hostable.'
+  },
+  share: {
+    first: 'Agents at home.', second: 'Code anywhere.',
+    detail: 'Claude Code · Codex · No VPN',
+    alt: 'A laptop browser showing changes on a Mac mini at home. Work with Claude Code and Codex through Anycon without a VPN.'
   },
   figures: {
     "approval": "Approval",
@@ -113,18 +118,18 @@ export const en = {
     description: 'Practical ways to share work with your coding agents, from the first to-do to the final review.',
   },
   cta: {
-    heading: 'Hand it one thing tonight.', body: 'Install anycon on the machine your agents run on, write down the thing you repeat every week, and hand it to Twin. Review it in the morning.',
+    heading: 'Try one task from your laptop.', body: 'Pair your browser with your home machine. Ask your agent to run a test, then open the same session on your phone.',
   },
   nav: { docs: 'Docs', github: 'GitHub', publicHub: 'Public hub', security: 'Security', install: 'Install' },
   hero: {
-    tags: ['No VPN', 'No public IP', 'Nothing to install on your phone'],
-    title: 'Build yourself a twin.',
-    titleAccent: 'It takes the repetitive work. You keep the decisions.',
-    lead: 'Anycon runs on your own machine and drives the coding agents you are already signed in to: Claude Code, Codex and more. Hand your to-do list to Twin: it decides what each item needs and starts a session to do it. Give bigger jobs to a flow, where several agents take turns. What is left for you is to approve and to review, and both fit on your phone. The machine dials out on its own: no VPN, no public IP.',
+    tags: ['No VPN', 'No public IP', 'No mobile app required'],
+    title: 'Leave your dev machine at home.',
+    titleAccent: 'Work from any laptop. No VPN required.',
+    lead: 'Claude Code or Codex edits files and runs tests on your home computer. Review the diff and preview the app in a browser on your laptop. Switch to your phone to approve a command.',
     primary: 'Try the public hub',
     secondary: 'Self-host',
-    tertiary: 'View on GitHub',
-    status: 'v0.6 · Apache-2.0 · Claude Code, Codex, Antigravity, and ACP agents supported',
+    tertiary: 'GitHub',
+    status: 'v0.6.3 · Open source · Apache-2.0',
     whatsNew: 'What’s new',
   },
   // 首屏的产品演示。界面上的固定文字照抄 Web UI 的英文文案；agent 给的文字（工具标题、权限选项、模式名）在 Web UI 里
@@ -155,6 +160,7 @@ export const en = {
       "inbox_sections_now": "Now",
       "inbox_sections_review": "To review",
       "twin_runs": "Run history",
+      "dayRuns": "1 run",
       "twin_action_dispatch": "Dispatch",
       "twin_action_ask_user": "Ask you",
       "twin_action_wait": "Wait",
@@ -255,11 +261,19 @@ export const en = {
       running: 'Running',
       idle: 'Idle',
       needsApproval: 'Needs approval',
-      online: 'Online',
       placeholder: 'Message the agent…',
       more: 'More',
       notify: 'Notify when done',
       thought: 'Thought for 2 s',
+      allowed: 'Allowed',
+      edit: 'Edit',
+      read: 'Read',
+      search: 'Search',
+      query: '“rateLimit”',
+      noResults: '0 results',
+      earlierOne: '1 earlier step',
+      earlier: '{{count}} earlier steps',
+      summary: '8 steps · Edit 4 · Think 1 · Read 1 · Search 1 · Run 1',
       waiting: 'Waiting',
       cwd: 'in',
       details: 'Details',
@@ -277,6 +291,7 @@ export const en = {
       untracked: 'Untracked',
       added: 'Added',
       uncommitted: '4 uncommitted',
+      oneUncommitted: '1 uncommitted',
       ahead: '1 ahead',
       now: 'now',
       // 左栏底部的 Twin 入口：名字和它现在的状态，照抄 Web UI
@@ -285,6 +300,7 @@ export const en = {
     },
     // 侧栏里各项目已有的会话
     sidebar: {
+      times: { now: 'now', billing: '5m', storefront: '3h' },
       billing: 'The unit tests fail on main. Find out why and fix it.',
       pipeline: 'Which jobs run every night, and in what order?',
       storefront: 'Start the dev server in the background',
@@ -295,8 +311,6 @@ export const en = {
       // 分支名由 daemon 从提示词里前四个英文单词生成
       branch: 'anycon/add-per-key-rate',
       started: 'Started in worktree anycon/add-per-key-rate (based on main)',
-      read: 'Read src/server.js',
-      search: 'Search “rateLimit” → 0 results',
       test: 'Run the test suite',
       reply:
         'Added per-key rate limiting to `POST /orders`: 10 requests in any 60 seconds. The 11th gets `429` with a `Retry-After` header, and other keys are not affected. All 15 tests pass, 11 of them new. Nothing is committed yet; the changes are in the worktree on `anycon/add-per-key-rate`.',
@@ -305,16 +319,9 @@ export const en = {
     approvals: {
       branch: 'anycon/the-unit-tests-fail',
       started: 'Started in worktree anycon/the-unit-tests-fail (based on main)',
-      list: 'List files and recent commit changes',
-      inspect: 'Show last commit, sources, and run tests',
-      cwd: '/Users/robin/anycon/billing-service/.anycon/worktrees/the-unit-tests-fail',
       // Web Push 通知：标题是「<会话标题> is waiting for your approval」，正文是节点名
       pushTitle: 'The unit tests fail on main. Find out why and fix it. is waiting for your approval',
       pushBody: 'On mac-mini',
-      resolvedHere: 'Run command — Allowed by you (Allow)',
-      resolvedElsewhere: 'Run command — Allowed by iPhone (Allow)',
-      read: 'Read billing/invoices.py',
-      rerun: 'Run the tests again',
       reply:
         'Found it: `invoice_total()` rounded every line before adding them up, so some totals were off by a cent. It now rounds once, at the end. All 24 tests pass.',
       footer: 'Took 1m 48s · 1 file changed · claude-opus-5-5',
@@ -388,7 +395,7 @@ export const en = {
         body: 'The new device and the daemon exchange three Noise handshake messages through the hub. The pre-shared key is mixed in on the third, so without the code the handshake can’t complete; the default 16-character code holds up against offline guessing even by a malicious hub. After that, devices reconnect with Noise IK in one round trip.',
         spec: ['Noise_XXpsk3_25519_ChaChaPoly_BLAKE2s', 'reconnect: Noise_IK'],
         summary:
-          'Animation: three handshake messages travel between the MacBook and the daemon on the Mac mini, and the hub only passes them on. The third one carries the pre-shared key. When it arrives, both ends hold the session keys and an encrypted channel opens.',
+          'Animation: three handshake messages travel between the MacBook and the daemon on the Mac mini, and the hub only passes them on. Both devices use the pre-shared key in the third step. The key stays on each device. When it arrives, both ends hold the session keys and an encrypted channel opens.',
       },
       {
         title: 'Sealed on the wire, stored at home',
@@ -425,21 +432,21 @@ export const en = {
   },
   why: {
     network: ['VPN', 'Public IP', 'Port forwarding'],
-    overview: 'Why split the work this way',
+    overview: 'Test your setup over a hotspot',
     read: 'Read the post',
     setup: 'Set up Twin',
     rule: 'Write a failing test first',
     steps: [
-      {"title": "Hand it over", "body": "Write a to-do once and set it to repeat on weekdays."},
-      {"title": "It does the work", "body": "Twin starts sessions for the items it can act on."},
-      {"title": "You decide", "body": "Approve a command or send a change back from your phone."},
+      {"title": "Pair at home", "body": "Run anycon init on your dev machine. Pair the browsers on your laptop and phone."},
+      {"title": "Start from your laptop", "body": "Open a project in your browser and ask an agent to fix a failing test on your home machine."},
+      {"title": "Pick up on your phone", "body": "Check and approve the test command. Back on your laptop, open the same session to review the diff."},
     ],
     items: [
-      {"label": "Remote development", "title": "The project lives on that machine. You can be anywhere. No VPN.", "body": "Clone a repo in your browser, ask an agent to make the change, then review the diff and have it open a PR. It all happens on one page, without a trip back to your desk or any network setup."},
+      {"label": "Remote development", "title": "Take your work with you. Leave the setup at home.", "body": "Your browser and dev machine both connect out to the hub. Review agent sessions, diffs, and web previews without opening ports on your router. Keep a fallback like remote desktop for native apps and system dialogs."},
       {"label": "Twin", "title": "Every weekday at nine, someone has already handed out your work.", "body": "By the time you open your laptop, a fix for last night’s failing test could be waiting for review. Choose a model for Twin and give it a recurring to-do to check the test run."},
       {"label": "Flows", "title": "One plans, one builds, one picks it apart.", "body": "Start “Plan, build, review” on a to-do and sign off on the plan. Each item gets up to three rounds, with review notes going back to the builder."},
       {"label": "Roles", "title": "The model that wrote it shouldn't be the one that reviews it.", "body": "Let Claude Code write the patch and Codex look for the edge case it missed. Pick the agent, model and thinking level for each role."},
-      {"label": "Approvals", "title": "It can do everything for you except click Allow.", "body": "Permission requests wait for you. Sessions dispatched by Twin leave changes on the branch for review without pushing or opening a PR."},
+      {"label": "Approvals", "title": "It can do everything for you except click Allow.", "body": "Twin starts local Claude Code with the guard against pushes and pull requests enabled. You answer permission requests and review changes on the branch."},
       {"label": "Rules", "title": "It wrote down why you said no.", "body": "“Write a failing test first.” Save that as a rule when you reply and it goes into future sessions dispatched from your list."},
       {"label": "Your subscription", "title": "Your subscription sleeps eight hours a night.", "body": "Give Twin the dependency updates before bed. It uses the agent CLI you’ve already signed in to, with a daily dispatch limit you set."},
       {"label": "Your machine", "title": "Agents belong where the code lives.", "body": "Reproduce a bug against your local database. The agent works in your project directory with your tools already installed."},
@@ -475,14 +482,14 @@ export const en = {
       },
       {
         title: 'Install and set up the daemon',
-        body: 'On the machine that runs your agents. anycon init asks for the hub (the public hub is the default), a workspace folder, and a name for the machine; press Enter to accept each default. It then offers to start the daemon in the background and at login, and to print a pairing code. The hub’s setup page shows the commands for your platform.',
+        body: 'First install and sign in to a supported agent. Run these commands on macOS or Linux. For Windows, see the installation guide. Press Enter to accept the default hub, workspace and machine name. Start the daemon now and at login, then request a pairing code.',
         code: `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"    # ~/.local/bin may not be on PATH yet
-anycon init               # guided setup: hub, workspace, name, daemon, pairing code`,
+export PATH="$HOME/.local/bin:$PATH"
+anycon init`,
       },
       {
         title: 'Enter the code',
-        body: 'Back in the browser, enter the 16-character pairing code that anycon init printed, or open the pairing link. Every folder under ~/anycon/ is now a project you can work in from anywhere. Pair your phone and other browsers the same way.',
+        body: 'Enter the 16-character code in a browser on your laptop or phone, or open the pairing link. Choose a project and check the permission mode before sending your first message. Run anycon pair for a fresh code for each additional device.',
         code: null,
       },
     ],
@@ -500,19 +507,19 @@ anycon init               # guided setup: hub, workspace, name, daemon, pairing 
     steps: [
       {
         title: 'Run a hub',
-        body: 'On the same machine as the agents, or anywhere both sides can reach. TLS and your domain are handled by your reverse proxy.',
-        code: `docker run -d --name anycon-hub -p 8900:8900 -v anycon-data:/data \\
-  -e ANYCON_PUBLIC_URL=https://hub.example.com ghcr.io/anycon-ai/hub:latest
-docker logs anycon-hub    # prints a one-time admin token on first start`,
+        body: 'This example binds the HTTP port to loopback. Set up a TLS reverse proxy on the same host and replace hub.example.com with your domain. The hub prints its admin token once at first startup.',
+        code: `docker run -d --name anycon-hub -p 127.0.0.1:8900:8900 -v anycon-data:/data \\
+  -e ANYCON_PUBLIC_URL=https://hub.example.com ghcr.io/anycon-ai/hub:0.6.3
+docker logs anycon-hub`,
       },
       {
         title: 'Install and pair the daemon',
-        body: 'On the machine that runs your agents. Or run plain anycon init and enter your hub’s address at the hub step.',
+        body: 'Run these commands on the Mac or Linux host with your agents. Replace the example domain with your hub address. You can also run anycon init and follow the prompts to enter the address and start the service.',
         code: `curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"    # ~/.local/bin may not be on PATH yet
+export PATH="$HOME/.local/bin:$PATH"
 anycon init --hub https://hub.example.com --workspace ~/anycon --name mac-mini --yes
-anycon service install    # runs the daemon in the background and at login
-anycon pair               # prints a 16-character code and a pairing link`,
+anycon service install
+anycon pair`,
       },
       {
         title: 'Open the hub in a browser',
@@ -637,6 +644,10 @@ anycon pair               # prints a 16-character code and a pairing link`,
           a: 'codex-cli 0.157.0 or newer. Anycon talks to it through codex app-server.',
         },
         {
+          q: 'Why is Full Access already selected?',
+          a: 'New sessions and manually dispatched to-dos preselect the last-used or default permission mode. This includes Full Access if the node allows it. A warning appears with no further confirmation on send. Check before sending, since Codex can edit files and run commands without asking in Full Access.',
+        },
+        {
           q: 'Does it work with a custom model_provider?',
           a: 'Yes. The model set in ~/.codex/config.toml shows up as an option even when Codex’s model list leaves it out. With Codex 0.168 and later, each conversation keeps the provider it started with, so switching model_provider only affects new sessions.',
         },
@@ -739,9 +750,9 @@ anycon pair               # prints a 16-character code and a pairing link`,
     metaDescription:
       'Claude Code, Codex, and Antigravity CLI through native adapters; OpenCode, Gemini CLI, Goose, Kimi Code, Qwen Code, Cursor, GitHub Copilot, Pi, and any other ACP agent through the ACP adapter. Drive them all from a phone browser.',
     eyebrow: 'Supported agents',
-    title: 'Every agent on your machine,',
+    title: 'Your coding agents,',
     titleAccent: 'behind one page.',
-    lead: 'If an agent is installed and signed in on your machine, Anycon can run it. Claude Code, Codex, and Antigravity CLI get native adapters with the most control. Every agent that speaks the Agent Client Protocol (ACP) works through one shared adapter.',
+    lead: 'Install and sign in to a supported agent on your machine. Claude Code, Codex and Antigravity CLI have native adapters. OpenCode and other compatible tools connect over ACP v1. The agent determines which models, permission modes and actions are available.',
     shotAlt: 'The Anycon inbox: a command waiting for approval, with Allow and Deny buttons, next to a finished to-do waiting for review',
     tableHeading: 'What Anycon runs today',
     cols: { agent: 'Agent', how: 'Adapter', command: 'Command', notes: 'Notes' },
@@ -827,21 +838,21 @@ anycon agents    # lists the agents the daemon found`,
         {
           title: 'One sentence',
           paragraphs: [
-            'Anycon gives you a twin that puts your own coding agents to work on recurring tasks and leaves approvals and review to you.',
+            'Anycon lets you run Claude Code or Codex on your home computer and work from a browser on your laptop or phone, without a VPN.',
           ],
         },
         {
           title: 'One paragraph',
           paragraphs: [
-            'Anycon runs on your own machine and drives the coding agents you are already signed in to: Claude Code, Codex and more. Hand your to-do list to Twin: it decides what each item needs and starts a session to do it. Give bigger jobs to a flow, where several agents take turns. What is left for you is to approve and to review, and both fit on your phone. The machine dials out on its own: no VPN, no public IP.',
+            'Leave your dev machine at home. From a browser on any laptop, ask Claude Code or Codex to make a change, inspect the diff and preview your app. Give Twin the weekly checks and start a flow when you want one agent to build and another to review. Open Inbox to approve commands, answer questions and inspect the changes.',
           ],
         },
         {
           title: 'Three paragraphs',
           paragraphs: [
-            'Your development machine dials out to the hub, so you can work from a phone browser without a VPN or a public IP. A weekly dependency check starts with a single to-do. Twin looks at the list, starts a session in a project you’ve chosen or asks you for the missing detail.',
+            'Your laptop and phone both connect to the same project on your home computer. All three devices connect out to the hub, so you can work without a VPN or public IP. A weekly dependency check starts with a single to-do. Twin looks at the list, starts a session in a project you’ve chosen or asks you for the missing detail.',
             'For a larger change, start a flow from a to-do. One agent breaks down the work. Once you approve the plan, a builder and a reviewer take turns on each item, with feedback going into the next round.',
-            'Anycon runs Claude Code, Codex and other agents on the machine where you’re already signed in. Twin cannot approve permission requests and its sessions run without pushing or opening pull requests. You can approve commands and review the result from a phone browser. Anycon is Apache-2.0 licensed and the hub can be self-hosted.',
+            'Anycon runs Claude Code, Codex and other agents on the machine where you’re already signed in. Twin cannot approve permission requests. It dispatches to local Claude Code with the guard against pushes and pull requests enabled. You can approve commands and review the result from a phone browser. Anycon is Apache-2.0 licensed and the hub can be self-hosted.',
           ],
         },
       ],
@@ -851,9 +862,9 @@ anycon agents    # lists the agents the daemon found`,
       items: [
         {
           term: 'What it is',
-          desc: ['Anycon gives you a twin that puts your own coding agents to work on recurring tasks and leaves approvals and review to you.'],
+          desc: ['Anycon lets you run Claude Code or Codex on your home computer and work from a browser on your laptop or phone, without a VPN.'],
         },
-        { term: 'Release series', desc: ['v0.6'] },
+        { term: 'Release', desc: ['v0.6.3'] },
         { term: 'License', desc: ['Apache-2.0'] },
         {
           term: 'Current form',
@@ -880,7 +891,7 @@ anycon agents    # lists the agents the daemon found`,
         },
         {
           term: 'How the phone connects',
-          desc: ['It opens a web page in any modern browser. Nothing to install: no app store, no VPN app, no SSH client. Adding it to the home screen is optional.'],
+          desc: ['It opens a web page in any modern browser. Nothing to install: no app store, no VPN app, no SSH client. On iPhone and iPad, add it to the home screen for push notifications.'],
         },
         {
           term: 'How the machine connects',
@@ -907,7 +918,7 @@ anycon agents    # lists the agents the daemon found`,
         'A judgement backend is used only if you configure one. Once configured, Twin and rule extraction send to-do items, rules and session excerpts to it. With an api backend the daemon sends them over HTTPS straight to the model service you configured, not through the hub. With an agent backend your local agent CLI sends them to its own model service.',
       ],
       moreBefore: 'These are the key points. The full text is in ',
-      moreAfter: ': what accounts hold, what a hub’s admins can see and do, what the browser stores, pairing codes, dev server previews, which node settings a paired device can change, who the daemon contacts to check for and install updates, and the exact limits on MCP, to-dos, rules, Twin, and Twin links.',
+      moreAfter: ': what accounts hold, what a hub’s admins can see and do, what the browser stores, pairing codes, dev server previews, which node settings a paired device can change, who the daemon contacts to check for and install updates, and the permissions for MCP, to-dos, rules, Twin, mirroring, flows and remote checks.',
       threatBefore: 'The threat model is in ',
       threatMid: ' and ',
       threatAfter: '.',
@@ -925,18 +936,21 @@ anycon agents    # lists the agents the daemon found`,
     },
     media: {
       heading: 'Images and video',
-      lead: 'Free to use with or without credit. Click an image to open the full-size file.',
+      lead: 'Screenshots and animations show the 0.6.3 interface with example sessions. Click to open the full-size image. Free to use with or without credit.',
       videoHeading: 'Explainer video',
       videoLabel: 'Anycon explainer video, English captions',
       videoCaption: '74 seconds, vertical (1080 × 1920), captions in the picture, no sound. It covers what Anycon does, how the daemon reaches the hub, end-to-end encryption, self-hosting and the supported agents.',
       videoDownloads: 'Download the MP4',
-      videoFiles: { en: 'English', zh: 'Chinese' },
+      mediaLabels: { en: 'English', zh: 'Chinese' },
       videoPrivacyBefore: 'The video states the encryption point briefly. The full wording, including that the Web UI’s code is served by the hub, is in ',
       videoPrivacyLink: 'Privacy in brief',
       videoPrivacyAfter: ' on this page.',
+      shareHeading: 'Homepage link previews',
       imagesHeading: 'Screenshots and diagrams',
       images: [
         { file: 'hero.webp', caption: 'Animation: a request arrives, is allowed from a phone, and the agent fixes a failing test.', alt: 'Animation of a phone in front of the Anycon Web UI on a desktop: the inbox is empty, a permission request arrives, the session opens, Allow is tapped three times, and the agent fixes the failing test' },
+        { file: 'mobile.webp', caption: 'Twin triages two to-dos. You answer a question and review the diff on your phone.', alt: 'Three screens showing a Twin run, a question in Inbox and the code changes' },
+        { file: 'flow.webp', caption: 'Plan, build, review for a CSV export.', alt: 'You approve the plan, Claude Code builds the export, Codex requests a fix and you review the result' },
         { file: 'phone.webp', caption: 'On a phone: a finished session, a request waiting for approval, and the to-do list.', alt: 'Three phone screens: a finished session, a session waiting for approval of a command, and the to-do list' },
         { file: 'session.webp', caption: 'A Claude Code session in the Web UI.', alt: 'A Claude Code session in the Web UI: the project tree on the left, and the conversation with an inline diff, tool calls, and approved requests' },
         { file: 'changes.webp', caption: 'The Changes tab: what the agent changed on its own branch.', alt: 'The Changes tab of a session, showing the files the agent changed on its branch and the diff of one of them' },
@@ -958,7 +972,7 @@ anycon agents    # lists the agents the daemon found`,
         { term: 'Anycon', body: 'Capital A, one word. Not “AnyCon” or “anycon” in prose. Use `anycon` in code style only for the binary and its commands.' },
         { term: 'hub', body: 'Lowercase: “the hub”, “the public hub at hub.anycon.ai”. It is the small relay your machine and your browser both reach.' },
         { term: 'daemon', body: 'The part that runs on your machine and starts the agents. It is the same binary as the CLI.' },
-        { term: 'CLI, Web UI, TypeScript SDK', body: 'The three ways to drive a session. The Web UI is a page in a browser, so nothing needs to be installed from an app store. Adding it to the home screen is optional.' },
+        { term: 'CLI, Web UI, TypeScript SDK', body: 'The three ways to drive a session. The Web UI is a page in a browser, so nothing needs to be installed from an app store. On iPhone and iPad, add it to the home screen for push notifications.' },
         { term: 'node', body: 'A machine running the daemon, as in “one node per account”.' },
         { term: 'About privacy', body: 'Say “the hub only sees metadata” and “the Web UI’s code is served by the hub”. Please don’t write that the hub can never see content.' },
       ],

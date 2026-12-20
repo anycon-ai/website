@@ -88,7 +88,7 @@ Back up the hub and every node as above. Database changes only go forward: you c
 Pull the new version, then remove the container and create it again with the same flags and the new tag. `docker restart` keeps the old image.
 
 ```bash
-docker pull ghcr.io/anycon-ai/hub:0.4.6
+docker pull ghcr.io/anycon-ai/hub:0.6.3
 docker stop anycon-hub
 docker rm anycon-hub
 docker run -d --name anycon-hub \
@@ -96,7 +96,7 @@ docker run -d --name anycon-hub \
   -p 127.0.0.1:8900:8900 \
   -v anycon-data:/data \
   -e ANYCON_PUBLIC_URL=https://hub.example.com \
-  ghcr.io/anycon-ai/hub:0.4.6
+  ghcr.io/anycon-ai/hub:0.6.3
 ```
 
 With Compose, change the tag in `compose.yml`, then run `docker compose pull` and `docker compose up -d`. The hub updates its database when it starts. Check the version it reports:

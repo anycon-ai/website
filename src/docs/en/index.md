@@ -3,9 +3,9 @@ title: Getting started
 description: Go from nothing to your first Anycon session in about ten minutes, using the public hub at hub.anycon.ai.
 ---
 
-Anycon keeps your coding agents working when you leave your desk. The agents run on your own machine. You watch them, approve what they ask for, and hand out the next task from a browser on any device, your phone included.
+With Anycon, your coding agents run on the workstation at home, alongside your code and tools. Take a lightweight laptop to start tasks, review changes and preview the app in a browser. You can answer approval requests on your phone.
 
-This page takes you from nothing to your first session. It uses the public hub at [hub.anycon.ai](https://hub.anycon.ai), which is the quickest way to try Anycon. If you would rather run everything yourself, read [Run your own hub](/docs/self-host/) first, then come back to step 2.
+This guide gets you to your first session on the public hub at [hub.anycon.ai](https://hub.anycon.ai). Then [test the setup on a different network](#before-you-leave-home) while you're still at home. To use your own hub, start with [Run your own hub](/docs/self-host/), then come back to step 2.
 
 [Follow the complete guide](/blog/anycon-from-zero/) to fix a bug from your phone and give Twin the weekday regression check.
 
@@ -83,11 +83,11 @@ You can change both later. The pairing code is generated on your machine and nev
 
 ## 5. Start your first session
 
-Open the node. The projects you see are the folders in `~/anycon`. If the folder is empty, choose **New project** to create an empty project or clone a Git repository.
+From the node menu at the top of the sidebar, choose **Manage nodes** and select your machine. Its home page lists the folders in your workspace (`~/anycon` by default) as projects. If it's empty, choose **New project** to create one or clone a Git repository.
 
-Open a project, choose **New session**, pick an agent, and describe the task, for example *run the tests and fix whatever fails*. The agent's reply streams in as it works.
+Open a project and choose **New session**. Pick an agent and check **Permission mode** before sending your first task, for example *run the tests and fix whatever fails*. You can follow the reply as it streams in.
 
-When the agent wants to run a command or edit a file, a permission request appears as a card. Read what it wants to do and pick one of the answers the agent offers, such as allowing it once or denying it. The same card shows up on every paired device, so you can answer it on whichever one is in your hand.
+If the selected mode requires approval for an action, a card shows what the agent wants to do. Read it before you allow or deny the request. You can answer on any paired device.
 
 [Sessions and approvals](/docs/sessions/) explains models, permission modes, attachments, and what happens when you close the tab.
 
@@ -115,6 +115,13 @@ anycon agents
 ```
 
 `anycon doctor` checks the daemon, the connection to the hub, and the agent CLIs. `anycon agents` lists the agents the daemon found. If an agent you expect is missing, see [Agents](/docs/agents/). For anything else, see [Troubleshooting](/docs/troubleshooting/).
+
+## Before you leave home
+
+1. **Check the home machine.** Leave it powered on, online and [awake](/docs/install/#keep-the-machine-awake). Check that the [daemon runs as a service](/docs/install/#run-the-daemon). After a reboot, you may need to sign in before it starts. Anycon can't dismiss operating system dialogs for you.
+2. **Try another network.** Keep the workstation on your home network. Connect the laptop to your phone's cellular hotspot and open the hub in its paired browser. Open a web project that uses Git. Start a session in a new worktree and choose a permission mode that asks before edits. Ask the agent to change one heading and start the dev server.
+3. **Check approvals on your phone.** When a request appears in [Inbox](/docs/inbox-todos/), read it, answer on the phone and check that the session continues on the laptop.
+4. **Verify the result.** In the laptop browser, open [Changes](/docs/worktrees/#review-the-changes) to check the diff. In [Preview](/docs/preview/#open-a-preview), select the server's port and look for the new heading.
 
 ## Where to next
 

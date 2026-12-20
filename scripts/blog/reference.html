@@ -3,14 +3,14 @@
 <meta charset="utf-8">
 <title>Anycon · Quick reference</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:70px;background:radial-gradient(ellipse at 95% 0,#232353,transparent 55%),#080b17;color:#edf0ff;font:29px/1.35 "PingFang SC",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:70px;background:radial-gradient(ellipse at 95% 0,#232353,transparent 55%),#080b17;color:#edf0ff;font:29px/1.35 "PingFang SC",Arial,sans-serif}
 header,footer{display:flex;justify-content:space-between;font:25px/1.5 Menlo,monospace;color:#94dcff}
 h1{margin:20px 0 30px;font-size:60px}h2{margin:40px 0 12px;font-size:34px;color:#bbb8ff}
-div{display:grid;grid-template-columns:405px 1fr;align-items:center;min-height:82px;padding:6px 10px;border-bottom:1px solid #343b57}
+div{display:grid;grid-template-columns:405px 1fr;align-items:center;min-height:77px;padding:6px 10px;border-bottom:1px solid #343b57}
 span{color:#bdcbe9;font-size:26px;padding-right:25px}code{font:24px/1.5 Menlo,monospace;color:#85daff}
 footer{margin-top:45px;color:#a8b8da;font-size:23px}
 </style>
-<header>ANYCON <b>v0.6.1　/　2026-12-15</b></header>
+<header>ANYCON <b>v0.6.3　/　2026-12-19</b></header>
 <main></main>
 <script>
 const lang = location.hash === '#en' ? 'en' : 'zh'
@@ -72,6 +72,10 @@ const data = {
     [
       "重测推送",
       "账号设置 → 通知 → 发送测试推送"
+    ],
+    [
+      "打开节点设置",
+      "节点菜单 → 管理节点 → 设置"
     ],
     [
       "试跑分身",
@@ -140,6 +144,10 @@ const data = {
       "Account settings → Notifications → Send test push"
     ],
     [
+      "Open node settings",
+      "Node menu → Manage nodes → Settings"
+    ],
+    [
       "Preview Twin's decisions",
       "Twin → Try a dry run"
     ],
@@ -160,7 +168,8 @@ const add = (tag, value, parent=document.querySelector('main')) => {
 }
 add('h1', labels[0])
 data[lang].forEach(([key, value], i)=>{
-  if(i%8 === 0) add('h2', labels[i/8+1])
+  if (i === 0) add('h2', labels[1])
+  if (i === 8) add('h2', labels[2])
   const row = add('div', '')
   add('span', key, row)
   add(i<8 ? 'code' : 'section', value.replaceAll('`',''), row)

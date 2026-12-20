@@ -142,7 +142,7 @@ Anycon has no built-in list of models or modes. The daemon asks each agent, so y
 
 - **Models.** Claude Code offers the same list as `/model` in Claude Code, which depends on your account and CLI version, plus the model set in `~/.claude/settings.json` or `ANTHROPIC_MODEL`. You can also choose **Custom…** and type any model ID it accepts. Codex offers the models it reports, plus the model set in `~/.codex/config.toml`. An ACP agent offers whatever models it lists. If it lists none, there is no model picker.
 - **Reasoning levels.** For Claude Code and Codex they depend on the model you pick. An ACP agent has one set for all its models.
-- **Permission modes.** Each agent has its own: Claude Code has modes such as `default`, `acceptEdits`, `plan`, and `bypassPermissions`. Codex has `read_only`, `workspace`, `auto_review`, and `full_access`. Modes in which the agent acts without asking are marked dangerous, and the Web UI asks before you switch to one.
+- **Permission modes.** Each agent has its own: Claude Code has modes such as `default`, `acceptEdits`, `plan`, and `bypassPermissions`. Codex has `read_only`, `workspace`, `auto_review`, and `full_access`. If you manually select a dangerous mode, the Web UI asks you to confirm. If the node allows it, a [new session](/docs/sessions/) or a manual to-do dispatch can reuse a dangerous mode such as **Full Access** with a warning and no second confirmation.
 
 To hide dangerous modes on a node entirely:
 
@@ -150,7 +150,7 @@ To hide dangerous modes on a node entirely:
 anycon config set permissions.allow_dangerous_modes false
 ```
 
-You can also turn this off from any paired device under **Node settings → Limits**. Turning it back on works only on the machine itself.
+You can also turn off **Allow dangerous permission modes** under **Node settings → Limits**. Turning it back on from a paired device requires the node password.
 
 The node keeps default choices for new sessions. Set them under **Node settings → Agents** in each agent's **Defaults for new sessions**, then press **Save as node default**. They apply to new sessions from all your devices.
 

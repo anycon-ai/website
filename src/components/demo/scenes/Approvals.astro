@@ -1,5 +1,5 @@
 ---
-// 场景二「审批」：agent 要执行命令，请求同时出现在浏览器里和手机的通知里。在手机上点允许，两边的会话一起往下走。
+// 「审批」：agent 要执行命令，请求同时出现在浏览器里和手机的通知里。在手机上点允许，两边的会话一起往下走。
 // 宽屏是浏览器窗口加一部手机；窄屏只有手机。
 import { dicts, type Lang } from '../../../i18n'
 import { Timeline, flag, from, text, win } from '../timeline'
@@ -29,17 +29,15 @@ const title = d.sidebar.billing
 const command = 'python -m pytest -q tests/test_invoices.py'
 
 const tl = new Timeline()
-const inspect = tl.wait(0.8)
+// Accept File Edits 下文件修改无需确认，随后审批验证命令。
+const edited = tl.wait(0.8)
 const asked = tl.wait(1.2)
 const phoneIn = tl.wait(0.6)
 const push = tl.wait(0.8)
 tl.wait(1.8)
 const tapped = tl.tap('allow')
 const resolved = tl.wait(0)
-const ran = tl.wait(0.6)
-const edited = tl.wait(0.5)
-const rerun = tl.wait(0.5)
-const passed = tl.wait(1.4)
+const passed = tl.wait(3)
 tl.wait(0.2)
 const reply = tl.stream(s.reply)
 const done = tl.wait(0.3)
@@ -58,48 +56,38 @@ const header = {
     { tone: 'neutral' as const, label: ui.idle, attrs: from(done) },
   ],
 }
-const screens = [
-  { phone: false, resolvedText: s.resolvedElsewhere },
-  { phone: true, resolvedText: s.resolvedHere },
-]
 ---
 
 <section id={id} role="tabpanel" aria-labelledby={tab} tabindex="0" class="demo-canvas" data-scene data-canvas hidden={hidden} {...scene}>
   <div class="h-full" aria-hidden="true">
     {
-      screens.map(({ phone, resolvedText }) => {
+      [false, true].map((phone) => {
         const body = (
           <>
             <div class="chat">
               <div class="chat-col">
                 <User text={title} />
-                <p class="border-t border-border pt-4 text-sm text-fg-subtle">{s.started}</p>
+                <p class="border-t border-border pt-2 text-sm text-fg-subtle">{s.started}</p>
                 <div class="tools">
-                  <Tool label={s.list} />
-                  <Tool label={s.inspect} attrs={from(inspect)} spin={win([inspect, ran])} />
-                  <div class="tool" {...from(resolved)}>
-                    <span class="truncate">{resolvedText}</span>
-                    <Icon name="chevron-right" class="size-3.5" />
-                  </div>
-                  <Tool label={s.read} mono attrs={from(ran)} spin={win([ran, edited])} />
-                  <Tool label="billing/invoices.py" mono stats={[3, 2]} attrs={from(edited)} spin={win([edited, rerun])} />
-                  <Tool label={s.rerun} attrs={from(rerun)} spin={win([rerun, passed])} />
+                  <Tool icon="file-text" label={ui.read} object="billing/invoices.py" spin={win([0, edited])} />
+                  <Tool icon="file-pen" label={ui.edit} object="billing/invoices.py" stats={[3, 2]} attrs={from(edited)} spin={win([edited, asked])} />
+                  <Tool label={command} mono approval={ui.allowed} attrs={from(resolved)} spin={win([resolved, passed])} />
                 </div>
-                <Permission lang={lang} command={command} cwd={s.cwd} allowTarget={phone ? 'allow' : undefined} attrs={waiting} />
+                <Permission lang={lang} command={command} allowTarget={phone ? 'allow' : undefined} attrs={waiting} />
                 <Reply text={s.reply} attrs={text(reply)} />
                 <TurnEnd text={s.footer} attrs={from(done)} />
               </div>
             </div>
-            <Composer lang={lang} placeholders={[{ text: ui.placeholder }]} stop={win([0, done])}>
-              <div class="mb-2 flex items-center gap-2 rounded-[10px] bg-warning-subtle px-3 py-2 text-sm text-warning" {...waiting}>
-                <Icon name="shield" />
-                <span class="min-w-0 flex-1 truncate">{ui.approvalBanner}</span>
-                <span class="rounded-md border border-border-strong bg-surface px-2.5 py-0.5 text-fg">{ui.review}</span>
-              </div>
-              <div class="d-only mb-2 flex justify-end">
-                <Branch branch={s.branch} />
-              </div>
+            <Composer lang={lang} mode="Accept File Edits" stop={win([0, done])}>
+              <Branch branch={s.branch}><span class="fx-none shrink-0" {...from(asked)}>· {ui.oneUncommitted}</span></Branch>
             </Composer>
+            {phone && (
+              <div class="flex items-center gap-2 border-t border-warning/40 bg-bg-subtle px-3 pt-2 pb-5 text-sm" {...waiting}>
+                <Icon name="shield-question-mark" class="text-warning" />
+                <span class="min-w-0 flex-1 truncate">{ui.approvalBanner}</span>
+                <span class="rounded-md border border-border-strong px-3 py-1.5 text-[13px]">{ui.review}</span>
+              </div>
+            )}
           </>
         )
         return phone ? (
@@ -136,11 +124,10 @@ const screens = [
                     { tone: 'warning', attrs: waiting },
                     { tone: 'neutral', attrs: from(done) },
                   ],
-                  badge: waiting,
                 },
               }}
             />
-            <Header slot="header" {...header} />
+            <Header slot="header" {...header} views={{ chat: {}, count: { attrs: from(asked), value: 1 } }} />
             {body}
           </App>
         )

@@ -8,7 +8,7 @@ const w = dicts[Astro.props.lang].demo.work
   <p class="text-xs text-fg-muted">{w.twin_agentWritten}</p>
   <p>{w.question}</p>
   <p>□　{w.rules_always_label}</p>
-  <div class="flex gap-2">{w.options.map(option => <span class="work-button">{option}</span>)}</div>
+  <div class="flex gap-2">{w.options.map(option => <span class="btn bg-bg-muted font-medium">{option}</span>)}</div>
   <div class="h-12 rounded-lg border border-border-strong bg-bg"></div>
-  <span class="work-button opacity-50">{w.twin_answer}</span>
+  <span class="btn bg-bg-muted font-medium opacity-50">{w.twin_answer}</span>
 </div>

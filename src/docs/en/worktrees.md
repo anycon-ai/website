@@ -15,7 +15,7 @@ Two agents editing the same checkout overwrite each other's work. A worktree avo
 ## Start a session in a worktree
 
 1. Open the project and choose **New session**.
-2. Next to the project name above the input, open the button that shows where the session works. On a phone it is behind ⚙.
+2. Next to the project name above the input, open the button that shows where the session works. On a phone, the workspace selector is also above the input.
 3. Under **Work in**, choose **New worktree**.
 4. Under **Based on**, choose the branch to start from: one of the **Local branches** or **Remote branches**. The default is the upstream of the current branch, for example `origin/main`, or the current branch if it has no upstream.
 5. Leave **Branch** empty to have a name chosen for you, or type one.

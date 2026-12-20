@@ -1,5 +1,5 @@
 ---
-// 会话页顶栏。宽屏：面包屑、聊天 / 改动 / 预览切换、状态 chip；手机：菜单、标题、状态圆点。
+// 会话页顶栏。宽屏：面包屑、聊天 / 改动 / 预览切换、状态 chip；手机：菜单、标题、状态图标。
 // 标题、状态、选中的视图都可以随时间换（给每种样子一个时间窗）。
 import { dicts, type Lang } from '../../../i18n'
 import type { Attrs } from '../timeline'
@@ -14,20 +14,20 @@ interface Props {
   titles: Variant[]
   statuses: Status[]
   // 会话开始以后才有视图切换；chat / changes 是各自处于选中状态的时间窗
-  views?: { attrs?: Attrs; chat?: Attrs; changes?: Attrs; count?: Attrs; chatTarget?: string; changesTarget?: string }
+  views?: { attrs?: Attrs; chat?: Attrs; changes?: Attrs; count?: { attrs: Attrs; value: number }; chatTarget?: string; changesTarget?: string }
 }
 const { lang, project, titles, statuses, views } = Astro.props
 const ui = dicts[lang].demo.ui
 ---
 
-<div class="d-only flex h-[52px] shrink-0 items-center gap-3 border-b border-border px-4">
+<div class="d-only session-header flex h-10 shrink-0 items-center gap-2 border-b border-border px-3">
   <div class="flex min-w-0 flex-1 items-center gap-1.5 text-sm">
     <span class="shrink-0 text-fg-muted">mac-mini</span>
     <Icon name="chevron-right" class="size-3.5 text-fg-subtle" />
     <span class="shrink-0 text-fg-muted">{project}</span>
     <Icon name="chevron-right" class="size-3.5 text-fg-subtle" />
     <span class="stack min-w-0">
-      {titles.map((t) => <span class="fx-none truncate font-medium" {...t.attrs}>{t.text}</span>)}
+      {titles.map((t) => <span class="fx-none truncate font-medium text-fg-strong" {...t.attrs}>{t.text}</span>)}
     </span>
   </div>
   {
@@ -36,21 +36,21 @@ const ui = dicts[lang].demo.ui
         <span class="seg-item" data-target={views.chatTarget}>
           {views.chat && <span class="seg-on fx-none" {...views.chat} />}
           <Icon name="message-square" class="size-3.5" />
-          {ui.chat}
+          <span class="view-name">{ui.chat}</span>
         </span>
         <span class="seg-item" data-target={views.changesTarget}>
           {views.changes && <span class="seg-on fx-none" {...views.changes} />}
           <Icon name="file-diff" class="size-3.5" />
-          {ui.changes}
+          <span class="view-name">{ui.changes}</span>
           {views.count && (
-            <span class="text-xs text-fg-subtle" {...views.count}>
-              4
+            <span class="rounded-full bg-bg-muted px-1.5 text-[11px] leading-4 tabular-nums" {...views.count.attrs}>
+              {views.count.value}
             </span>
           )}
         </span>
         <span class="seg-item">
           <Icon name="globe" class="size-3.5" />
-          {ui.preview}
+          <span class="view-name">{ui.preview}</span>
         </span>
       </div>
     )
@@ -59,22 +59,21 @@ const ui = dicts[lang].demo.ui
     {
       statuses.map((s) => (
         <span class="fx-none flex" {...s.attrs}>
-          <Chip tone={s.tone}>{s.label}</Chip>
+          <Chip tone={s.tone}><Dot tone={s.tone} pulse={s.pulse} />{s.label}</Chip>
         </span>
       ))
     }
   </span>
-  <Chip tone="success">{ui.online}</Chip>
   <span class="flex items-center gap-3 text-fg-muted">
     <Icon name="ellipsis" />
     <Icon name="flag" />
     <Icon name="panel-right" />
   </span>
 </div>
-<div class="m-only flex h-12 shrink-0 items-center gap-3 border-b border-border px-3">
+<div class="m-only flex h-12 text-sm shrink-0 items-center gap-3 border-b border-border px-3">
   <Icon name="menu" class="size-5 text-fg-muted" />
   <span class="stack min-w-0 flex-1">
-    {titles.map((t) => <span class="fx-none truncate font-medium" {...t.attrs}>{t.text}</span>)}
+    {titles.map((t) => <span class="fx-none truncate font-medium text-fg-strong" {...t.attrs}>{t.text}</span>)}
   </span>
   <span class="stack">
     {

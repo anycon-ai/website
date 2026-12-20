@@ -38,7 +38,7 @@ The cost is that the hub has to be reachable by both sides, and your machine has
 | **Device** | Anything paired with a node: a browser, a phone, a CLI install on another computer, a script using the SDK. Each has its own key. |
 | **Account** | Who you are on a hub. You sign in with an email code, GitHub or Google, or an access token, depending on the hub. Your account decides where messages go. It doesn't open a node on its own: pairing does. |
 | **Pairing** | The one-time step that lets a device talk to a node. `anycon pair` prints a code on the node, and you enter it on the device. The code never reaches the hub. See [Pair browsers and phones](/docs/devices/). |
-| **Node password** | An optional password for unlocking a node from a new device when none of your paired devices is at hand. |
+| **Node password** | An optional password to unlock the node from a new device and confirm changes such as allowing dangerous permission modes remotely. |
 | **Workspace** | The folder on the node that holds your projects, `~/anycon` in the getting started guide. |
 | **Project** | A folder in the workspace, or another folder you linked. See [Projects](/docs/projects/). |
 | **Session** | One conversation with one agent in one project. It runs on the node and keeps running when you close the browser. See [Sessions and approvals](/docs/sessions/). |
@@ -58,7 +58,7 @@ The Web UI's code is served by the hub, so using the Web UI means trusting the o
 
 **Your machine sleeps or loses its connection.** The node shows as offline, and the Web UI keeps showing what it had cached. Messages you send while it is offline are kept on your device as unsent and go out when the node comes back. The daemon reconnects by itself after the machine wakes. If you want a Mac to be reachable around the clock, turn off automatic sleep in its system settings.
 
-**The hub is unreachable.** Your devices can't reach the node until it is back. On the machine itself, `anycon` commands still work, because they talk to the daemon over a local socket rather than through the hub.
+**The hub is unreachable.** Remote devices lose their connection. On the node itself, the CLI still works over the local socket, and a browser already using a [local direct connection](/docs/devices/#local-direct-connection) can continue talking to the node.
 
 **You lose a device.** Revoke it from another paired device or with `anycon revoke` on the node. See [Pair browsers and phones](/docs/devices/).
 

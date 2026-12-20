@@ -11,7 +11,7 @@ Use a flow when you know which steps a [to-do](/docs/inbox-todos/) should go thr
 You need an online [node](/docs/how-it-works/), an available [agent](/docs/agents/) and a Git [project](/docs/projects/) with a commit and a working Git identity. The daemon, the service running on the node, creates a separate [worktree](/docs/worktrees/) and commits checkpoints on the run branch.
 
 1. Open a to-do and choose **Let an agent handle it**. Choose the project. For a repeating to-do, open a copy, not the template.
-2. Under **Which flow to use**, change **Single session** to **Plan, build, review**.
+2. Under **Which flow to use**, change **Single session** to **Plan, build, review** under **Built-in templates**. Saved flows appear under **Your flows**.
 3. Choose an agent and model for **Planner**, **Builder** and **Reviewer**. The template prefers a different agent for review when possible. You can also choose a [mirrored agent](/docs/mirror/).
 4. Check each role's push permissions. If an agent lacks the guardrail against pushing and opening pull requests, you must explicitly accept that for the role. The daemon itself never pushes.
 5. Check **Dispatch limit** (1–10,000) and optionally set a **Deadline**. Select **Start flow**. Open **Flow runs** on the item to see the current step, sessions and dispatch count.
@@ -43,7 +43,11 @@ A usage retry continues in the same session without another dispatch. You can re
 
 ## Make your own flow
 
-Open **Flows** beside **Twin** and **Rules**. Copy the read-only template or create a flow on the selected node. **Draft from a sentence** sends your description to the node's judgment backend. Choose a project to include its check names. Inspect the draft and validation messages before saving. Existing runs keep their starting copy.
+1. Open **Twin → Flows**. On the node where you want to save the flow, choose **New from this** under a read-only template in **Built-in templates**.
+2. Open a role or step to edit it in place. Use **+** between steps to insert one. Dashed cards wait for you. Set round and item limits in the headers of loops and lists. **More** shows additional fields.
+3. Check the validation bar at the bottom. Complete fields marked **To fill in** and fix entries marked **Needs changes**. Save the flow and look for it under **Your flows**. Runs already in progress keep their original steps.
+
+To start another way, choose **New flow**, select a node and pick **Start from blank** or **Draft from a sentence**. Drafting sends your description to the node's judgment backend. Select a project to include its check names. Review the draft before saving.
 
 - Define roles, then add steps in order. Give an agent instructions and declare outputs for later steps. Put a **Wait for a person** step before acting on a generated list.
 - Use **Loop** with a stop condition and round limit, **For each** with a bounded list, or **Branch** to take the first matching path.

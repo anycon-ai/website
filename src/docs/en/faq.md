@@ -91,7 +91,7 @@ Yes. Your session history is on your machine, not on the hub, so nothing needs t
 
 ### What if the hub goes down?
 
-Your devices can't reach your machine until it is back, but nothing is lost: sessions and their history live on the machine. On the machine itself, `anycon` commands keep working over the local socket.
+Remote devices have to wait for the hub to return. Sessions and their history stay on the node. The local CLI keeps working, as does a browser on that machine with an active [local direct connection](/docs/devices/#local-direct-connection).
 
 ## Help
 

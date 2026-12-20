@@ -18,19 +18,20 @@ interface Props {
 const { lang, rows = {}, inbox, count = 6 } = Astro.props
 const d = dicts[lang].demo
 
-const projects: { name: string; key: Key | null }[] = [
+const projects: { name: string; key: Key }[] = [
   { name: 'billing-service', key: 'billing' },
   { name: 'data-pipeline', key: 'pipeline' },
   { name: 'api-gateway', key: 'api' },
   { name: 'storefront', key: 'storefront' },
   { name: 'docs-site', key: 'docs' },
-  { name: 'infra', key: null },
 ]
 const titles: Record<Key, string> = { ...d.sidebar, api: d.sessions.prompt }
 // 平时的样子：有两个会话有你没看过的输出（红点）；api-gateway 下的会话只在给了状态的场景里出现
+const time = (key: Key) => key === 'storefront' || (key === 'billing' && !rows.billing)
+  ? d.sidebar.times[key]
+  : d.sidebar.times.now
 const unread: Key[] = ['pipeline', 'docs']
-const rowOf = (key: Key | null): RowState | null => {
-  if (key === null) return null
+const rowOf = (key: Key): RowState | null => {
   const r = rows[key]
   if (key === 'api' && !r) return null
   return { dots: [{ tone: 'neutral' }], ...r }
@@ -38,21 +39,21 @@ const rowOf = (key: Key | null): RowState | null => {
 ---
 
 <div class="flex h-full flex-col text-sm">
-  <div class="flex items-center gap-2 px-3 pt-3 pb-2">
+  <div class="flex items-center gap-2 px-3 pt-2 pb-2">
     <span class="mr-auto flex items-center gap-2 px-1 py-1 text-[0.9375rem] font-semibold">
       <img src="/logo.svg" alt="" width="22" height="22" />Anycon
     </span>
     <span class="p-1.5 text-fg-subtle"><Icon name="pin-off" /></span>
   </div>
   <div class="flex gap-2 px-3 pb-2">
-    <span class="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-[10px] border border-border-strong px-2.5">
+    <span class="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-md border border-border-strong px-2.5">
       <Icon name="server" class="size-4 text-fg-muted" />
       <span class="truncate">mac-mini</span>
       <Dot tone="success" />
       <Icon name="chevron-down" class="ml-auto size-4 text-fg-subtle" />
     </span>
-    <span class="grid w-10 place-items-center rounded-[10px] border border-border-strong"><Icon name="folder-plus" /></span>
-    <span class="grid w-10 place-items-center rounded-[10px] border border-border-strong"><Icon name="search" /></span>
+    <span class="grid w-8 place-items-center rounded-md border border-border-strong"><Icon name="folder-plus" /></span>
+    <span class="grid w-8 place-items-center rounded-md border border-border-strong"><Icon name="search" /></span>
   </div>
   <div class="space-y-0.5 px-2 pb-2">
     <div class="sb-row">
@@ -72,15 +73,15 @@ const rowOf = (key: Key | null): RowState | null => {
       projects.map((p) => {
         const row = rowOf(p.key)
         return (
-          <div class="mb-1">
+          <div class="mb-px">
             <div class="sb-row text-fg">
               <Icon name="chevron-down" class="size-3.5 text-fg-subtle" />
               <Icon name="folder-git2" class="size-4 text-fg-muted" />
               <span class="flex-1 truncate">{p.name}</span>
               <Icon name="plus" class="size-4 text-fg-subtle" />
             </div>
-            {row && p.key && (
-              <div class:list={['sb-row ml-3', row.selected && 'bg-accent-subtle']} {...row.attrs}>
+            {row && (
+              <div class:list={['sb-row ml-3', row.selected && 'bg-accent-subtle font-medium text-fg-strong']} {...row.attrs}>
                 <span class="stack">
                   {row.dots?.map((dot) => (
                     <span class="fx-none flex" {...dot.attrs}>
@@ -88,13 +89,13 @@ const rowOf = (key: Key | null): RowState | null => {
                     </span>
                   ))}
                 </span>
-                <span class="min-w-0 flex-1 truncate">{titles[p.key]}</span>
-                {row.badge && (
-                  <span class="pill bg-warning-subtle text-warning" {...row.badge}>
-                    1
-                  </span>
-                )}
-                {unread.includes(p.key) && <Dot tone="danger" />}
+                <span class="grid size-[18px] shrink-0 place-items-center rounded bg-bg-muted text-[10px] font-semibold tracking-tight text-fg-muted">
+                  {p.key === 'pipeline' || p.key === 'docs' ? 'Cx' : 'CC'}
+                </span>
+                <span class:list={['min-w-0 flex-1 truncate', unread.includes(p.key) && 'font-semibold']}>{titles[p.key]}</span>
+                {unread.includes(p.key)
+                  ? <Dot tone="danger" />
+                  : <span class="text-xs font-normal text-fg-subtle">{time(p.key)}</span>}
               </div>
             )}
           </div>
@@ -104,10 +105,10 @@ const rowOf = (key: Key | null): RowState | null => {
   </div>
   <div class="border-t border-border px-2 py-2">
     <div class="sb-row py-1.5">
-      <Icon name="bot" class="size-4 text-fg-muted" />
+      <Icon name="blend" class="size-4 text-fg-muted" />
       <span class="min-w-0 flex-1 leading-tight">
         <span class="block font-medium">{d.ui.twin}</span>
-        <span class="block truncate text-xs text-fg-subtle"><slot name="status">{d.ui.twinStatus}</slot></span>
+        <span class="block truncate text-xs text-fg-muted"><slot name="status">{d.ui.twinStatus}</slot></span>
       </span>
     </div>
   </div>

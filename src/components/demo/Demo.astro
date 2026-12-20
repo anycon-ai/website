@@ -16,10 +16,10 @@ interface Props {
 const { lang } = Astro.props
 const d = dicts[lang].demo
 const scenes = [
-  { key: 'twin', Scene: Twin },
-  { key: 'flow', Scene: Flow },
   { key: 'approvals', Scene: Approvals },
   { key: 'changes', Scene: Changes },
+  { key: 'twin', Scene: Twin },
+  { key: 'flow', Scene: Flow },
   { key: 'cli', Scene: Cli },
 ] as const
 const ids = (key: string) => ({ id: `demo-panel-${key}`, tab: `demo-tab-${key}` })

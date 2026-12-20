@@ -45,7 +45,7 @@ docker logs anycon-hub
 On the first start, you should see:
 
 ```text
-anycon-hub 0.4.6 listening on 0.0.0.0:8900
+anycon-hub 0.6.3 listening on 0.0.0.0:8900
 mode: single
 first run — admin token (also saved to /data/admin-token):
   7f3a9c…
@@ -76,7 +76,7 @@ Caddy gets a certificate for the domain and passes WebSocket through. Check that
 curl https://hub.example.com/healthz
 ```
 
-You should see `{"status":"ok","version":"0.4.6"}`. Whatever proxy you use, it must support WebSocket upgrades and pass the original `Host` header to the hub. The [deployment guide](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md) has configurations for nginx, Traefik, and Cloudflare Tunnel. A tunnel is handy for a hub at home because it needs no open ports.
+You should see `{"status":"ok","version":"0.6.3"}`. Whatever proxy you use, it must support WebSocket upgrades and pass the original `Host` header to the hub. The [deployment guide](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md) has configurations for nginx, Traefik, and Cloudflare Tunnel. A tunnel is handy for a hub at home because it needs no open ports.
 
 > **The reverse proxy is part of the trust chain.** The Web UI's code travels from the hub through your proxy to the browser, and whoever terminates TLS could change it. Terminate TLS on a proxy you control. Don't let it inject scripts into pages (analytics, page optimizers), and don't remove or override the hub's security headers, especially `Content-Security-Policy`.
 
@@ -196,8 +196,8 @@ The image `ghcr.io/anycon-ai/hub` has these tags:
 
 | Tag | Follows |
 | --- | --- |
-| `0.4.6` | Exactly that release. |
-| `0.4` | The newest patch release of 0.4. |
+| `0.6.3` | Exactly that release. |
+| `0.6` | The newest patch release of 0.6. |
 | `latest` | The newest release. |
 | `edge`, `sha-<commit>` | The main branch. Not a release; skip these unless you build the daemon from the same commit. |
 
