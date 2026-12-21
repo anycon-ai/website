@@ -9,7 +9,7 @@ description: 开始用 Anycon 之前和之后，大家常问的问题的简短�
 
 ### Anycon 收费吗？
 
-Anycon 是开源的，许可证是 Apache-2.0。[hub.anycon.ai](https://hub.anycon.ai) 上的公共 hub 有免费套餐，每个账号一个节点（一台运行 daemon 的机器）。[自建的 hub](/zh/docs/self-host/) 没有这个限制。
+Anycon 是开源的，许可证是 Apache-2.0。[hub.anycon.ai](https://hub.anycon.ai) 上的公共 hub 有免费套餐，每个账号两个节点（运行 daemon 的机器）。[自建的 hub](/zh/docs/self-host/) 没有这个限制。
 
 agent 照旧由它们各自的提供方计费。Anycon 运行的是你已经登录的那些 agent CLI，不转卖 token。
 
@@ -69,7 +69,7 @@ daemon 每天检查一次有没有新版本，anycon.ai 用这些请求统计活
 
 ### 能用不止一台机器吗？
 
-能。每台机器作为一个节点分别配对，还可以把它们分成「家里」「公司」这样的空间。公共 hub 的免费套餐每个账号一个节点。见[多台机器与空间](/zh/docs/spaces/)。
+能。每台机器作为一个节点分别配对，还可以把它们分成「家里」「公司」这样的空间。公共 hub 的免费套餐每个账号两个节点。见[多台机器与空间](/zh/docs/spaces/)。
 
 ### 团队能共用一个节点吗？
 
@@ -83,7 +83,7 @@ Anycon 是为一个人驱动自己的 agent 设计的。`multi` 模式的 hub �
 
 ### 用公共 hub 还是自建？
 
-想几分钟内试一下，就从公共 hub 开始。如果你的工作比较敏感、又想用 Web UI，或者需要不止一个节点，或者不想依赖别人的服务器，就自建。见[自建 hub](/zh/docs/self-host/)。
+想几分钟内试一下，就从公共 hub 开始。如果你的工作比较敏感、又想用 Web UI，或者需要两个以上的节点，或者不想依赖别人的服务器，就自建。见[自建 hub](/zh/docs/self-host/)。
 
 ### 以后能从公共 hub 搬到自己的 hub 吗？
 

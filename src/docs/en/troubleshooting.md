@@ -222,7 +222,7 @@ If it says *The code is wrong or has expired*, check for typos too. Dashes and u
 
 ### The account has reached a limit
 
-*Your account has reached a limit on devices, nodes or daily pairing attempts.* On the public hub, the free plan has one node per account, and the number of pairings per day is limited. **Account settings → Quota** shows which limit is full.
+*Your account has reached a limit on devices, nodes or daily pairing attempts.* On the public hub, the free plan has two nodes per account, and the number of pairings per day is limited. **Account settings → Quota** shows which limit is full.
 
 - **Devices:** remove the ones you no longer use under **Account settings → Devices**.
 - **Nodes:** to replace a machine, remove the old node first, under **Node settings → About → Remove node**. This works while the node is offline.

@@ -48,7 +48,7 @@ Here the browser is the client. You can browse files read-only and ask an agent 
 
 Session history lives on the node. The daemon and client use Noise for end-to-end encryption. The hub relays ciphertext and sees metadata, including which devices connect, when, byte counts, device names and account identifiers. **The hub serves the Web UI code. Using it means trusting the hub operator.** For sensitive work, consider hosting the hub or using the CLI or SDK you install yourself. The model provider still receives the context your agent sends. The agent runs as your OS user. A workspace boundary is no substitute for an OS sandbox.
 
-For now, skip the server setup. The public hub's free tier allows one node per account.
+For now, skip the server setup. The public hub's free tier allows two nodes per account.
 
 ## 2. Install and check three things
 
@@ -328,7 +328,7 @@ A new client doesn't require another development host. Skip the next chapter if 
 ![Diagram with the agent on A, files and command tools on B, and a separate test runner on C](/blog/anycon-from-zero/fig-24-en.webp)
 *The agent runs on A, the project lives on B and C runs the check.*
 
-Check your hub's node quota first. Set up the other host under a different name on the same hub. Pair both with the same account. Decide what should cross the boundary before you connect anything else.
+Check your hub's node quota first. The public hub's free plan covers two nodes, so using all three machines in the diagram takes a hub you run yourself. Set up the other host under a different name on the same hub. Pair both with the same account. Decide what should cross the boundary before you connect anything else.
 
 **For a shorter list, use a space.** Set **Group** under **Node settings → Limits**. Give related nodes the same value, such as Home. Selecting the space filters Inbox, To-dos, the session tree and search. It doesn't give either machine access to the other.
 

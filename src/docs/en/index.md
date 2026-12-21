@@ -25,7 +25,7 @@ Open [hub.anycon.ai](https://hub.anycon.ai) and enter your email address. The hu
 
 Because you have no machine connected yet, the hub opens a setup page. It shows the commands for the next steps and a field for the pairing code. Keep this tab open.
 
-The free plan on the public hub has one node (a machine running the Anycon daemon) per account.
+The free plan on the public hub has two nodes (machines running the Anycon daemon) per account.
 
 ## 2. Install anycon
 

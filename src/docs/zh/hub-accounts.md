@@ -120,7 +120,7 @@ docker run -d --name anycon-hub \
 | --- | --- | --- |
 | `ANYCON_ADMIN_EMAILS` | 空 | 逗号分隔的邮箱，这些邮箱的账号是管理员。去掉一个邮箱再重启，它就不再是管理员。 |
 | `ANYCON_QUOTA_DEVICES` | `10` | 每个账号的设备数，包括节点。 |
-| `ANYCON_QUOTA_DAEMONS` | `3` | 每个账号的节点数。 |
+| `ANYCON_QUOTA_DAEMONS` | `2` | 每个账号的节点数。0.6.3 及更早版本的默认值是 `3`。 |
 | `ANYCON_QUOTA_CONNECTIONS` | `10` | 每个账号同时在线的设备数。 |
 | `ANYCON_QUOTA_DAILY_PAIRINGS` | `20` | 每个账号滚动 24 小时内的配对和接入次数。 |
 | `ANYCON_TERMS_URL`、`ANYCON_PRIVACY_URL` | 空 | 服务条款和隐私政策的 HTTPS 链接。登录页上会显示「继续即表示你同意服务条款，并已阅读隐私政策」。 |

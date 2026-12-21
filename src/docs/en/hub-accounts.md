@@ -120,7 +120,7 @@ Sign in with the admin email; your first sign-in creates your account, and it is
 | --- | --- | --- |
 | `ANYCON_ADMIN_EMAILS` | Empty | Comma-separated emails whose accounts are admins. Remove an email and restart to take the role away. |
 | `ANYCON_QUOTA_DEVICES` | `10` | Devices per account, nodes included. |
-| `ANYCON_QUOTA_DAEMONS` | `3` | Nodes per account. |
+| `ANYCON_QUOTA_DAEMONS` | `2` | Nodes per account. The default is `3` up to version 0.6.3. |
 | `ANYCON_QUOTA_CONNECTIONS` | `10` | Devices online at the same time per account. |
 | `ANYCON_QUOTA_DAILY_PAIRINGS` | `20` | Pairings and joins per account over a rolling 24 hours. |
 | `ANYCON_TERMS_URL`, `ANYCON_PRIVACY_URL` | Empty | HTTPS links to your terms and privacy policy. The sign-in page shows *By continuing, you agree to the Terms of Service and acknowledge the Privacy Policy.* |
