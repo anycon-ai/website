@@ -25,7 +25,7 @@ description: 用 hub.anycon.ai 上的公共 hub，大约十分钟从零走到第
 
 账号下还没有连上任何机器，所以 hub 会打开一个引导页。上面是接下来几步要用的命令，还有一个输入短码的框。这个标签页先别关。
 
-公共 hub 的免费套餐每个账号一个节点（一台运行 Anycon daemon 的机器）。
+公共 hub 的免费套餐每个账号两个节点（运行 Anycon daemon 的机器）。
 
 ## 2. 安装 anycon
 

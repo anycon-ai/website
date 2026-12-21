@@ -9,7 +9,7 @@ Short answers, with links to the page that has the details.
 
 ### What does Anycon cost?
 
-Anycon is open source under the Apache-2.0 license. The public hub at [hub.anycon.ai](https://hub.anycon.ai) has a free plan with one node (a machine running the daemon) per account. A hub you [run yourself](/docs/self-host/) has no such limit.
+Anycon is open source under the Apache-2.0 license. The public hub at [hub.anycon.ai](https://hub.anycon.ai) has a free plan with two nodes (machines running the daemon) per account. A hub you [run yourself](/docs/self-host/) has no such limit.
 
 Your agents are billed by their own providers, as they are today. Anycon runs the agent CLIs you are already signed in to. It doesn't resell tokens.
 
@@ -69,7 +69,7 @@ The session keeps running on your machine. When the agent needs an answer, the r
 
 ### Can I use more than one machine?
 
-Yes. Pair each machine as its own node, and group them into spaces such as home and work. The public hub's free plan allows one node per account. See [Several machines and spaces](/docs/spaces/).
+Yes. Pair each machine as its own node, and group them into spaces such as home and work. The public hub's free plan allows two nodes per account. See [Several machines and spaces](/docs/spaces/).
 
 ### Can my team share a node?
 
@@ -83,7 +83,7 @@ Yes. The `anycon` CLI starts and follows sessions from any terminal, the [TypeSc
 
 ### Should I use the public hub or my own?
 
-Start on the public hub if you want to try Anycon in a few minutes. Run your own if your work is sensitive and you want to use the Web UI, if you need more than one node, or if you want to depend on nobody else's server. See [Run your own hub](/docs/self-host/).
+Start on the public hub if you want to try Anycon in a few minutes. Run your own if your work is sensitive and you want to use the Web UI, if you need more than two nodes, or if you want to depend on nobody else's server. See [Run your own hub](/docs/self-host/).
 
 ### Can I move from the public hub to my own later?
 

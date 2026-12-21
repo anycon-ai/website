@@ -34,7 +34,7 @@ The cost is that the hub has to be reachable by both sides, and your machine has
 
 | Word | What it means |
 | --- | --- |
-| **Node** | A machine running the daemon, as it appears in the Web UI. You can pair several. The public hub's free plan allows one per account. |
+| **Node** | A machine running the daemon, as it appears in the Web UI. You can pair several. The public hub's free plan allows two per account. |
 | **Device** | Anything paired with a node: a browser, a phone, a CLI install on another computer, a script using the SDK. Each has its own key. |
 | **Account** | Who you are on a hub. You sign in with an email code, GitHub or Google, or an access token, depending on the hub. Your account decides where messages go. It doesn't open a node on its own: pairing does. |
 | **Pairing** | The one-time step that lets a device talk to a node. `anycon pair` prints a code on the node, and you enter it on the device. The code never reaches the hub. See [Pair browsers and phones](/docs/devices/). |

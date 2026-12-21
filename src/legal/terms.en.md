@@ -1,5 +1,5 @@
 ---
-updated: '2026-11-01'
+updated: '2026-12-21'
 ---
 
 These Terms govern your use of the public Anycon hub at **hub.anycon.ai** (the "Service"). By creating an account or using the Service, you agree to these Terms and to the [Privacy Policy](/privacy/). If you do not agree, do not use the Service.
@@ -20,7 +20,7 @@ The Service is a hosted Anycon hub. It relays end-to-end encrypted messages betw
 
 ## 4. Plans and limits
 
-- The Service is currently free. The free plan includes one node (a machine running the Anycon daemon) per account, plus the other limits shown in Account settings → Quota.
+- The Service is currently free. The free plan includes two nodes (machines running the Anycon daemon) per account, plus the other limits shown in Account settings → Quota.
 - We may introduce paid plans. They will come with their own terms, and you will never be charged unless you sign up for one.
 - We may change the limits of the free plan. If a change reduces what your current setup can do, we will give at least 30 days' notice.
 

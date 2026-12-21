@@ -9,7 +9,7 @@ You can connect more than one node: a Mac mini at home, a workstation at the off
 ## Before you start
 
 - **Each machine needs the daemon**, installed and connected to the same hub as the others. See [Install the daemon](/docs/install/).
-- **Check your hub's limits.** The public hub's free plan has one node per account. To connect several machines, [run your own hub](/docs/self-host/): in its default single-user mode there is no limit on nodes. Nodes on different hubs can't share one Web UI.
+- **Check your hub's limits.** The public hub's free plan has two nodes per account. To connect more, [run your own hub](/docs/self-host/): in its default single-user mode there is no limit on nodes. Nodes on different hubs can't share one Web UI.
 
 ## Add another node
 
