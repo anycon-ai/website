@@ -18,14 +18,12 @@ const t = dicts[lang]
 const articles = new Map((await posts(lang)).filter(p => !p.data.draft).map(p => [p.slug,p.href]))
 // 中文标题按短句换行。
 const phrases = (title: string) => lang === 'zh' ? title.split(/(?<=[，。])/u) : [title]
-// 把导语末尾的短语留在同一行。
-const lead = lang === 'zh' ? t.hero.lead.split(/(?<=，)(?=[^，]+$)/u) : [t.hero.lead]
-const overview = pagePath(lang, 'docs') + (lang === 'zh' ? '#出门前检查' : '#before-you-leave-home')
+const overview = pagePath(lang, 'docs/spaces')
 const flowGuide = pagePath(lang, 'docs/flows') + (lang === 'zh' ? '#请会话里的-agent-启动流程' : '#ask-an-agent-to-start-a-flow')
-const highlights = ['remote', 'twin', 'flow', 'roles'] as const
+const highlights = ['remote', 'flow', 'roles', 'twin'] as const
 const slugs = [
   'remote-development-without-a-vpn',
-  'a-twin-for-the-work-you-repeat', 'one-plans-one-builds-one-reviews', 'the-writer-should-not-be-the-reviewer',
+  'one-plans-one-builds-one-reviews', 'the-writer-should-not-be-the-reviewer', 'a-twin-for-the-work-you-repeat',
   'everything-except-allow', 'it-remembers-why-you-said-no', 'your-subscription-sleeps-eight-hours',
   'agents-belong-where-the-code-lives', 'a-days-decisions-in-one-elevator-ride', 'two-machines-one-crew',
 ]
@@ -33,15 +31,15 @@ if (slugs.length !== t.why.items.length) throw new Error('Missing feature or blo
 const items = t.why.items.map((item,i) => ({...item, href: articles.get(slugs[i])}))
 ---
 
-<section class="mx-auto max-w-5xl px-5 pt-10 pb-10 sm:py-16 sm:text-center">
+<section class="mx-auto max-w-5xl px-5 pt-10 pb-8 sm:pt-14 sm:text-center">
   <p class="mb-5 text-xs leading-relaxed text-fg-muted sm:text-sm">
     {t.hero.status} · <a href={links.changelog} class="whitespace-nowrap text-accent-text hover:underline">{t.hero.whatsNew} →</a>
   </p>
   <h1 class="font-semibold tracking-tight text-balance">
-    {t.hero.title}
+    {t.hero.title}{' '}
     <span class="mx-auto mt-3 block text-accent-text">{phrases(t.hero.titleAccent).map(part => <span class="phrase">{part}</span>)}</span>
   </h1>
-  <p class="mx-auto mt-6 max-w-3xl leading-relaxed text-pretty text-fg-muted sm:text-lg">{lead.map((part, i) => <span class:list={[i > 0 && "whitespace-nowrap"]}>{part}</span>)}</p>
+  <p class="mx-auto mt-6 max-w-3xl leading-relaxed text-pretty text-fg-muted sm:text-lg">{t.hero.lead}</p>
   <div class="actions mt-7 flex flex-wrap items-center gap-3 text-sm sm:justify-center sm:text-base">
     <a href="#public-hub" class="rounded-md bg-accent px-5 py-2.5 font-medium text-accent-fg hover:bg-accent-hover">{t.hero.primary}</a>
     <a href="#quickstart" class="rounded-md border border-border-strong px-5 py-2.5 font-medium hover:bg-bg-subtle">{t.hero.secondary}</a>
@@ -50,10 +48,9 @@ const items = t.why.items.map((item,i) => ({...item, href: articles.get(slugs[i]
   <ul class="tags mt-5 flex flex-wrap items-center gap-y-2 text-xs font-medium text-fg-muted sm:justify-center sm:text-sm">
     {t.hero.tags.map(tag => <li class="whitespace-nowrap">{tag}</li>)}
   </ul>
-  <a href={overview} class="mt-5 inline-block text-sm text-accent-text hover:underline">{t.why.overview} →</a>
 </section>
 
-<section class="mx-auto max-w-5xl px-5 pb-16" aria-label={t.demo.label}>
+<section id="demo" class="mx-auto max-w-5xl scroll-mt-20 px-5 pb-16" aria-label={t.demo.label}>
   <Demo lang={lang} />
 </section>
 
@@ -65,6 +62,7 @@ const items = t.why.items.map((item,i) => ({...item, href: articles.get(slugs[i]
         <div>
           <h2 class="text-xl font-semibold tracking-tight">{step.title}</h2>
           <p class="mt-2 leading-relaxed text-fg-muted">{step.body}</p>
+          {i === 0 && <a href={overview} class="mt-3 inline-block text-sm text-accent-text hover:underline">{t.why.overview} →</a>}
         </div>
       </li>
     ))}
@@ -160,7 +158,8 @@ const items = t.why.items.map((item,i) => ({...item, href: articles.get(slugs[i]
     .actions:lang(en) { font-size: .8125rem; column-gap: .5rem; }
     .tags:lang(en) { column-gap: .45rem; font-size: .6875rem; }
   }
-  h1 { font-size: clamp(2rem, 8.8vw, 4.6rem); line-height: 1.1; }
-  h1 > span { font-size: clamp(1.65rem, 5vw, 3.15rem); line-height: 1.14; max-width: 26ch; }
-  :global(html[lang=zh-CN]) h1 > span { max-width: none; line-height: 1.28; }
+  h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.1; }
+  h1 > span { font-size: clamp(1.5rem, 4.7vw, 3.125rem); line-height: 1.14; }
+  h1:lang(zh) { font-size: clamp(1.625rem, 8vw, 4.25rem); line-height: 1.28; }
+  h1:lang(zh) > span { font-size: clamp(1.375rem, 6.7vw, 3.125rem); line-height: 1.28; }
 </style>

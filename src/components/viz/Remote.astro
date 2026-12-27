@@ -1,5 +1,5 @@
 ---
-// 三个端点各自向 hub 建立连接，箭头从不指向开发机。
+// 两台开发机和同一个浏览器分别向 hub 建立连接。
 import { dicts, type Lang } from '../../i18n'
 import Icon from './Icon.astro'
 
@@ -7,9 +7,13 @@ interface Props { lang: Lang }
 const { lang } = Astro.props
 const t = dicts[lang]
 const paths = [
-  { line: 'M91 104H161', arrow: 'M154 99l7 5-7 5' },
-  { line: 'M322 54H304C274 54 283 86 254 86', arrow: 'M261 81l-7 5 7 5' },
-  { line: 'M322 154H304C274 154 283 122 254 122', arrow: 'M261 117l-7 5 7 5' },
+  { line: 'M120 54C146 54 140 86 162 86', arrow: 'M155 81l7 5-7 5' },
+  { line: 'M120 154C146 154 140 122 162 122', arrow: 'M155 117l7 5-7 5' },
+  { line: 'M322 104H255', arrow: 'M262 99l-7 5 7 5' },
+]
+const hosts = [
+  { name: 'Mac mini', agent: 'Claude Code' },
+  { name: 'Windows PC', agent: 'Codex' },
 ]
 ---
 
@@ -17,25 +21,25 @@ const paths = [
   <svg viewBox="0 0 420 270">
     <circle class="halo" cx="208" cy="104" r="57" />
     {paths.map(({ line, arrow }, i) => (
-      <g class:list={['wire', i > 0 && 'client']} style={`--delay:${i * .8}s`}>
+      <g class:list={['wire', i === 2 && 'client']} style={`--delay:${i * .8}s`}>
         <path d={line} opacity=".55" />
         <path class="pulse" d={line} pathLength="100" />
         <path d={arrow} />
       </g>
     ))}
-    <rect class="device" x="25" y="71" width="66" height="66" rx="16" />
-    <g transform="translate(38 84)"><Icon name="machine" size={40} /></g>
-    <text x="58" y="157">{t.figures.machine}</text>
-    <text x="124" y="88" class="out">{t.security.viz.dialsOut}</text>
+    {hosts.map(({ name, agent }, i) => (
+      <g transform={`translate(14 ${22 + i * 100})`}>
+        <rect class="device" width="106" height="64" rx="14" />
+        <text x="53" y="22">{agent}</text>
+        <text x="53" y="43" class="host">{name}</text>
+      </g>
+    ))}
 
     <circle class="hub" cx="208" cy="104" r="41" />
     <text x="208" y="104" class="hub-label">hub</text>
-    {(['phone', 'laptop'] as const).map((name, i) => (
-      <g transform={`translate(322 ${22 + i * 100})`} class="client">
-        <rect class="device" width="66" height="64" rx="16" />
-        <g transform="translate(15 14)"><Icon name={name} size={36} /></g>
-      </g>
-    ))}
+    <rect class="device" x="322" y="72" width="66" height="64" rx="16" />
+    <g transform="translate(337 86)" class="client"><Icon name="browser" size={36} /></g>
+    <text x="355" y="157">{t.why.browser}</text>
     <path d="M27 204H393" stroke="var(--s-line-strong)" />
   </svg>
   <div class="omitted">
@@ -47,7 +51,7 @@ const paths = [
   .remote { container-type: inline-size; color: var(--s-cyan); }
   .remote > svg { width: 100%; position: relative; display: block; }
   text { fill: var(--s-fg); font-size: 15px; text-anchor: middle; dominant-baseline: central; }
-  .out { fill: var(--s-cyan); font-size: 14px; }
+  .host { fill: var(--s-cyan); font-size: 14px; }
   .wire { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .client { color: var(--s-lavender); }
   .device { fill: #131932; stroke: #4d5b93; }

@@ -1,22 +1,21 @@
 import { release } from '../release'
 import type { Dict } from './index'
 
+const description = '用 Anycon，你可以在一个浏览器里远程控制多台机器上的多个编程 Agent。'
+
 // 中文文案。key 和 en.ts 一致。
 export const zh: Dict = {
   lang: 'zh',
   htmlLang: 'zh-CN',
   otherLang: { label: 'English' },
   meta: {
-    title: 'Anycon · 用手机浏览器和 Agent 对话',
-    description: '让 Claude Code 或 Codex 在家里的 Mac mini 上写代码、跑测试。出门用手机浏览器就能发消息、批准命令、看改动，无需 VPN。开源，可自建。'
+    title: 'Anycon · 用一个浏览器远程控制多台机器上的编程 Agent',
+    description: '用一个浏览器远程控制多台机器上的 Claude Code、Codex 等编程 Agent。并行派发任务，在同一个「待处理」页批准命令、回答问题、验收改动。开源，可自建。'
   },
   share: {
-    first: '用手机浏览器', second: '和 Agent 对话',
-    machine: '家里的 Mac mini',
-    status: '正在运行 Codex',
-    prompt: '帮我跑一下测试',
-    reply: '28 项测试全部通过。',
-    alt: '手机浏览器打开 hub.anycon.ai，用户让家里 Mac mini 上的 Codex 跑测试，Codex 回复 28 项测试全部通过。'
+    footer: '开源 · 支持自建',
+    first: '一个浏览器', second: '多台机器', third: '远程控制多个 Agent',
+    alt: '手机浏览器里的 Anycon「待处理」页同时显示 Mac mini 上 Claude Code 发来的命令审批请求和 Windows 电脑上 Codex 完成的待验收任务。'
   },
   figures: {
     "approval": "审批",
@@ -124,15 +123,16 @@ export const zh: Dict = {
     description: '从清单到验收，看看你和 coding agent 可以怎样分工。',
   },
   cta: {
-    heading: '用轻薄本试跑一次测试。', body: '在家里的开发机上安装 Anycon，配对轻薄本和手机。用轻薄本发出测试任务，再用手机打开同一个会话看结果。',
+    heading: '先连上第一台机器。',
+    body: '从你常用的 Agent 开始。想让另一台机器也一起干活时，用同一个浏览器配对就行。免费套餐可以连接两台机器。',
   },
   nav: { docs: '文档', github: 'GitHub', publicHub: '公共 hub', security: '安全', install: '安装' },
   hero: {
-    tags: ['不用 VPN', '不用公网 IP', '手机上不用装 app'],
-    title: '开发机留在家里。',
-    titleAccent: '出门带台轻薄本，打开浏览器就能开发。',
-    lead: '让 Claude Code 或 Codex 在家里的 Mac mini 上改代码、跑测试。你在轻薄本上看代码改动、预览网页，换到手机也能批准命令。',
-    primary: '试用公共 hub',
+    tags: ['免费连接两台机器', '无需 VPN', '手机免装 App'],
+    title: '远程控制多个编程 Agent',
+    titleAccent: '一个浏览器，连上多台机器',
+    lead: '让 Mac 上的 Claude Code 排查发票金额差一分钱的问题，同时让 Windows 上的 Codex 给订单页加上 CSV 导出功能。用手机或电脑打开「待处理」，就能批准命令、验收改动。',
+    primary: '开始使用',
     secondary: '自建',
     tertiary: 'GitHub',
     status: `v${release} · 开源 · Apache-2.0`,
@@ -140,13 +140,21 @@ export const zh: Dict = {
   },
   demo: {
     label: 'Anycon 用起来是什么样',
-    tabs: { twin: 'Twin', flow: '流程', approvals: '审批', changes: '改动', cli: '命令行' },
+    tabs: { inbox: '待处理', twin: 'Twin', flow: '流程', approvals: '审批', changes: '改动', cli: '命令行' },
     summaries: {
+      inbox: '在「待处理」里批准 mac-mini 上 Claude Code 的测试命令。测试运行期间，接着验收 windows-pc 上 Codex 完成的 CSV 导出功能。',
       twin: 'Twin 查看清单，派出一个会话，问你一个问题，另一项先等着。会话在自己的 worktree 里完成后，改动进入待验收。',
       flow: '你开始流程并批准计划。第一条经过两轮实现和审查，流程结束后等你验收。',
       approvals: 'agent 请求执行一条命令。请求同时出现在浏览器里和手机的通知里。你在手机上点了允许，两边的会话接着往下走。',
       changes: '「改动」视图列出这个会话相对 main 改了什么，每个文件都能展开看 diff。点「让 agent 提交」会给 agent 发一条提交请求，分支随后领先 main 一个提交。',
       cli: '在另一台电脑的终端里，用 anycon 命令行在 data-pipeline 项目里开一个会话，工具调用和回答实时打印出来。',
+    },
+    inbox: {
+      allNodes: '全部节点',
+      inProgress: '进行中',
+      test: '修复发票金额的舍入错误',
+      csv: '给订单加上 CSV 导出功能',
+      report: '订单页已加上「导出 CSV」按钮。新测试覆盖了客户姓名里有逗号和引号的情况，12 项测试全部通过。',
     },
     work: {
       usage: "今天派发 0 / 10 次 · 判断 0 次",
@@ -424,28 +432,29 @@ export const zh: Dict = {
     },
   },
   why: {
+    browser: '浏览器',
     network: ['VPN', '公网 IP', '端口转发'],
-    overview: '出门前，用手机热点试连一次',
+    overview: '如何连接第二台机器',
     read: '读这一篇',
     setup: '设置 Twin',
     startFlow: '从会话启动流程',
     rule: '先写失败的测试',
     steps: [
-      {"title": "在家里配对", "body": "在开发机上运行 anycon init，把轻薄本和手机的浏览器配对。"},
-      {"title": "在外面开工", "body": "用轻薄本打开项目，让 agent 在家里的环境里修一个失败的测试。"},
-      {"title": "换台设备继续", "body": "手机上核对并批准测试命令。回到轻薄本，打开同一个会话看改动。"},
+      { title: '连接多台机器', body: '在每台机器上运行 anycon init，分别和同一个浏览器配对。各台机器上的项目都会出现在侧栏。' },
+      { title: '让多个 Agent 并行工作', body: '为每个任务选好项目和 Agent。它们各自使用所在机器上的代码和工具，关掉浏览器也会继续工作。' },
+      { title: '在一处处理请求', body: '打开「待处理」，看看谁还在跑、谁在等你。你可以回答问题、批准命令，也可以打开代码改动逐行检查。' },
     ],
     items: [
-      {"label": "远程开发", "title": "家里的项目，出门也能接着做。", "body": "浏览器和开发机都主动连接 hub，无需给家里的路由器开端口。通过 Anycon 看会话、改动和网页预览。需要操作桌面应用或处理系统弹窗时，保留远程桌面等备用方式。"},
-      {"label": "分身", "title": "每个工作日早上九点，有人替你把活派出去了。", "body": "等你打开清单，昨晚失败的测试可能已经修好了。给 Twin 配好做判断的模型，把检查测试的周期项交给它。"},
-      {"label": "流程", "title": "一个规划，一个动手，一个挑毛病。", "body": "从清单项开始流程，也可以在会话里让 agent 启动流程。你批准计划后，每一项都先实现、再审查，没通过的带着意见再改，最多三轮。"},
-      {"label": "各司其职", "title": "写代码的和审代码的，不该是同一个模型。", "body": "让 Claude Code 写代码，让 Codex 找漏掉的边界情况。为每个角色选好模型和思考等级，启动前还能核对要交给 agent 的规则。"},
-      {"label": "敢放手", "title": "它什么都能替你做，除了点「允许」。", "body": "Twin 用本机的 Claude Code 执行任务，开启「不 push、不开 PR」选项。权限请求由你答复，改动留在分支上等你验收。"},
-      {"label": "越用越像你", "title": "你上次说「不」的理由，它记下了。", "body": "「先写失败的测试」只要说一次。答复时点「记成规则」，改好保存，之后派出的会话就会带上它。"},
-      {"label": "你的订阅", "title": "你睡着的八小时，订阅也在睡。", "body": "先在节点首页看一眼 Claude Code 的订阅额度用了多少，再把升级依赖交给 Twin。每天最多派几次，由你设。"},
-      {"label": "你的机器", "title": "agent 应该待在代码待的地方。", "body": "复现一个数据库错误，直接用本机的库和工具。agent 就在你的项目目录里动手。"},
-      {"label": "口袋里的决策台", "title": "一天的决定，一趟电梯就清完了。", "body": "打开手机浏览器里的「待处理」，先答复卡住会话的请求，再看等你验收的改动。"},
-      {"label": "一支队伍", "title": "家里的 Mac mini 写代码，公司的 Linux 跑测试。", "body": "把流程里的检查步骤放到另一台机器上。那台机器用自己定义的命令，测试这一步的代码。"},
+      { label: '远程访问', title: '每台机器都沿用原来的开发环境。', body: '每台机器主动连接 hub，无需设置端口转发。打开浏览器，就能给 macOS、Windows 和 Linux 上的 Agent 派任务、查看代码改动、预览正在运行的网页。' },
+      { label: '多 Agent 流程', title: '同一个任务，也能分工完成。', body: '从清单或会话启动流程。你批准计划后，一个 Agent 负责实现，另一个负责审查。发现问题，审查意见会交给负责实现的 Agent，供下一轮修改。' },
+      { label: '角色分工', title: 'Claude Code 写代码，Codex 做审查。', body: '你可以为每个角色指定 Agent 和模型。比如让 Claude Code 实现 CSV 导出，让 Codex 检查客户姓名里带逗号时，数据会不会错列。' },
+      { label: 'Twin', title: '重复的工作，安排一次就够了。', body: '把检查夜间测试结果设成周期任务。每天早上，Twin 可以派 Claude Code 处理、先问你一个问题，或暂时等待。运行记录里能看到原因。' },
+      { label: '权限审批', title: '是否批准，由你决定。', body: 'Twin 可以启动会话。Agent 请求权限时，Twin 不能替你批准，你可以在「待处理」里允许或拒绝。' },
+      { label: '规则', title: '把反馈留给下次用。', body: '「先写失败的测试。」答复时点「记成规则」，改好保存，之后从清单派出的会话就会带上它。' },
+      { label: '用量', title: '给 Twin 设个每日上限。', body: '在节点首页查看 Claude Code 的订阅额度用了多少，再决定 Twin 每天最多能派出几个会话。' },
+      { label: '本地工具', title: '在出错的环境里复现问题。', body: '让 Agent 在项目目录里排查数据库错误，直接使用那台机器上已有的数据库和工具。' },
+      { label: '手机审批', title: '看看哪个 Agent 在等你。', body: '在手机上打开「待处理」，核对机器、项目和具体命令再批准。处理完一条，下一条会自动展开。' },
+      { label: '跨机检查', title: '在 Mac 上开发，在 Linux 上测试。', body: '把 Linux 机器和 Mac 关联起来，给流程加一步远程检查。Linux 用本机定义的命令测试改动，再把结果传回来。' },
     ],
     viz: {
       container: '1 个容器',
@@ -467,7 +476,7 @@ export const zh: Dict = {
   tryPublic: {
     tutorial: '读完整教程',
     heading: '在公共 hub 上试用',
-    lead: '不用自己搭服务器：hub.anycon.ai 上的公共 hub 已经开放注册。你只需要在跑 agent 的机器上装 daemon。',
+    lead: '免费套餐可以连接两台机器。在运行 Agent 的机器上分别安装 Anycon，再用同一个浏览器配对。',
     steps: [
       {
         title: '登录',
@@ -483,7 +492,7 @@ anycon init`,
       },
       {
         title: '输入配对码',
-        body: '在轻薄本或手机的浏览器输入 16 位配对码，或打开配对链接。选一个项目，核对权限模式，再发送第一条消息。用 anycon pair 为其他设备生成新码。',
+        body: '在浏览器里输入 16 位配对码。选好项目，核对权限模式，再发第一条消息。要连接第二台机器，在那台机器上重复第 2 步，然后打开侧栏顶部的节点菜单，选「配对另一个节点」，输入新机器的配对码。',
         code: null,
       },
     ],
@@ -769,22 +778,20 @@ anycon agents    # 列出 daemon 找到的 agent`,
       items: [
         {
           title: '一句话',
-          paragraphs: [
-            'Anycon 让 Claude Code 或 Codex 在家里的开发机上运行，出门用轻薄本或手机打开浏览器就能接着工作，无需 VPN。',
-          ],
+          paragraphs: [description],
         },
         {
           title: '一段话',
           paragraphs: [
-            '把开发机留在家里，出门只带轻薄本。打开浏览器，让 Claude Code 或 Codex 在原来的项目里改代码、跑测试，直接看改动和网页预览。把每周的检查交给 Twin，复杂任务用流程安排实现和审查。打开「待处理」，就能批准命令、回答问题、验收改动。',
+            `${description}让 Mac 上的 Claude Code 排查发票金额差一分钱的问题，同时让 Windows 上的 Codex 给订单页加上 CSV 导出功能。在手机或电脑上打开「待处理」，就能批准命令、验收改动。Anycon 开源，支持自建。`,
           ],
         },
         {
           title: '三段话',
           paragraphs: [
-            '轻薄本和手机都能接上家里的同一个项目。浏览器和开发机各自主动连接 hub，无需 VPN 或公网 IP。每周都要检查依赖更新，可以只记一次。Anycon 的 Twin 到点查看清单，在你选定的项目里派会话去做，拿不准的事就问你。',
+            `${description}每个 Agent 都在自己的机器上使用原来的项目和工具。选中几台机器，它们的权限请求、问题和待验收任务就会汇集到同一个「待处理」页。`,
             '大一点的改动，你可以从清单项开始一个流程。一个 agent 先拆出计划，你确认后再逐条实现和审查。审查意见会带到下一轮。',
-            'Anycon 运行你机器上已经登录的 Claude Code、Codex 等 coding agent。Twin 不能批准权限请求。它用节点本机的 Claude Code 派发任务，并开启「不 push、不开 PR」选项。你用手机浏览器就能答复请求、验收改动。Anycon 以 Apache-2.0 发布，hub 可以自建。',
+            '重复的工作可以设成周期任务，交给 Twin 派发给 Claude Code。权限请求仍由你审批。Anycon 以 Apache-2.0 许可证开源，可以使用公共 hub，也可以自建。',
           ],
         },
       ],
@@ -794,7 +801,7 @@ anycon agents    # 列出 daemon 找到的 agent`,
       items: [
         {
           term: '是什么',
-          desc: ['Anycon 让 Claude Code 或 Codex 在家里的开发机上运行，出门用轻薄本或手机打开浏览器就能接着工作，无需 VPN。'],
+          desc: [description],
         },
         { term: '当前版本', desc: [`v${release}`] },
         {
@@ -889,6 +896,7 @@ anycon agents    # 列出 daemon 找到的 agent`,
       shareHeading: '首页分享卡',
       imagesHeading: '截图和示意图',
       images: [
+        { file: 'multi-machine.webp', caption: '官网演示中两台机器的任务汇集到同一个「待处理」页。', alt: 'Mac mini 上的 Claude Code 在等待批准测试命令，Windows 电脑上的 Codex 已完成 CSV 导出功能，等待验收。' },
         { file: 'hero.webp', caption: '动图：请求到了，在手机上点允许，agent 把失败的测试修好。', alt: '动图：手机在前，后面是桌面上的 Anycon Web UI。「待处理」本来是空的，agent 的权限请求到了，点开会话，批准命令和文件修改，agent 把失败的测试修好' },
         { file: 'mobile.webp', caption: 'Twin 分拣清单，你在手机上回答问题、验收改动。', alt: '三张手机画面依次展示 Twin 运行记录、待处理中的问题和代码改动' },
         { file: 'flow.webp', caption: '用「规划、实现、审查」流程给订单加上 CSV 导出。', alt: '你批准计划，Claude Code 实现，Codex 要求返工，修好后由你验收' },

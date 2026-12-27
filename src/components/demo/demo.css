@@ -455,11 +455,13 @@
   inset-inline: 18px;
   z-index: 5;
   display: flex;
+  align-items: center;
   gap: 10px;
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 22px;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--fg);
   backdrop-filter: blur(20px);
   box-shadow: 0 8px 30px rgb(0 0 0 / 0.25);
   text-align: left;
@@ -719,12 +721,12 @@
 @container demo (width >= 640px) {
   .demo .inbox-split { display: grid; grid-template-columns: 45% 1fr; }
 }
-@media (max-width: 520px) {
-  .demo-tab { padding-inline: .5rem; font-size: .8125rem; }
-  .demo-progress { inset-inline: .5rem; }
+@media (max-width: 639px) {
+  .demo-tab { padding-inline: clamp(.25rem, 4vw - .6rem, .875rem); font-size: .8125rem; }
+  .demo-progress { inset-inline: .375rem; }
 }
-@media (max-width: 359px) {
-  .demo-tab { padding-inline: .25rem; font-size: .75rem; }
+@media (max-width: 374px) {
+  .demo-tab { padding-inline: .15rem; font-size: .75rem; }
   .demo-progress { inset-inline: .25rem; }
 }
 .demo .work-box.selected {

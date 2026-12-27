@@ -1,21 +1,20 @@
 import { release } from '../release'
 
+const description = 'Anycon lets you remotely control multiple coding agents across machines from one browser.'
+
 // 英文文案（默认语言）。zh.ts 的 key 必须和这里一致，由 Dict 类型保证。
 export const en = {
   lang: 'en',
   htmlLang: 'en',
   otherLang: { label: '简体中文' },
   meta: {
-    title: 'Anycon · Remote coding without a VPN',
-    description: 'Run Claude Code or Codex on your Mac mini at home. Use your phone’s browser to send messages, approve commands and review changes. Open source and self-hostable.'
+    title: 'Anycon · Control coding agents across machines from one browser',
+    description: 'Remotely control Claude Code, Codex and other coding agents on multiple machines. Start tasks, approve commands and review changes in one browser.'
   },
   share: {
-    first: 'Chat with your agent', second: 'in a mobile browser',
-    machine: 'Mac mini at home',
-    status: 'Running Codex',
-    prompt: 'Run the tests',
-    reply: 'All 28 tests passed.',
-    alt: 'In a phone browser at hub.anycon.ai, a user asks Codex on their Mac mini at home to run the tests. Codex replies that all 28 passed.'
+    footer: 'Open source · Self-hostable',
+    first: 'Control coding agents', second: 'across machines', third: 'from one browser',
+    alt: 'One Anycon inbox in a phone browser shows a command from Claude Code on a Mac mini and a change from Codex on a Windows PC ready for review.'
   },
   figures: {
     "approval": "Approval",
@@ -123,15 +122,16 @@ export const en = {
     description: 'Practical ways to share work with your coding agents, from the first to-do to the final review.',
   },
   cta: {
-    heading: 'Try one task from your laptop.', body: 'Pair your browser with your home machine. Ask your agent to run a test, then open the same session on your phone.',
+    heading: 'Connect your first machine.',
+    body: 'Start with an agent you already use. Pair a second machine with the same browser when you’re ready. The free plan includes both.',
   },
   nav: { docs: 'Docs', github: 'GitHub', publicHub: 'Public hub', security: 'Security', install: 'Install' },
   hero: {
-    tags: ['No VPN', 'No public IP', 'No mobile app required'],
-    title: 'Leave your dev machine at home.',
-    titleAccent: 'Work from any laptop. No VPN required.',
-    lead: 'Claude Code or Codex edits files and runs tests on your home computer. Review the diff and preview the app in a browser on your laptop. Switch to your phone to approve a command.',
-    primary: 'Try the public hub',
+    tags: ['Free for 2 machines', 'No VPN', 'Works on mobile'],
+    title: 'Control multiple coding agents',
+    titleAccent: 'across machines from one browser.',
+    lead: 'Claude Code fixes a rounding bug on your Mac while Codex adds CSV export on Windows. Approve commands and review changes in one inbox on your phone or laptop.',
+    primary: 'Get started',
     secondary: 'Self-host',
     tertiary: 'GitHub',
     status: `v${release} · Open source · Apache-2.0`,
@@ -141,9 +141,10 @@ export const en = {
   // 也不翻译。反引号包住的是行内代码，**…** 是粗体。
   demo: {
     label: 'Anycon in action',
-    tabs: { twin: 'Twin', flow: 'Flow', approvals: 'Approvals', changes: 'Changes', cli: 'CLI' },
+    tabs: { inbox: 'Inbox', twin: 'Twin', flow: 'Flow', approvals: 'Approvals', changes: 'Changes', cli: 'CLI' },
     // 给读屏软件的场景说明：动画本身对读屏隐藏
     summaries: {
+      inbox: 'In one Inbox, you approve a test command for Claude Code on mac-mini. While the tests run, you review the CSV export that Codex added on windows-pc.',
       twin: 'Twin dispatches a session in its own worktree, asks you a question and defers another task. The changes come back to your inbox for review.',
       flow: 'You start a flow and approve its plan. The first item takes two rounds of building and reviewing. The result waits for your review.',
       approvals:
@@ -151,6 +152,13 @@ export const en = {
       changes:
         'The Changes view shows what the session changed against main, with a diff for each file. Ask agent to commit sends the agent a commit request, and the branch ends up one commit ahead.',
       cli: 'From a terminal on another computer, the anycon CLI starts a session in the data-pipeline project and streams the tool calls and the answer.',
+    },
+    inbox: {
+      allNodes: 'All nodes',
+      inProgress: 'In progress',
+      test: 'Fix invoice rounding',
+      csv: 'Add CSV export for orders',
+      report: 'Added an Export CSV button to Orders. The new tests cover commas and quotes in customer names. All 12 tests pass.',
     },
     work: {
       usage: "Today: 0 / 10 dispatches · 0 judgments",
@@ -439,28 +447,29 @@ export const en = {
     },
   },
   why: {
+    browser: 'Browser',
     network: ['VPN', 'Public IP', 'Port forwarding'],
-    overview: 'Test your setup over a hotspot',
+    overview: 'How to connect a second machine',
     read: 'Read the post',
     setup: 'Set up Twin',
     startFlow: 'Start a flow from a session',
     rule: 'Write a failing test first',
     steps: [
-      {"title": "Pair at home", "body": "Run anycon init on your dev machine. Pair the browsers on your laptop and phone."},
-      {"title": "Start from your laptop", "body": "Open a project in your browser and ask an agent to fix a failing test on your home machine."},
-      {"title": "Pick up on your phone", "body": "Check and approve the test command. Back on your laptop, open the same session to review the diff."},
+      { title: 'Pair your machines', body: 'Run anycon init on each machine. Pair each one with the same browser to see all your projects in one sidebar.' },
+      { title: 'Run tasks in parallel', body: 'Pick a project and an agent for each task. Each agent uses the files and tools on its machine and keeps working when you close the tab.' },
+      { title: 'Check one inbox', body: 'See which agents are running and which need you. Answer a question, approve a command or open a diff for review.' },
     ],
     items: [
-      {"label": "Remote development", "title": "Take your work with you. Leave the setup at home.", "body": "Your browser and dev machine both connect out to the hub. Review agent sessions, diffs, and web previews without opening ports on your router. Keep a fallback like remote desktop for native apps and system dialogs."},
-      {"label": "Twin", "title": "Every weekday at nine, someone has already handed out your work.", "body": "By the time you open your laptop, a fix for last night’s failing test could be waiting for review. Choose a model for Twin and give it a recurring to-do to check the test run."},
-      {"label": "Flows", "title": "One plans, one builds, one picks it apart.", "body": "Start a flow from a to-do or ask an agent in your session to start it. Approve the plan, then let the builder and reviewer work through each item for up to three rounds."},
-      {"label": "Roles", "title": "The model that wrote it shouldn't be the one that reviews it.", "body": "Let Claude Code write the patch and Codex check edge cases. Pick a model and thinking level for each role, then review the rules the agents will receive."},
-      {"label": "Approvals", "title": "It can do everything for you except click Allow.", "body": "Twin starts local Claude Code with the guard against pushes and pull requests enabled. You answer permission requests and review changes on the branch."},
-      {"label": "Rules", "title": "It wrote down why you said no.", "body": "“Write a failing test first.” Save that as a rule when you reply and it goes into future sessions dispatched from your list."},
-      {"label": "Your subscription", "title": "Your subscription sleeps eight hours a night.", "body": "Check how much of your Claude Code subscription you’ve used on the node home page. Give Twin the dependency updates and set a daily dispatch limit."},
-      {"label": "Your machine", "title": "Agents belong where the code lives.", "body": "Reproduce a bug against your local database. The agent works in your project directory with your tools already installed."},
-      {"label": "Your inbox", "title": "A day's decisions, cleared in one elevator ride.", "body": "Open Inbox in your phone browser. Answer the request holding up a session, then check the diff waiting for review."},
-      {"label": "One crew", "title": "The Mac mini at home writes it. The Linux box at work tests it.", "body": "Send a flow’s check step to another machine. It runs its own test command on the code from that step."},
+      { label: 'Remote access', title: 'Use your existing setup from anywhere.', body: 'Each machine connects out to the hub. Open your browser to work with agents on macOS, Windows and Linux, inspect diffs and preview running web apps. No port forwarding required.' },
+      { label: 'Multi-agent flows', title: 'Give two agents one task.', body: 'Start a flow from a to-do or a session. Approve the plan, then let one agent build each change and another review it. If the reviewer finds a problem, the builder gets the feedback for the next round.' },
+      { label: 'Roles', title: 'Claude Code builds. Codex reviews.', body: 'Choose an agent and model for each role. For a CSV export, Claude Code can write the feature and Codex can check what happens when a customer name contains a comma.' },
+      { label: 'Twin', title: 'Schedule the work you repeat.', body: 'Give Twin a recurring to-do to check the nightly test run. Each morning it can start a Claude Code session, ask you a question or wait. Its run history shows you why.' },
+      { label: 'Approvals', title: 'You decide what to approve.', body: 'Twin can start a session. When the agent asks for permission, only you can approve or deny the request.' },
+      { label: 'Rules', title: 'Turn feedback into a rule.', body: '“Write a failing test first.” Save that as a rule when you reply and it goes into future sessions dispatched from your list.' },
+      { label: 'Usage', title: 'Set a daily limit for Twin.', body: 'Check your Claude Code subscription usage on the node home page. Choose how many sessions Twin can start each day.' },
+      { label: 'Local tools', title: 'Reproduce bugs where they happen.', body: 'Ask an agent to investigate a database error in the project directory, using the database and tools already on that machine.' },
+      { label: 'Mobile review', title: 'See which agent needs you.', body: 'Open Inbox on your phone. Check the machine, project and exact command before you approve it. The next request opens automatically.' },
+      { label: 'Remote checks', title: 'Build on a Mac. Test on Linux.', body: 'Link a Linux machine to your Mac and add a remote check to a flow. Linux runs its own test command on the changes and sends the result back.' },
     ],
     viz: {
       container: '1 container',
@@ -482,7 +491,7 @@ export const en = {
   tryPublic: {
     tutorial: 'Read the complete guide',
     heading: 'Try it on the public hub',
-    lead: 'No server to set up: the public hub at hub.anycon.ai is open for sign-ups. You only install the daemon on the machine that runs your agents.',
+    lead: 'The free plan lets you connect two machines. Install Anycon on each machine that runs your agents, then pair them with your browser.',
     steps: [
       {
         title: 'Sign in',
@@ -498,7 +507,7 @@ anycon init`,
       },
       {
         title: 'Enter the code',
-        body: 'Enter the 16-character code in a browser on your laptop or phone, or open the pairing link. Choose a project and check the permission mode before sending your first message. Run anycon pair for a fresh code for each additional device.',
+        body: 'Enter the 16-character code in your browser. Choose a project and check the permission mode before sending your first message. To add a second machine, repeat step 2 there, then choose “Pair another node” in the sidebar menu and enter its code.',
         code: null,
       },
     ],
@@ -848,22 +857,20 @@ anycon agents    # lists the agents the daemon found`,
       items: [
         {
           title: 'One sentence',
-          paragraphs: [
-            'Anycon lets you run Claude Code or Codex on your home computer and work from a browser on your laptop or phone, without a VPN.',
-          ],
+          paragraphs: [description],
         },
         {
           title: 'One paragraph',
           paragraphs: [
-            'Leave your dev machine at home. From a browser on any laptop, ask Claude Code or Codex to make a change, inspect the diff and preview your app. Give Twin the weekly checks and start a flow when you want one agent to build and another to review. Open Inbox to approve commands, answer questions and inspect the changes.',
+            `${description} Ask Claude Code to fix a rounding bug on your Mac while Codex adds CSV export on a Windows PC. Open one inbox on your phone or laptop to approve commands and review the results. Anycon is open source and self-hostable.`,
           ],
         },
         {
           title: 'Three paragraphs',
           paragraphs: [
-            'Your laptop and phone both connect to the same project on your home computer. All three devices connect out to the hub, so you can work without a VPN or public IP. A weekly dependency check starts with a single to-do. Twin looks at the list, starts a session in a project you’ve chosen or asks you for the missing detail.',
+            `${description} Each agent works with the projects and tools on its own machine. One inbox brings together permission requests, questions and completed to-dos from the machines you select.`,
             'For a larger change, start a flow from a to-do. One agent breaks down the work. Once you approve the plan, a builder and a reviewer take turns on each item, with feedback going into the next round.',
-            'Anycon runs Claude Code, Codex and other agents on the machine where you’re already signed in. Twin cannot approve permission requests. It dispatches to local Claude Code with the guard against pushes and pull requests enabled. You can approve commands and review the result from a phone browser. Anycon is Apache-2.0 licensed and the hub can be self-hosted.',
+            'For recurring work, schedule a to-do and let Twin dispatch it to Claude Code. You still decide which permission requests to approve. Anycon is open source under Apache-2.0. You can use the public hub or host your own.',
           ],
         },
       ],
@@ -873,7 +880,7 @@ anycon agents    # lists the agents the daemon found`,
       items: [
         {
           term: 'What it is',
-          desc: ['Anycon lets you run Claude Code or Codex on your home computer and work from a browser on your laptop or phone, without a VPN.'],
+          desc: [description],
         },
         { term: 'Release', desc: [`v${release}`] },
         {
@@ -968,6 +975,7 @@ anycon agents    # lists the agents the daemon found`,
       shareHeading: 'Homepage link previews',
       imagesHeading: 'Screenshots and diagrams',
       images: [
+        { file: 'multi-machine.webp', caption: 'Homepage demo of two coding agents sharing one inbox.', alt: 'Claude Code on a Mac mini needs permission to run tests. A CSV export from Codex on a Windows PC is ready to review.' },
         { file: 'hero.webp', caption: 'Animation: a request arrives, is allowed from a phone, and the agent fixes a failing test.', alt: 'Animation of a phone in front of the Anycon Web UI on a desktop: the inbox is empty, a permission request arrives, the session opens, the user approves the commands and edit, and the agent fixes the failing test' },
         { file: 'mobile.webp', caption: 'Twin triages two to-dos. You answer a question and review the diff on your phone.', alt: 'Three screens showing a Twin run, a question in Inbox and the code changes' },
         { file: 'flow.webp', caption: 'Plan, build, review for a CSV export.', alt: 'You approve the plan, Claude Code builds the export, Codex requests a fix and you review the result' },
