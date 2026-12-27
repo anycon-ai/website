@@ -721,12 +721,12 @@
 @container demo (width >= 640px) {
   .demo .inbox-split { display: grid; grid-template-columns: 45% 1fr; }
 }
-@media (max-width: 520px) {
-  .demo-tab { padding-inline: .5rem; font-size: .8125rem; }
-  .demo-progress { inset-inline: .5rem; }
+@media (max-width: 639px) {
+  .demo-tab { padding-inline: clamp(.25rem, 4vw - .6rem, .875rem); font-size: .8125rem; }
+  .demo-progress { inset-inline: .375rem; }
 }
-@media (max-width: 359px) {
-  .demo-tab { padding-inline: .25rem; font-size: .75rem; }
+@media (max-width: 374px) {
+  .demo-tab { padding-inline: .15rem; font-size: .75rem; }
   .demo-progress { inset-inline: .25rem; }
 }
 .demo .work-box.selected {

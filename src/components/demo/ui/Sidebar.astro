@@ -15,8 +15,9 @@ interface Props {
   // 待处理旁边的数量
   inbox?: Attrs
   count?: number
+  showInbox?: boolean
 }
-const { lang, rows = {}, inbox, count = 6 } = Astro.props
+const { lang, rows = {}, inbox, count = 6, showInbox = false } = Astro.props
 const d = dicts[lang].demo
 
 const projects: { name: string; key: Key }[] = [
@@ -27,6 +28,10 @@ const projects: { name: string; key: Key }[] = [
   { name: 'docs-site', key: 'docs' },
 ]
 const titles: Record<Key, string> = { ...d.sidebar, api: d.sessions.prompt }
+if (showInbox) {
+  titles.billing = d.inbox.test
+  titles.pipeline = d.inbox.csv
+}
 // 平时的样子：有两个会话有你没看过的输出（红点）；api-gateway 下的会话只在给了状态的场景里出现
 const time = (key: Key) => key === 'storefront' || (key === 'billing' && !rows.billing)
   ? d.sidebar.times[key]
@@ -49,15 +54,15 @@ const rowOf = (key: Key): RowState | null => {
   <div class="flex gap-2 px-3 pb-2">
     <span class="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-md border border-border-strong px-2.5">
       <Icon name="server" class="size-4 text-fg-muted" />
-      <span class="truncate">mac-mini</span>
-      <Dot tone="success" />
+      <span class="truncate">{showInbox ? d.inbox.allNodes : 'mac-mini'}</span>
+      {!showInbox && <Dot tone="success" />}
       <Icon name="chevron-down" class="ml-auto size-4 text-fg-subtle" />
     </span>
     <span class="grid w-8 place-items-center rounded-md border border-border-strong"><Icon name="folder-plus" /></span>
     <span class="grid w-8 place-items-center rounded-md border border-border-strong"><Icon name="search" /></span>
   </div>
   <div class="space-y-0.5 px-2 pb-2">
-    <div class="sb-row">
+    <div class:list={['sb-row', showInbox && 'bg-accent-subtle text-fg-strong']}>
       <Icon name="inbox" class="size-4 text-fg-muted" />
       <span class="flex-1">{d.ui.inbox}</span>
       {inbox && <span class="pill bg-warning-subtle text-warning" {...inbox}>1</span>}
@@ -73,12 +78,14 @@ const rowOf = (key: Key): RowState | null => {
     {
       projects.map((p) => {
         const row = rowOf(p.key)
+        const codex = p.key === 'pipeline' || p.key === 'docs'
         return (
           <div class="mb-px">
             <div class="sb-row text-fg">
               <Icon name="chevron-down" class="size-3.5 text-fg-subtle" />
               <Icon name="folder-git2" class="size-4 text-fg-muted" />
               <span class="flex-1 truncate">{p.name}</span>
+              {showInbox && <span class="text-xs text-fg-subtle">{codex ? 'windows-pc' : 'mac-mini'}</span>}
               <Icon name="plus" class="size-4 text-fg-subtle" />
             </div>
             {row && (
@@ -90,7 +97,7 @@ const rowOf = (key: Key): RowState | null => {
                     </span>
                   ))}
                 </span>
-                <AgentGlyph agent={p.key === 'pipeline' || p.key === 'docs' ? 'codex' : 'claude-code'} />
+                <AgentGlyph agent={codex ? 'codex' : 'claude-code'} />
                 <span class:list={['min-w-0 flex-1 truncate', unread.includes(p.key) && 'font-semibold']}>{titles[p.key]}</span>
                 {unread.includes(p.key)
                   ? <Dot tone="danger" />
