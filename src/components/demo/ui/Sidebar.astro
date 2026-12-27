@@ -4,6 +4,7 @@ import { dicts, type Lang } from '../../../i18n'
 import type { Attrs } from '../timeline'
 import type { RowState } from './types'
 import Icon from './Icon.astro'
+import AgentGlyph from './AgentGlyph.astro'
 import Dot from './Dot.astro'
 
 type Key = 'billing' | 'pipeline' | 'api' | 'storefront' | 'docs'
@@ -89,9 +90,7 @@ const rowOf = (key: Key): RowState | null => {
                     </span>
                   ))}
                 </span>
-                <span class="grid size-[18px] shrink-0 place-items-center rounded bg-bg-muted text-[10px] font-semibold tracking-tight text-fg-muted">
-                  {p.key === 'pipeline' || p.key === 'docs' ? 'Cx' : 'CC'}
-                </span>
+                <AgentGlyph agent={p.key === 'pipeline' || p.key === 'docs' ? 'codex' : 'claude-code'} />
                 <span class:list={['min-w-0 flex-1 truncate', unread.includes(p.key) && 'font-semibold']}>{titles[p.key]}</span>
                 {unread.includes(p.key)
                   ? <Dot tone="danger" />

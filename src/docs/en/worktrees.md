@@ -54,7 +54,7 @@ Switch the session header from **Chat** to **Changes**. On a narrow phone screen
 - A status line: branch and base, commits ahead and behind, uncommitted files, conflicts, the upstream and any unpushed commits, and the pull request with its checks, such as "PR #12 · Open". Pull request status needs `gh` on the machine.
 - **Compare**: **Against base** lists every file the branch changed since it left the base, committed or not. **Uncommitted** lists only what isn't committed yet. Each file shows its status and `+N −M`. Click a file to see its diff.
 
-The view is read-only and refreshes after every turn. **Refresh** reads it again.
+Files you can still open have a **Download** button. For HTML files, use **Open as web page** if the node supports [folder previews](/docs/preview/#open-html-reports-and-other-files-the-agent-wrote). The view refreshes after every turn. **Refresh** reads it again.
 
 A session working in the project folder itself has a **Changes** view too, but it only shows uncommitted changes.
 
@@ -66,14 +66,14 @@ If the merge hits conflicts, it stops halfway and lists the files. Choose **Let 
 
 ## Commit, push and open a pull request
 
-Anycon creates the worktree and branch, merges the base when you choose **Sync base**, and removes the worktree when you clean up. It never commits, pushes or opens a pull request on its own. The agent does that, through its usual permission requests.
+Anycon creates the worktree and branch, merges the base when you choose **Sync base**, and removes the worktree when you clean up. In an ordinary session, ask the agent to commit, push or open a pull request through its usual permissions. A [flow run](/docs/flows/) can also commit checkpoints on its own run branch.
 
 - **Ask agent to commit** sends the agent a message asking it to commit the current changes with a message that sums them up.
 - **Create PR** sends a message asking it to push the branch and open a pull request against the base with `gh pr create`.
 
-Both are ordinary messages. If the agent is busy, they wait for the end of the turn like any other.
+Both send ordinary messages. If the agent is busy, they follow the session’s [follow-up behavior](/docs/sessions/#send-follow-ups-while-it-works).
 
-To make sure a session doesn't push, turn on "No push, no pull requests" under **More**. That option exists for Claude Code: it adds permission rules that deny `git push`, `gh pr create` and `gh pr merge`. It stops an agent from pushing in the normal course of its work. It is not a boundary, because a script that pushes still gets through. Codex and other agents don't have this option.
+To block routine pushes and pull request commands, turn on **No push, no pull requests** under **More** in a Claude Code or [mirrored agent](/docs/mirror/) session. Claude Code applies permission rules to native sessions. For a mirrored session, the project’s node applies the restriction to commands it runs for the agent. This setting blocks specific command patterns and cannot guarantee that the agent will never push.
 
 With Codex's Workspace mode, `git commit` inside a worktree asks for approval. That is expected: the repository's `.git` folder lies outside the worktree.
 

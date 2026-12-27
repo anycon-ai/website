@@ -63,6 +63,7 @@ const image = `/blog/${slug}/og-${lang}.jpg`
   .prose :global(pre) { padding: 1em; white-space: pre-wrap; overflow-x: auto; }
   .prose :global(pre code) { padding: 0; white-space: inherit; }
   .prose :global(img) { margin-top: 2em; width: 100%; border-radius: .75em; }
+  .guide :global(img[src$="/picker-phone.webp"]) { max-width: 24rem; margin-inline: auto; }
   .prose :global(img + em), .prose :global(figcaption) { display: block; text-align: center; color: var(--fg-muted); font-size: .875rem; font-style: normal; margin-top: .6rem; }
   .guide :global(:is(h2,h3)) { scroll-margin-top: 5rem; text-wrap: pretty; }
   .guide :global(h2) { border-top: 1px solid var(--border); padding-top: 1.2em; }

@@ -244,11 +244,14 @@ hub 对每台设备只允许一条连接，而每条经过 hub 的 CLI 命令都
 | `anycon import` | 从导出文件导入会话，已经存在的会话会跳过 |
 | `anycon audit` | 查看节点的审计日志 |
 
-### 清单、规则、Twin 与 MCP
+### 清单、流程、规则、Twin 与 MCP
 
 | 命令 | 作用 |
 | --- | --- |
 | `anycon todo` | 添加、列出、关闭清单项，或者把它交给 agent。见[待处理与清单](/zh/docs/inbox-todos/) |
+| `anycon flow` | 列出和管理流程，从清单项开始运行，并查看进度。见[运行流程](/zh/docs/flows/) |
 | `anycon rule` | 添加、确认和管理规则，告诉 agent 你希望怎么干活。见[规则](/zh/docs/rules/) |
 | `anycon twin` | 配置 Twin，回答它的问题。见 [Twin](/zh/docs/twin/) |
 | `anycon mcp` | 运行一个 MCP server，让别的 agent 操作会话。见[让别的 agent 操作会话](/zh/docs/mcp/) |
+
+符合条件的一轮正在进行时，也可以让会话里的 agent 代你执行 `anycon todo run` 或 `anycon flow run`。见[从会话里派发](/zh/docs/inbox-todos/#请会话里的-agent-派发清单项)。

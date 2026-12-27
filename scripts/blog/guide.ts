@@ -62,7 +62,7 @@ export function guideFigures(
       line(t['workspace.label'], segment(t['workspace.worktree'], t['workspace.local'])) +
         line(t['workspace.basedOn'], '<div class="box">cart-demo　⌄</div>') +
         line(t['workspace.branch'], `<div class="box muted">${t['workspace.branchAuto']}</div>`) +
-        line(t['options.agent'], 'Claude Code') +
+        line(t['options.agentAndModel'], 'Claude Code · Sonnet 5.5') +
         line(t['options.mode'], 'Always Ask'),
     ),
     // 命令和选项来自 agent，和演示一样不翻译。
@@ -83,7 +83,7 @@ export function guideFigures(
     13: pane(
       `<b>${t['dispatch.title']}</b>` +
         line(t['todos.project'], 'shop') +
-        line(t['options.agent'], 'Claude Code') +
+        line(t['options.agentAndModel'], 'Claude Code · Sonnet 5.5') +
         line(t['options.mode'], 'Always Ask') +
         `<small>${t['dispatch.workspace']}</small>
       <div><a>◉</a> ${t['dispatch.workspaceWorktree']}</div><div>○ ${t['dispatch.workspaceLocal']}</div>` +

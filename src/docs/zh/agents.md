@@ -37,6 +37,10 @@ Anycon 没法替你登录 agent：登录往往要在那台机器上开浏览器�
 | Antigravity CLI | `agy`，或者 `agy acp --login`。用 API key 的话设置 `GEMINI_API_KEY`。 |
 | ACP agent | 用 agent 自己的登录命令，`anycon agents` 里有提示。 |
 
+### 换账号后继续 Claude Code 会话
+
+如果你在节点上换了 Claude 账号，Claude Code 可能拒绝继续用旧账号开始的会话。要继续用旧账号，先在节点上重新登录，再重试。要改用新账号，在会话里点**用现在的账号继续**。新账号会收到整段对话，包括 Claude 读过的文件，因此 Anycon 每次都会请你确认。
+
 ## daemon 怎么找到 agent
 
 daemon 启动时，以及之后每隔一段时间，会逐个检查 agent：

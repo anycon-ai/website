@@ -72,5 +72,5 @@ anycon mirror scope --requester "work's mirror"
 ## 断开连接和限制
 
 - 在 B 的**镜像**里点**断开**，或运行 `anycon mirror unlink mac-mini`。会话历史留着，不能再继续。还要到 A 的**设备**里吊销镜像设备。吊销会打断正在跑的会话。B 的各条连接共用一个镜像设备身份，吊销一次，B 到所有 A 的连接都会断。
-- 只支持符合版本和配置要求的 Claude Code（2.1.332 起）、Codex（0.171）和 OpenCode（1.19）。**Codex 被镜像时能读到 A 上的图片**，前提是模型知道路径并主动去读。介意的话，不要把 Codex 放进这条连接的范围。
+- 可以开放 Claude Code 2.1.332 或更新版、Codex 和 OpenCode 2。Anycon 会在启动时核对 Codex 和 OpenCode 实际应用的设置，核对未通过就拒绝启动会话。未来的 Codex 版本可能加入这项检查未覆盖的工具。**Codex 被镜像时能读到 A 上的图片**，前提是模型知道路径并主动去读。介意的话，可以把 Codex 从这条连接的范围里移除。
 - [Twin](/zh/docs/twin/) 不能派发镜像 agent。每条命令用新进程，不支持后台命令。即使两台机器在同一个局域网，也要能连到 hub。节点之间端到端加密，hub 只看到元数据，包括配对关系、消息大小和时间。详见[隐私模型](https://github.com/anycon-ai/anycon/blob/main/docs/privacy.zh-CN.md)。

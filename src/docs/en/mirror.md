@@ -72,5 +72,5 @@ The commits made after the run’s base (by agents or people) travel to C as a g
 ## Disconnect and limits
 
 - On B, choose **Mirror → Disconnect** or run `anycon mirror unlink mac-mini`. History remains but those sessions cannot continue. Revoke the device separately under **Devices** on A. Revocation interrupts running sessions and breaks B's links to all agent nodes because B shares a device identity across links.
-- Only supported builds of Claude Code (2.1.332+), Codex (0.171) and OpenCode (1.19) can be shared. **Mirrored Codex can read image files on A** if it knows the path. Leave it out of scope if that matters.
+- You can share Claude Code 2.1.332 or later, Codex, and OpenCode 2. Anycon checks the settings Codex and OpenCode apply at launch and refuses to start the session if those settings fail its checks. A future Codex version could add a tool that the check does not cover. **Mirrored Codex can read image files on A** if it knows the path. Leave it out of scope if that matters.
 - [Twin](/docs/twin/) cannot dispatch mirrored agents. Each shell command starts fresh. Background commands are unavailable. Even on a LAN the hub must be reachable. Traffic is end-to-end encrypted. The hub sees metadata including pairing, message sizes and timing. See the [privacy model](https://github.com/anycon-ai/anycon/blob/main/docs/privacy.md).

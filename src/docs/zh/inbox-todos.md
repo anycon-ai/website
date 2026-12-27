@@ -96,7 +96,15 @@ agent 做完一轮，你会收到通知，这一项出现在**待处理**的「�
 
 Anycon 拉起的会话里，agent 可以用 `anycon todo add` 记一项；通过 [`anycon mcp`](/zh/docs/mcp/) 连上来的 agent 可以用 `add_todo` 工具记。这些项标着 **agent 记的**，先放在**待处理**的「稍后」段。**收下**它就进了清单；**丢掉**就标成不做了，在**已关闭**里还找得到。
 
-agent 只能记，不能通过这些接口修改、关闭、派发或删除清单项；一个节点上等着收下的这类项最多 100 个。「agent 记的」这个标记是护栏，不是边界：存心隐藏来源的进程，或者 CLI 和这个节点配过对的机器上的任何 shell，都能记出看起来像是你记的项。见[隐私与安全](/zh/docs/privacy/#agent-和-anycon-的护栏)。
+一个节点上等着收下的这类项最多 100 个。收下、修改、关闭和删除都由你来做。隐藏来源的进程，或者 CLI 和这个节点配过对的机器上的任何 shell，都能记出看起来像是你记的项。见[隐私与安全](/zh/docs/privacy/#agent-和-anycon-的护栏)。
+
+## 请会话里的 agent 派发清单项
+
+从 Anycon 0.6.6 开始，你可以在 Anycon 会话里请 agent 用 `anycon todo run <ID>` 把清单项交给一个 agent，或用 `anycon flow run <ID>` 启动流程。发消息时写明命令和目标清单项，Anycon 不会主动把这些命令告诉 agent。
+
+发出请求时，当前这一轮必须是人发消息开的，而且还在进行。流程或 Twin 启动的会话、清单派发会话的第一轮，以及用一个进程服务所有会话的 ACP agent 都不能发起这类请求。运行命令沿用当前会话的审批规则。新会话或流程要选保留审批的权限模式。
+
+节点会记下发起这一轮的人和来源会话。派发单项时，新会话会列在来源会话下面。如果清单项原本还在等你收下，派发后仍要由你收下。
 
 ## 周期项
 
@@ -125,7 +133,7 @@ anycon todo done 3f2a
 | `anycon todo done` / `drop` / `reopen` / `rm <id>` | 关闭、重新打开或删除一项 |
 | `anycon todo assign <id> me\|twin` | 选谁来做 |
 
-在 Anycon 拉起的 agent 会话里，`add`、`ls`、`history` 照常能用；关闭、重新打开、删除和交给 agent 都会被拒绝，因为这些要由你来做。其余命令见[使用 CLI](/zh/docs/cli/)。
+在 Anycon 拉起的 agent 会话里，`add`、`ls`、`history` 照常能用。满足[上述条件](#请会话里的-agent-派发清单项)时也能用 `run`。其余命令见[使用 CLI](/zh/docs/cli/)。
 
 ## 接下来
 

@@ -244,11 +244,14 @@ Run remote commands one after another instead: start with `anycon new --no-wait`
 | `anycon import` | Import sessions from an export; existing sessions are skipped |
 | `anycon audit` | Show the node's audit log |
 
-### To-dos, rules, Twin, and MCP
+### To-dos, flows, rules, Twin, and MCP
 
 | Command | What it does |
 | --- | --- |
 | `anycon todo` | Add, list, close, and hand out to-do items. See [Inbox and to-dos](/docs/inbox-todos/) |
+| `anycon flow` | List and manage flows, start a run from a to-do, and check its progress. See [Run a flow](/docs/flows/) |
 | `anycon rule` | Add, confirm, and manage rules for how agents work. See [Rules](/docs/rules/) |
 | `anycon twin` | Configure Twin and answer its questions. See [Twin](/docs/twin/) |
 | `anycon mcp` | Run an MCP server so other agents can drive sessions. See [Let other agents drive sessions](/docs/mcp/) |
+
+`anycon todo run` and `anycon flow run` can also run on your behalf during a supported, active turn. See [Dispatch from a session](/docs/inbox-todos/#ask-an-agent-to-dispatch-from-a-session).

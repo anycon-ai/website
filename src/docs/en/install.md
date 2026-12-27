@@ -33,7 +33,7 @@ This is the only installation that can [update itself](#update): the script leav
 To install a specific version or into another folder, set these on the `sh` side of the pipe:
 
 ```bash
-curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | ANYCON_VERSION=0.6.3 ANYCON_INSTALL_DIR=/opt/anycon/bin sh
+curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | ANYCON_VERSION=0.6.7 ANYCON_INSTALL_DIR=/opt/anycon/bin sh
 ```
 
 ### Homebrew (macOS, Linux)
@@ -50,7 +50,7 @@ Homebrew manages this installation, so you upgrade it with `brew upgrade anycon`
 irm https://github.com/anycon-ai/anycon/releases/latest/download/install.ps1 | iex
 ```
 
-It checks the checksum, installs to `%LOCALAPPDATA%\Programs\anycon\bin`, and adds that folder to your user `PATH`. No administrator rights are needed. Open a new terminal afterwards so the new `PATH` takes effect. To pin a version, run `$env:ANYCON_VERSION = '0.6.3'` first. On Windows the daemon can't update itself: to upgrade, run the same command again.
+It checks the checksum, installs to `%LOCALAPPDATA%\Programs\anycon\bin`, and adds that folder to your user `PATH`. No administrator rights are needed. Open a new terminal afterwards so the new `PATH` takes effect. To pin a version, run `$env:ANYCON_VERSION = '0.6.7'` first. On Windows the daemon can't update itself: to upgrade, run the same command again.
 
 ### From source
 

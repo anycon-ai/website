@@ -140,7 +140,7 @@ daemon 从它自己的进程环境里读这些变量，比如你在终端或容�
 
 daemon 启动几分钟后，以及之后大约每天一次，会问 `https://anycon.ai/releases.json` 有没有新版本。有的话，你会在 `anycon doctor`、**节点设置 → 关于**的**更新**一栏，以及 daemon 的日志里看到。检查只提示新版本，只有打开了 `update.auto`，daemon 才会自己安装。怎么升级、哪些安装能自己更新，见[安装 daemon](/zh/docs/install/#升级)。
 
-请求里只有一个 `User-Agent`，写着版本、系统和架构，比如 `anycon/0.6.3 (macos; aarch64)`；没有账号、设备或节点的标识，也没有会话内容。anycon.ai 的服务器和它前面的网络服务商看得到请求的 IP 地址和时间。项目把这些请求记在访问日志里最多 30 天，用来按国家、版本和平台统计活跃的 daemon 数量，之后只保留计数。
+请求里只有一个 `User-Agent`，写着版本、系统和架构，比如 `anycon/0.6.7 (macos; aarch64)`；没有账号、设备或节点的标识，也没有会话内容。anycon.ai 的服务器和它前面的网络服务商看得到请求的 IP 地址和时间。项目把这些请求记在访问日志里最多 30 天，用来按国家、版本和平台统计活跃的 daemon 数量，之后只保留计数。
 
 只有 daemon 定期发这个请求。你运行 `anycon update` 而 daemon 没在跑时，它也会发同样的请求。`anycon` 的其他命令、`anycon mcp` 和 SDK 都不联系 anycon.ai。检查失败也不影响别的功能。
 

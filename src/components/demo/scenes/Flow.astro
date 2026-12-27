@@ -45,9 +45,19 @@ const usage = (n: number) => w.flows_dispatches.replace('{{used}}',String(n)).re
       <div class="flex flex-1 items-center justify-center bg-black/40 px-4" {...until(start)}>
         <div class="w-full max-w-lg rounded-xl border border-border-strong bg-surface p-4 text-sm shadow-card">
           <h3 class="text-base font-semibold">{w.dispatch_title}</h3>
-
+          <p class="mb-2 text-fg-muted">{w.goal}</p>
           {w.flows_choose}
           <div class="my-1 flex justify-between rounded-md border border-border-strong p-2">{w.flows_builtin_name}<Icon name="chevron-down" /></div>
+          <div class="my-2 grid grid-cols-2 gap-2">
+            <div>
+              <p class="font-medium">{w.todos_project}</p>
+              <span class="mt-1 flex items-center justify-between rounded-md border border-border-strong px-2 py-1 text-xs">api-gateway<Icon name="chevron-down" class="size-3.5" /></span>
+            </div>
+            <div>
+              <p class="font-medium">{w.dispatch_rules_title}</p>
+              <p class="mt-1 text-xs text-fg-muted">{w.dispatch_rules_none}</p>
+            </div>
+          </div>
           <p class="text-xs text-fg-muted">{w.flows_worstCase_other.replace('{{count}}','74')}</p>
           {Object.values(w.flows_builtin_roles).map(role => (
             <fieldset class="mt-1 rounded-md border border-border px-2 pb-1 text-xs">

@@ -8,6 +8,7 @@ A rule is one or two sentences about how you want agents to work, such as "Write
 ## Where rules apply
 
 - **Sessions opened for a to-do.** Every session started with **Let an agent handle it**, `anycon todo run`, or by [Twin](/docs/twin/) gets the active rules in its system prompt. Twin also reads your active rules when it decides what to do.
+- **Agent steps in a flow.** The Web UI shows the active rules before you start a [flow](/docs/flows/). Each step’s session gets the rules active when that step starts, so edits during a run can reach later steps.
 - **Sessions you start yourself** get them only if you turn on **Rules in sessions you start yourself** in **Node settings → Limits**. It is off by default.
 - **Agents without a system prompt**, such as generic ACP agents, don't get rules. The dispatch dialog tells you before you hand a to-do over.
 

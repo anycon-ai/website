@@ -79,7 +79,7 @@ Claude Code keeps its conversations by folder path. After you rename a project, 
 
 ## Move a project to the trash and restore it
 
-Open the project, choose ⋯, then **Move to trash**. The folder moves to a `.trash` folder in its workspace folder. Nothing is deleted yet. Anycon refuses while a session in the project is running, or while a session in its own worktree is not archived. Stop or archive those first.
+Open the project, choose ⋯, then **Move to trash**. The folder moves to a `.trash` folder in its workspace folder. Nothing is deleted yet. Before moving a project, stop any running sessions, archive sessions with their own worktrees, and finish or cancel its unfinished flow runs. If the project cannot be moved, the dialog lists what is still using it.
 
 To get it back, open **Node settings → Workspace**. Under **Trash**, choose **Restore** next to the project. It returns under its old name, unless another project has taken that name in the meantime.
 

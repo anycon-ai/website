@@ -96,7 +96,15 @@ Once you hand a to-do over, Anycon also shows what its session is doing (**Agent
 
 An agent in a session that Anycon started can add a to-do with `anycon todo add`, and any agent connected through [`anycon mcp`](/docs/mcp/) can add one with its `add_todo` tool. These items are marked **Added by an agent** and wait in **Inbox** under **Later**. **Accept** puts the item on your list. **Dismiss** drops it, and you can still find it under **Closed**.
 
-Agents can only add items. They can't change, close, dispatch or delete them through these interfaces, and a node keeps at most 100 items that wait to be accepted. The "added by an agent" mark is a guardrail, not a boundary: a process that hides where it comes from, or any shell on a machine whose CLI is paired with the node, can add items that look like yours. See [Privacy and security](/docs/privacy/#agents-and-anycons-guardrails).
+A node keeps up to 100 items waiting to be accepted. You can accept, change, close and delete items. A process that hides its origin, or any shell on a machine whose CLI is paired with the node, can add items that look like yours. See [Privacy and security](/docs/privacy/#agents-and-anycons-guardrails).
+
+## Ask an agent to dispatch from a session
+
+From Anycon 0.6.6, you can ask an agent in an Anycon session to run `anycon todo run <id>` to hand a to-do to an agent, or `anycon flow run <id>` to start a flow. Include the command and the to-do in your message. Anycon does not tell the agent about these commands.
+
+The request must come during a turn started by a person. Flow and Twin sessions, the first turn of a session dispatched from a to-do, and ACP agents that use one process for all their sessions cannot make this request. The session's existing command approval rules apply. The new session or flow must use a mode that keeps approvals enabled.
+
+The node records the person who started the turn and the originating session. For a single to-do dispatch, the new session appears under the originating session in the sidebar. An item waiting to be accepted remains in that state even after dispatch.
 
 ## Repeating to-dos
 
@@ -125,7 +133,7 @@ A unique prefix of a to-do's id is enough. `anycon todo ls` shows the ids.
 | `anycon todo done` / `drop` / `reopen` / `rm <id>` | Close, reopen or delete a to-do |
 | `anycon todo assign <id> me\|twin` | Choose who handles it |
 
-Inside an agent session that Anycon started, `add`, `ls` and `history` work. Closing, reopening, deleting and handing over refuse there, because those are up to you. See [Use the CLI](/docs/cli/) for the rest.
+Inside an agent session that Anycon started, `add`, `ls` and `history` work. `run` is available under the [conditions above](#ask-an-agent-to-dispatch-from-a-session). See [Use the CLI](/docs/cli/) for other commands.
 
 ## Where to next
 

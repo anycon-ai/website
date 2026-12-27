@@ -126,15 +126,15 @@ On Windows, the service is a scheduled task that starts when you sign in, so som
 
 ### The Web UI shows the node as offline
 
-You see the node marked **Offline**, and *This node is offline. New messages stay on this device until it is back.* Messages you send wait on your device and go out when the node returns.
+If you see **No hub connection** or **Connecting**, check the network on the device running the browser. The browser cannot yet tell whether the node is online. The reconnect banner has a **Retry now** button.
+
+If the hub reports **Node offline**, you may also see *This node is offline. New messages stay on this device until it is back.* Messages you send wait on your device and go out when the node returns.
 
 1. Check that the machine is on, awake, and online.
 2. On the machine, run `anycon service status` to see whether the daemon is running.
 3. Run `anycon doctor` and look at the `hub` and `device_token` lines:
    - If `hub` fails, the machine can't reach the hub. Check the network and any firewall (the daemon only needs outgoing HTTPS), and the address in `anycon config get hub.url`.
    - If `device_token` fails with *the device may have been revoked*, the node was removed from your account, and the Web UI says *This node was removed from your account*. See [Set the node up again](#set-the-node-up-again).
-
-If the banner says *Disconnected from the hub. Reconnecting…*, it's your browser that lost the hub, not the node. Check the network on the device you're holding.
 
 ### Set the node up again
 
@@ -182,6 +182,10 @@ ACP agents such as OpenCode or Goose only appear once their command is installed
 The agent shows **Not signed in**, or a session ends with *The agent is not signed in, or its credentials were rejected. Check its status in the node settings.*
 
 Sign in on the machine, as the same user the daemon runs as: `claude` for Claude Code, `codex login` for Codex, `agy` for Antigravity CLI. Then run `anycon agents --refresh`.
+
+### Claude Code won't resume after an account change
+
+Sign back in to the original Claude account on the node and retry. Choose **Use this account** only if you want to share the entire conversation, including files Claude has read, with the account now signed in.
 
 ### The agent's version is too old
 

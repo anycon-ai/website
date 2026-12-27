@@ -12,7 +12,7 @@ A desktop workbench puts several coding agents in front of you. Anycon lets you 
 Here's the acceptance test for this guide. Add a product to a cart. Remove it. There's still a little red 1 in the corner of the screen. You'll fix that on a branch, load the actual development build on your phone, and try to break it again before asking for a pull request. Then you'll turn the regression check into a weekday task.
 
 ![A command request opens in Inbox on a phone, with a different project in the background](/blog/anycon-from-zero/hero-en.webp)
-*Example session in v0.6.3 · Approve the test command on your phone and check the result.*
+*Example session in v0.6.7 · Approve the test command on your phone and check the result.*
 
 **Contents**
 
@@ -38,7 +38,7 @@ For a first pass, stop after chapter 4. If you already have a paired machine, ju
 ![Diagram showing the client, hub, daemon and who delivers the web code](/blog/anycon-from-zero/fig-1-en.webp)
 *The hub relays traffic between the client and the node.*
 
-This guide covers [Anycon v0.6.3](https://github.com/anycon-ai/anycon/releases/tag/v0.6.3), released on December 19, 2026. The [repository](https://github.com/anycon-ai/anycon) is licensed under Apache-2.0. The host can be an Intel or Apple silicon Mac, a Linux box running x86_64 or arm64 with glibc 2.35 or later, or an x64 Windows machine running Windows 10 version 1809 or later.
+This guide covers [Anycon v0.6.7](https://github.com/anycon-ai/anycon/releases/tag/v0.6.7). The [repository](https://github.com/anycon-ai/anycon) is licensed under Apache-2.0. The host can be an Intel or Apple silicon Mac, a Linux box running x86_64 or arm64 with glibc 2.35 or later, or an x64 Windows machine running Windows 10 version 1809 or later.
 
 Think of a switchboard with two incoming calls. A background process on your workstation calls out to the hub. Your phone calls the same hub. The switchboard puts them in touch. The process is the daemon. A machine running one is a node. You don't need an inbound port on the workstation or a VPN client on the phone. You do need the workstation awake, connected and backed up.
 
@@ -142,7 +142,10 @@ Open `shop` and tap **New session**. Check the project above the message box. Op
 ![UI illustration of New worktree, Based on, Branch and Permission mode in the session composer](/blog/anycon-from-zero/fig-8-en.webp)
 *UI illustration · Start from the branch that contains the bug.*
 
-Tap the sliders below the message box to open **Session options**. Choose Claude Code and set **Permission mode** to **Always Ask**. On desktop, use the toolbar below the message box.
+Tap the sliders below the message box to open **Session options**. In **Agent and model**, choose Claude Code on the left and a model on the right. Back in **Session options**, adjust the **Thinking** slider if it appears. Set **Permission mode** to **Always Ask**. On desktop, use the toolbar below the message box.
+
+![Claude Code model list and example usage on a phone, with the Thinking slider and Always Ask permission mode below](/press/en/picker-phone.webp)
+*On a phone, the list closes when you pick a model. The bar under each logo shows how much you’ve used of the limit closest to running out. API key accounts don’t show these bars.*
 
 New sessions and manual to-do dispatches preselect the last-used or default mode. If the node permits it, this can be a dangerous mode such as Claude Code’s **Bypass Permissions**. You’ll see a warning, with no further prompt when you send. Switching to a dangerous mode manually still requires confirmation.
 
@@ -155,6 +158,8 @@ Give the agent a stopping point. Here's a prompt you can adapt before tapping **
 Watch for a failure that actually demonstrates the problem. A missing dependency is a setup failure. A test expecting no badge and finding a 1 after the last removal is evidence for the fix. If the runner can't even start, ask the agent to resolve the setup problem and show the failing assertion before changing the implementation.
 
 After a turn finishes, four or more consecutive thinking and tool steps collapse into a summary. Expand it, then open the test command to read the output. To keep every step visible, select **Account settings → Appearance → Tool steps → Show all**. Tap a screenshot in the conversation to open it and tap again to see it at actual size.
+
+With Claude Code 2.1.332 or later you can send a correction while the tests are running. If the dev server is running as a background command, choose **Output** to check its port. **Stop** on that task ends just the server.
 
 ### Step 3. Decide what to allow
 
@@ -271,7 +276,7 @@ Suppose the next change has to work for keyboard and screen reader users too. Yo
 Configure a Git author name and email on the node first. The daemon commits checkpoints in a dedicated worktree. The built-in template reviews with a model. Add an explicit check step to a custom flow if a command must run.
 
 1. Choose **Let an agent handle it** and select a project that can create worktrees. For a repeating item, open a copy. The template itself can't start a flow.
-2. Under **Which flow to use**, replace **Single session** with **Plan, build, review**. Choose an agent and model for **Planner**, **Builder** and **Reviewer**. Try a different agent for review if you have one. Check each role's push guard. If a role lacks it, you must accept that explicitly or change the agent.
+2. Under **Which flow to use**, replace **Single session** with **Plan, build, review**. Choose an agent and model for **Planner**, **Builder** and **Reviewer**. Try a different agent for review if you have one. Review **Rules given to the agent** and check each role's push guard. If a role lacks it, you must accept that explicitly or change the agent.
 3. Check **Dispatch limit** and set a **Deadline** if you need one. The template's estimate of 74 dispatches includes one plan, up to twelve items with three rounds each of building and reviewing, and one final review. Set a lower limit for a small exercise. Once it's exhausted, no new steps start.
 4. Choose **Start flow**. Open **Flow runs** on the item to see the current step and how many sessions have been dispatched.
 
@@ -402,7 +407,7 @@ Pick a domain reachable from the node and your devices. Prepare DNS, a certifica
 
 ```sh
 docker run -d --name anycon-hub -p 127.0.0.1:8900:8900 -v anycon-data:/data \
-  -e ANYCON_PUBLIC_URL=https://hub.your-domain.com ghcr.io/anycon-ai/hub:0.6.3
+  -e ANYCON_PUBLIC_URL=https://hub.your-domain.com ghcr.io/anycon-ai/hub:0.6.7
 docker logs anycon-hub
 ```
 
@@ -455,6 +460,7 @@ Skip reinitialization while you're still diagnosing. Keep the next two tables ha
 | Open node settings | Node menu → Manage nodes → Settings |
 | Link a checkout | New project → Existing folder → Link folder |
 | Start a separate branch | New session → Work in → New worktree |
+| Pick a model and check usage | New session → Agent and model |
 | Answer a request or inspect a result | Inbox → Now or To review |
 | Review the whole branch | Changes → Against base |
 | See the running build | Preview → Port |
