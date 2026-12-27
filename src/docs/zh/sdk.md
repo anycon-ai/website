@@ -130,7 +130,8 @@ await node.close()
 
 | `type` | 告诉你什么 |
 | --- | --- |
-| `user_message` | 开启这一轮的那条消息 |
+| `user_message` | 用户发出的消息 |
+| `agent_input` | Anycon 给 agent 加的文字，比如附件路径或合并发送的排队消息。文字被截断时，`truncated` 为真 |
 | `text_delta` | agent 回复的一段，在 `text` 里 |
 | `thinking_delta` | agent 思考过程的一段（agent 愿意给的话） |
 | `tool_call` | agent 调用工具：`name`、`title`，以及 `category`，比如 `shell`、`file_edit` |
@@ -171,6 +172,7 @@ hub 对每台设备只保留一条连接。两个同时运行的脚本共用一�
 
 - **项目**：用 `node.projects` 列出、创建、克隆、关联项目。
 - **Worktree**：`session.diff()`、`session.gitStatus()`、`session.syncBase()` 和 `node.worktrees`。
+- **后台任务**可以用 `session.stopTask(taskId)` 停止，或用 `session.taskOutput(taskId)` 查看输出。参数是 `task` 事件里的 `id`，需要 agent 报告 `capabilities.task_control`。
 - **附件**：用 `node.uploadFile()` 或 `node.uploadImage()` 上传，再把结果传给 `send(text, { attachments })`。图片原样上传，包括 GPS 位置等 EXIF 元数据。
 - **清单、规则和 Twin**：`node.todos`、`node.rules` 和 `node.twin`。见[待处理与清单](/zh/docs/inbox-todos/)、[规则](/zh/docs/rules/)和 [Twin](/zh/docs/twin/)。
 - **CI 里不落盘**：身份可以从环境变量读，而不是从 SDK 的文件夹。SDK 不会轮换不由它保存的身份的 token，所以先读 README 里讲存储和 token 轮换的部分。

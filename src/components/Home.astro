@@ -21,6 +21,7 @@ const phrases = (title: string) => lang === 'zh' ? title.split(/(?<=[，。])/u)
 // 把导语末尾的短语留在同一行。
 const lead = lang === 'zh' ? t.hero.lead.split(/(?<=，)(?=[^，]+$)/u) : [t.hero.lead]
 const overview = pagePath(lang, 'docs') + (lang === 'zh' ? '#出门前检查' : '#before-you-leave-home')
+const flowGuide = pagePath(lang, 'docs/flows') + (lang === 'zh' ? '#请会话里的-agent-启动流程' : '#ask-an-agent-to-start-a-flow')
 const highlights = ['remote', 'twin', 'flow', 'roles'] as const
 const slugs = [
   'remote-development-without-a-vpn',
@@ -82,6 +83,7 @@ const items = t.why.items.map((item,i) => ({...item, href: articles.get(slugs[i]
           <div class="mt-4 flex flex-wrap gap-5 text-sm text-accent-text">
             {item.href && <a href={item.href} class="hover:underline">{t.why.read} →</a>}
             {kind==='twin' && <a href={pagePath(lang,'docs/twin')} class="hover:underline">{t.why.setup} →</a>}
+            {kind==='flow' && <a href={flowGuide} class="hover:underline">{t.why.startFlow} →</a>}
             {kind==='roles' && <a href={pagePath(lang,'agents')} class="hover:underline">{t.agents.allAgents} →</a>}
           </div>
         </div>

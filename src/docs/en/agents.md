@@ -37,6 +37,10 @@ Anycon can't sign an agent in for you, because signing in often needs a browser 
 | Antigravity CLI | `agy`, or `agy acp --login`. For an API key, set `GEMINI_API_KEY`. |
 | ACP agents | the agent's own login command. `anycon agents` shows a hint. |
 
+### Continue a Claude Code session after changing accounts
+
+When you sign in to a different Claude account on the node, Claude Code may refuse to open a conversation started under the previous account. To keep using the original account, sign back in on the node and retry. To continue under the new account, choose **Use this account** in the session. The new account receives the conversation, including files Claude has read, so Anycon asks you to confirm each time.
+
 ## How the daemon finds agents
 
 When the daemon starts, and again from time to time, it checks each agent:

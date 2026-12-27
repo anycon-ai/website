@@ -67,10 +67,14 @@ Several Anycon features let agents do more on their own. Each has limits, and no
 
 - [`anycon mcp`](/docs/mcp/) lets another agent list, search, and drive your sessions. It has no tool to approve or deny a permission request.
 - Agents can add items to your [to-do list](/docs/inbox-todos/), but not change or delete them. Their items are marked as added by an agent.
+- During a turn you start, an agent can [hand a to-do to another agent or start a flow](/docs/inbox-todos/#ask-an-agent-to-dispatch-from-a-session). The node records who started the turn and which session made the request. It cannot verify what you asked for. Review the command under the current session’s approval rules. The new run cannot use a mode that skips approvals.
 - A [rule](/docs/rules/) an agent proposes does nothing until you confirm it.
 - [Twin](/docs/twin/) starts sessions only in projects you allow, always with the agent's "no push, no PR" option on.
 
-These are guardrails on Anycon's own interfaces. An agent that can run shell commands can work around most of them, for example by running `anycon` itself. Twin and rule extraction send to-do items and session excerpts to the judgement backend you configure, and only if you configure one.
+These are guardrails on Anycon's own interfaces. An agent that can run shell commands can work around most of them, for example by running `anycon` itself. If you configure a judgement backend, Twin and rule extraction can send it to-dos, rules and session excerpts. Flow drafts and judge steps can also send it your description, to-do text and selected step outputs.
+
+To check the exact text Anycon added to an agent’s input, expand the entry in the [session history](/docs/sessions/). Entries over 64 KiB are marked and cut short.
+
 See [what a flow can run](/docs/flows/) and [what mirroring and remote checks send to another node](/docs/mirror/).
 
 ## Previews and HTML reports

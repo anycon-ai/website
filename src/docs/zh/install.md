@@ -33,7 +33,7 @@ curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.
 要装指定版本或装到别的目录，把环境变量设在管道里 `sh` 的那一侧：
 
 ```bash
-curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | ANYCON_VERSION=0.6.3 ANYCON_INSTALL_DIR=/opt/anycon/bin sh
+curl -fsSL https://github.com/anycon-ai/anycon/releases/latest/download/install.sh | ANYCON_VERSION=0.6.7 ANYCON_INSTALL_DIR=/opt/anycon/bin sh
 ```
 
 ### Homebrew（macOS、Linux）
@@ -50,7 +50,7 @@ brew install anycon-ai/tap/anycon
 irm https://github.com/anycon-ai/anycon/releases/latest/download/install.ps1 | iex
 ```
 
-它会校验 SHA-256，装到 `%LOCALAPPDATA%\Programs\anycon\bin`，并把这个目录加进用户的 `PATH`，不需要管理员权限。装完新开一个终端，新的 `PATH` 才生效。要装指定版本，先运行 `$env:ANYCON_VERSION = '0.6.3'`。Windows 上 daemon 不能自己更新，升级时再运行一遍同样的命令。
+它会校验 SHA-256，装到 `%LOCALAPPDATA%\Programs\anycon\bin`，并把这个目录加进用户的 `PATH`，不需要管理员权限。装完新开一个终端，新的 `PATH` 才生效。要装指定版本，先运行 `$env:ANYCON_VERSION = '0.6.7'`。Windows 上 daemon 不能自己更新，升级时再运行一遍同样的命令。
 
 ### 从源码构建
 

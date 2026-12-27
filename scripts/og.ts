@@ -2,6 +2,7 @@
 import { chromium } from 'playwright'
 import { readFileSync } from 'node:fs'
 import { dicts, links } from '../src/i18n'
+import { agentLogos } from '../src/components/demo/agentLogos'
 import { icons, type IconName } from '../src/components/demo/icons'
 
 const icon = (name: IconName, size: number) =>
@@ -96,7 +97,7 @@ try {
       <div class="session">${icon('menu', 28)}<span><i></i>Mac mini</span>${icon('ellipsis', 28)}</div>
       <div class="chat">
         <div class="prompt">${copy.prompt}</div>
-        <div class="agent">${icon('square-terminal', 30)}Codex</div>
+        <div class="agent"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="${agentLogos.codex}" /></svg>Codex</div>
         <div class="reply">${copy.reply}</div>
         <div class="composer">${icon('plus', 26)}${dicts[lang].demo.ui.placeholder}${icon('arrow-up', 39)}</div>
       </div>

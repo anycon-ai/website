@@ -50,7 +50,7 @@ Where the system supports it, Android for example, long-press the icon for two s
 
 The table shows the defaults. The flow row appears once a paired node supports flows. Two node settings under **Node settings → Limits** shape the last two rows. **Notify when a turn finishes** is *Only when nobody is watching* by default: if the session is open on any of your devices, no notification is sent. **Remind about unread results after** sets how long an idle session waits before *A session went idle* (30 minutes by default).
 
-A notification shows the session's title and the node's name. Your device fills these in from what it has cached: the push message itself carries no session content. Tapping an approval notification opens **Inbox** with that request expanded. There is no Allow button on the notification on purpose, so you always see what you are approving. Device and security notifications open **Node settings → Access**.
+A notification shows the session's title and the node's name. Your device fills these in from what it has cached: the push message itself carries no session content. Tapping an approval notification opens **Inbox** with that request expanded. There is no Allow button on the notification on purpose, so you always see what you are approving. Device and security notifications open **Node settings → Access**. A flow notification opens the to-do that started the run. Open **Flow runs** there to answer a question or check why the run paused.
 
 While Anycon is open in front of you, you get a message inside the page instead of a system notification. A tab in the background stops counting as open after about 30 seconds.
 

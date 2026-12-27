@@ -1,3 +1,4 @@
+import { release } from '../../src/release'
 import { guideFigures } from './guide'
 import { chromium, type Page } from 'playwright'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -383,7 +384,7 @@ try {
         // 单独加载速查卡，避免切换语言时只改变 URL 的片段。
         await page.goto('about:blank')
         await page.setViewportSize({ width: 1500, height: 1900 })
-        await page.goto(new URL(`./reference.html#${lang}`, import.meta.url).href)
+        await page.goto(new URL(`./reference.html?v=${release}#${lang}`, import.meta.url).href)
         await page.evaluate(() => document.fonts.ready)
         const height = await page.locator('body').evaluate(el => Math.ceil(el.getBoundingClientRect().height))
         await page.setViewportSize({ width: 1500, height })

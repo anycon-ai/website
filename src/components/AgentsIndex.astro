@@ -14,6 +14,7 @@ const { lang } = Astro.props
 const t = dicts[lang]
 const l = t.agentList
 const home = pagePath(lang, 'home')
+const picker = `/press/${lang}/picker.webp`
 
 type NoteKey = keyof typeof l.notes
 interface Row {
@@ -56,8 +57,17 @@ const compareCols = ['Claude Code', 'Codex', 'Antigravity CLI', l.otherAcp]
     <a href={`${home}#public-hub`} class="rounded-md bg-accent px-5 py-2.5 font-medium text-accent-fg hover:bg-accent-hover">{t.hero.primary}</a>
     <a href={`${home}#quickstart`} class="rounded-md border border-border-strong px-5 py-2.5 font-medium hover:bg-bg-subtle">{t.hero.secondary}</a>
   </div>
-  <figure class="stage-screen mt-12 p-2 md:p-3">
-    <img src={`/shots/${lang}/inbox.webp`} alt={l.shotAlt} width="2400" height="1549" fetchpriority="high" class="relative block h-auto w-full rounded-lg" />
+  <figure class="mt-12">
+    <a href={picker} class="mx-auto block max-w-sm rounded-xl sm:max-w-none" aria-label={l.pickerComparison}>
+      <picture>
+        <source media="(width < 40rem)" srcset={`/press/${lang}/picker-phone.webp`} width="1170" height="2172" />
+        <img src={picker} alt={l.shotAlt} width="2400" height="1515" fetchpriority="high" class="block h-auto w-full rounded-xl" />
+      </picture>
+    </a>
+    <figcaption class="mt-3 text-sm leading-relaxed text-fg-muted">
+      {l.pickerCaption}{' '}
+      <a href={picker} class="text-accent-text hover:underline sm:hidden">{l.pickerComparison} →</a>
+    </figcaption>
   </figure>
 </section>
 

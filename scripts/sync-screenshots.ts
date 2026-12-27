@@ -1,5 +1,5 @@
 // 从产品仓库一次更新媒体资料、agent 落地页和入门教程。只复制产品截图，不覆盖博客自己的示意图。
-import { copyFileSync, readFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -18,9 +18,15 @@ for (const lang of ['en', 'zh']) {
     if (!check) copyFileSync(from, to)
     else if (!readFileSync(from).equals(readFileSync(to))) mismatches.push(dest)
   }
-  for (const name of ['hero', 'mobile', 'flow', ...Object.keys(figures)]) {
+  for (const name of ['hero', 'mobile', 'flow', 'machines', ...Object.keys(figures)]) {
     sync(name, `press/${lang}/${name}.webp`)
     if (shots.has(name)) sync(name, `shots/${lang}/${name}.webp`)
+  }
+  // 官网单独截取了电脑和手机版的选择器。产品 README 还没收录时保留网站上的版本。
+  for (const name of ['picker', 'picker-phone']) {
+    if (existsSync(join(source, 'docs/assets/readme', lang, name + '.webp'))) {
+      sync(name, `press/${lang}/${name}.webp`)
+    }
   }
   const guide = 'blog/anycon-from-zero'
   sync('hero', `${guide}/hero-${lang}.webp`)

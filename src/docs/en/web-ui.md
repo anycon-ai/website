@@ -31,9 +31,11 @@ The sidebar, from top to bottom:
 - **Recent**: the sessions running right now.
 - **Your projects** and their sessions. The **+** on a project row starts a new session in it. Sessions started from a to-do fold into one row per project. **Temporary sessions** are listed below the projects. See [Projects](/docs/projects/) and [Sessions and approvals](/docs/sessions/).
 - **Twin**, at the bottom, when one of your nodes supports it. It leads to the [Twin](/docs/twin/), [Rules](/docs/rules/), and [Flows](/docs/flows/) pages.
-- **The account menu**: **Account settings**, **Notification settings**, **Scan to approve a new device**, **Help & feedback**, **Sign out**, and **Sign out and remove this device**.
+- **The account menu** sits next to **Twin** at the bottom on phones. It contains **Account settings**, **Notification settings**, **Scan to approve a new device**, **Help & feedback**, **Sign out**, and **Sign out and remove this device**.
 
 Open **Manage nodes** to see all your nodes, even those outside the filter. Select a node's name for its projects, temporary sessions, and recent sessions. Select **Settings** on the same row to open **Node settings**. On desktop, choose a section in the left column. On a phone, tap a section in the list and use the back button to return. See [Configuration](/docs/configuration/).
+
+On phones, **Inbox** and **To-dos** scroll along with your projects and sessions. Projects you collapse stay collapsed after you reopen the sidebar or reload the page.
 
 Two markers show up on session rows. A flag means you asked to be told when the session is done ([Notifications](/docs/notifications/#get-notified-when-one-session-is-done)). A bold title with a red dot means it has output you haven't read.
 
@@ -43,7 +45,7 @@ When something needs attention, a banner appears under the top bar. Only the mos
 
 | Banner | What it means | What to do |
 | --- | --- | --- |
-| *Disconnected from the hub. Reconnecting…* | This browser lost its connection to the hub. | Wait, or press **Retry now**. Check your network. |
+| *This browser is disconnected from the hub. Reconnecting… New messages stay on this device.* | This browser can’t send messages through the hub. The node may still be online. | Check your network. Wait for the browser to reconnect or press **Retry now**. |
 | *This browser is connected in another tab.* | Only one tab per browser can hold the connection. | Press **Use this tab**, or close the other tab. |
 | *This browser was removed from your devices.* | It was revoked. | Press **Pair again**. See [Pair browsers and phones](/docs/devices/). |
 | *The hub does not support this version of the web app.* | The hub was upgraded. | Press **Reload**. |
@@ -58,7 +60,7 @@ When something needs attention, a banner appears under the top bar. Only the mos
 
 After your first visit, the Web UI opens even without a network. This browser keeps your device key, the nodes it is paired with, the session list, your drafts and unsent messages, the to-do list, and the history of the 20 sessions you opened most recently, up to 2,000 events each.
 
-When a node is offline, its pages show this cached data, greyed out. You can still write: messages are kept on this device as unsent and go out when the node is back. You can't start a new session until then. Files are never cached; the file browser reads them from the node each time.
+When a node is offline, its pages show this cached data, greyed out. If your browser loses its connection to the hub, the page can show **No hub connection** or **Connecting**. **Node offline** means the hub has reported that the node is offline. You can still write: messages are kept on this device as unsent and go out when the node is back. You can't start a new session until then. Files are never cached; the file browser reads them from the node each time.
 
 **Account settings → Storage** shows how much space this site uses. **Clear the cache** removes the cached history and attachments and keeps your keys, drafts, and unsent messages. **Ask the browser to keep it**, under **Keep data when space runs low**, asks the browser not to delete this site's data when the device runs out of space. If the browser does delete it, the device key goes with it and you have to pair this browser again.
 
@@ -112,11 +114,13 @@ These work on a desktop keyboard. `⌘` is `Ctrl` on Windows and Linux. Single-l
 
 In **Account settings**, look under **This browser** and choose **Appearance**.
 
-- **Theme**: **System**, **Light**, or **Dark**. **System** follows your device.
+- **Theme** lets you select **System**, **Light**, or **Dark**. **System** follows your device.
+- **Palette** offers **Classic**, **Paper** and **Iris**. Each works with all three theme settings.
 - **Language**: **Automatic** (your browser's language), English, or 中文.
 - **Text size**, **Compact mode**, and **Thinking blocks**, which sets how the agent's reasoning is shown.
 - **Tool steps** groups steps by default (**Collapsed**). Choose **Show all** to see individual steps in the [conversation](/docs/sessions/).
-- **Enter key**: whether Enter sends or starts a new line.
+- **Enter key** controls whether Enter sends or starts a new line.
+- **Single-key shortcuts** lets you turn off shortcuts such as C, J and K, or G then I. Shortcuts with ⌘ or Ctrl still work.
 - **Sound when a turn finishes** and, on Android, **Vibrate when a turn finishes**.
 - **Block page zoom**, on phones, which stops the page from zooming, for example when you tap a text box on an iPhone.
 

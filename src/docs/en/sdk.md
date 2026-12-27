@@ -130,7 +130,8 @@ Every event has `type`, `session_id`, and `seq`. The ones you will use most:
 
 | `type` | What it tells you |
 | --- | --- |
-| `user_message` | The message that started the turn |
+| `user_message` | A message from the user |
+| `agent_input` | Text Anycon added for the agent, such as attachment paths or merged queued messages. When the text is cut short, `truncated` is true |
 | `text_delta` | A piece of the agent's reply, in `text` |
 | `thinking_delta` | A piece of the agent's reasoning, when the agent shares it |
 | `tool_call` | The agent calls a tool: `name`, `title`, and `category`, such as `shell` or `file_edit` |
@@ -171,6 +172,7 @@ The [README](https://github.com/anycon-ai/anycon/tree/main/packages/sdk#readme) 
 
 - **Projects:** list, create, clone, and link projects with `node.projects`.
 - **Worktrees:** `session.diff()`, `session.gitStatus()`, `session.syncBase()`, and `node.worktrees`.
+- **Background tasks.** Use `session.stopTask(taskId)` or `session.taskOutput(taskId)` with the `id` from a `task` event. The agent must report `capabilities.task_control`.
 - **Attachments:** upload with `node.uploadFile()` or `node.uploadImage()`, then pass the result to `send(text, { attachments })`. Images are uploaded as they are, including their EXIF metadata such as GPS location.
 - **To-dos, rules, and Twin:** `node.todos`, `node.rules`, and `node.twin`. See [Inbox and to-dos](/docs/inbox-todos/), [Rules](/docs/rules/), and [Twin](/docs/twin/).
 - **CI without files:** the identity can come from environment variables instead of the SDK's folder. The SDK doesn't rotate the token of an identity it doesn't store, so read the README's sections on storage and token rotation first.

@@ -1,0 +1,10 @@
+---
+import { agentLogos } from '../agentLogos'
+interface Props {
+  agent: keyof typeof agentLogos
+}
+const { agent } = Astro.props
+---
+<svg viewBox="0 0 24 24" class="size-3.5 shrink-0" fill="currentColor" aria-hidden="true">
+  <path fill-rule="evenodd" d={agentLogos[agent]} />
+</svg>

@@ -21,9 +21,8 @@ You should land on the session page with your message at the top and the agent's
 
 | Option | What it sets |
 | --- | --- |
-| **Agent** | Choose among the available agents. A [mirrored agent](/docs/mirror/) shows the name of the node where it runs. |
-| **Model** | The agent's own model list. **Custom…** takes any model id, if the agent allows it. |
-| **Thinking** | Choose the level on the slider below the model list. On a phone, the slider is in **Session options**. It only appears if the model offers reasoning levels. |
+| **Agent and model** | Choose an agent on the left and its model on the right. **Custom…** accepts the model IDs that the agent supports. A [mirrored agent](/docs/mirror/) shows the name of the node where it runs. |
+| **Thinking** | If the model supports reasoning levels, adjust the slider below the model list on desktop. On a phone, choose the model first, then adjust the slider in **Session options**. |
 | **Permission mode** | What the agent may do without asking you, such as Claude Code's Always Ask or Accept File Edits, or Codex's Workspace. |
 | **More** | Options specific to the agent, for example Claude Code's "Fast mode" and "No push, no pull requests". |
 
@@ -39,6 +38,8 @@ The agent is fixed for the life of a session. Model, thinking level, permission 
 
 If you see **Slash commands**, choose a command to insert it at the start of the draft. Send the command on its own while the agent is idle. To change model, thinking level or permission mode, use the session controls.
 
+If Claude Code runs at its standard speed with **Fast mode** on, look for an explanation in the conversation. For example, the account may need usage credits or the model may lack support.
+
 ## Read the conversation
 
 - **Replies** stream in as Markdown. Code blocks have a copy button. Images from the internet are not loaded until you click them, so an agent can't send data out through an image address.
@@ -49,6 +50,8 @@ If you see **Slash commands**, choose a command to insert it at the start of the
 - **Links to files** in the agent's text open in the Web UI's file browser. HTML reports open as a web page, see [Dev server preview](/docs/preview/#open-html-reports-and-other-files-the-agent-wrote).
 
 By default, the latest three steps stay visible while the agent works, along with any earlier steps still running or marked as failed. After the turn, four or more consecutive thinking and tool steps fold into one summary. Expand it to see each step, or choose **Account settings → Appearance → Tool steps → Show all**. Use **Load earlier messages** at the top for older turns.
+
+Expand the lines that show text Anycon added for the agent. They can show attachment paths, queued messages that were combined, or the text sent when a permission request was declined without a reason. In a terminal, `anycon attach` prints this text to standard error.
 
 Each turn ends with a line such as "Took 3m 12s · 5 files changed", followed by the model, tokens and cost when the agent reports them.
 
@@ -71,11 +74,13 @@ When the agent wants to do something its permission mode doesn't allow on its ow
 
 On a phone, tap the round **+** at the lower right to open the message box. It folds away after you send, or when you tap outside with no draft or attachments.
 
-You can type while the agent is working. For most agents the send button becomes **Queue for next turn**, and your message is marked **Will be sent after this turn ends**. Agents that accept input mid-turn, such as Codex, get it right away: the button reads **Send into current turn**. If you then stop that turn, a message the agent may not have read is marked **May not have been delivered**, with **Send again**.
+You can type while the agent is working. For most agents the send button becomes **Queue for next turn**, and your message is marked **Will be sent after this turn ends**. The button reads **Send into current turn** when the agent supports mid-turn input, as Codex and Claude Code 2.1.332 or later do. Claude Code receives it at its next step. If it is already writing its final answer, it handles the message right after. If you then stop that turn, a message the agent may not have read is marked **May not have been delivered**, with **Send again**.
 
 ## Stop a turn
 
 Choose **Stop** in the message box. On a phone, tap the round **+** first if the box is folded. On desktop, you can also press Esc twice. The agent stops what it is doing and any permission request it was waiting on is denied. The session stays open, so send the next message whenever you like.
+
+In Claude Code 2.1.332 or later, choose **Stop** on a running background task in the conversation or in the list above the message box to stop just that task. **Output** on a background command shows its latest 8 KiB while it runs.
 
 ## Attach images and files
 
@@ -101,7 +106,11 @@ Choose the flag **Notify when done** in the session header. On a phone, open **M
 
 ## See usage and cost
 
-The session info panel shows the number of turns, the cost so far, and how full the context window is, for example `23% · 46k / 200k`. Agents signed in with a subscription may also report **Usage limits**, such as the 5-hour and weekly limits. Anycon shows only what the agent reports. It doesn't count tokens or bill anything itself.
+The session info panel shows the number of turns, the cost so far, and how full the context window is, for example `23% · 46k / 200k`. For eligible Claude Code and Codex subscriptions, **Usage limits** shows 5-hour and weekly limits and their reset times. You can also check them on the node home page, on the agent cards in node settings, and in the agent and model picker before you start a session. While a page is open, the node checks at most once every five minutes. Reading usage uses none of your allowance. API key accounts show no subscription limits.
+
+## Fork a conversation
+
+In a supported Claude Code or Codex session, choose **Fork session** in the session menu to continue a copy from the end, or choose **Fork from here** next to a completed turn. Wait for the original session to finish its current and queued messages first. When you fork from an earlier turn, the new conversation stops at that turn. If you keep the default base for a fork from a worktree, the new worktree starts at the original branch’s current commit. Uncommitted changes stay in the original worktree.
 
 ## Archive and delete
 

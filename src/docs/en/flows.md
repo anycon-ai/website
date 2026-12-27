@@ -4,7 +4,7 @@ nav: Flows
 description: Choose agents to plan, build and review a change, approve the plan, and inspect the result in Inbox.
 ---
 
-Use a flow when you know which steps a [to-do](/docs/inbox-todos/) should go through. [Twin](/docs/twin/) decides how to handle the items you give it. With a flow, you choose the steps and start each run yourself. There is no schedule.
+Use a flow when you know which steps a [to-do](/docs/inbox-todos/) should go through. [Twin](/docs/twin/) decides how to handle the items you give it. With a flow, you choose the steps and decide when to start each run. There is no schedule.
 
 ## Start a run
 
@@ -13,7 +13,7 @@ You need an online [node](/docs/how-it-works/), an available [agent](/docs/agent
 1. Open a to-do and choose **Let an agent handle it**. Choose the project. For a repeating to-do, open a copy, not the template.
 2. Under **Which flow to use**, change **Single session** to **Plan, build, review** under **Built-in templates**. Saved flows appear under **Your flows**.
 3. Choose an agent and model for **Planner**, **Builder** and **Reviewer**. The template prefers a different agent for review when possible. You can also choose a [mirrored agent](/docs/mirror/).
-4. Check each role's push permissions. If an agent lacks the guardrail against pushing and opening pull requests, you must explicitly accept that for the role. The daemon itself never pushes.
+4. Review **Rules given to the agent** and check each role's push permissions. If an agent lacks the guardrail against pushing and opening pull requests, you must explicitly accept that for the role. The daemon itself never pushes.
 5. Check **Dispatch limit** (1–10,000) and optionally set a **Deadline**. Select **Start flow**. Open **Flow runs** on the item to see the current step, sessions and dispatch count.
 
 **Up to 74 dispatches** is the template's upper bound before extra attempts you authorize. It counts one planning session, up to 12 items × 3 rounds × 2 sessions, and one final review. You can set a lower limit. Reaching it or the deadline stops new steps.
@@ -67,6 +67,10 @@ anycon flow check ls --project my-app
 Choose `test` in a check step. Verify the command and time limit before starting. The default timeout is ten minutes. You can also [run checks on another node](/docs/mirror/).
 
 > Checks run as the daemon user, outside the agent's approval system and sandbox. A test may execute code the agent just wrote. A paired device can start a flow that runs it.
+
+## Ask an agent to start a flow
+
+In a session started by Anycon, name the `anycon flow run` command in your message and specify the to-do and flow you want. The node records who started the turn and which session made the request. The session's own command approval rules apply. See [when a session can dispatch a to-do or start a flow](/docs/inbox-todos/#ask-an-agent-to-dispatch-from-a-session).
 
 ## Limits and privacy
 
