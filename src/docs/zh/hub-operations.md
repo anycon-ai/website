@@ -77,7 +77,11 @@ anycon service start
 
 ## 升级
 
-先升级 hub，再升级节点。hub 和 daemon 相差一个 minor 版本也能一起工作；不过 Anycon 还在 0.x 阶段，每次升级前先读一遍 [CHANGELOG](https://github.com/anycon-ai/anycon/blob/main/CHANGELOG.md)。拿不准的时候，hub、daemon 和 CLI 一起升。
+先升级 hub，再升级节点。两边的版本号各编各的，不能互相比较：hub 和 Web UI 是 `2027.1.0` 这种，daemon 和 CLI 是 `0.6.8` 这种。每版 [hub 的发布说明](https://github.com/anycon-ai/anycon/releases)会写明它支持哪些版本的 `anycon`。hub 2027.1.0 支持 `anycon` 0.5.1 及更新的版本。
+
+Anycon 还在 0.x 阶段，每次升级前先读一遍 [hub 的更新日志](https://github.com/anycon-ai/anycon/blob/main/CHANGELOG-hub.md)和 [anycon 的更新日志](https://github.com/anycon-ai/anycon/blob/main/CHANGELOG.md)。拿不准的时候，两边都升到最新版。
+
+节点设置和 `anycon doctor` 里的新版本提示只针对 `anycon`。想知道 hub 什么时候有新版，可以在 GitHub 上关注[仓库](https://github.com/anycon-ai/anycon)的发布。
 
 ### 1. 备份
 
@@ -88,7 +92,7 @@ anycon service start
 拉取新版本，删掉容器，用同样的参数和新的标签重新创建。`docker restart` 用的还是旧镜像。
 
 ```bash
-docker pull ghcr.io/anycon-ai/hub:0.6.7
+docker pull ghcr.io/anycon-ai/hub:2027.1.0
 docker stop anycon-hub
 docker rm anycon-hub
 docker run -d --name anycon-hub \
@@ -96,7 +100,7 @@ docker run -d --name anycon-hub \
   -p 127.0.0.1:8900:8900 \
   -v anycon-data:/data \
   -e ANYCON_PUBLIC_URL=https://hub.example.com \
-  ghcr.io/anycon-ai/hub:0.6.7
+  ghcr.io/anycon-ai/hub:2027.1.0
 ```
 
 用 Compose 的话，改掉 `compose.yml` 里的标签，运行 `docker compose pull` 和 `docker compose up -d`。hub 启动时会自动升级数据库。确认一下它报的版本：

@@ -1,4 +1,4 @@
-import { release } from '../release'
+import { hubRelease, release } from '../release'
 
 const description = 'Anycon lets you remotely control multiple coding agents across machines from one browser.'
 
@@ -527,7 +527,7 @@ anycon init`,
         title: 'Run a hub',
         body: 'This example binds the HTTP port to loopback. Set up a TLS reverse proxy on the same host and replace hub.example.com with your domain. The hub prints its admin token once at first startup.',
         code: `docker run -d --name anycon-hub -p 127.0.0.1:8900:8900 -v anycon-data:/data \\
-  -e ANYCON_PUBLIC_URL=https://hub.example.com ghcr.io/anycon-ai/hub:${release}
+  -e ANYCON_PUBLIC_URL=https://hub.example.com ghcr.io/anycon-ai/hub:${hubRelease}
 docker logs anycon-hub`,
       },
       {
