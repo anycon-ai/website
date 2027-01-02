@@ -1,4 +1,4 @@
-import { release } from '../release'
+import { hubRelease, release } from '../release'
 import type { Dict } from './index'
 
 const description = '用 Anycon，你可以在一个浏览器里远程控制多台机器上的多个编程 Agent。'
@@ -511,7 +511,7 @@ anycon init`,
         title: '启动 hub',
         body: '下面的命令只在本机开放 HTTP 端口。请在同一台机器上配置 TLS 反向代理，把 hub.example.com 换成你的域名。首次启动时日志会打印一次管理员 token。',
         code: `docker run -d --name anycon-hub -p 127.0.0.1:8900:8900 -v anycon-data:/data \\
-  -e ANYCON_PUBLIC_URL=https://hub.example.com ghcr.io/anycon-ai/hub:${release}
+  -e ANYCON_PUBLIC_URL=https://hub.example.com ghcr.io/anycon-ai/hub:${hubRelease}
 docker logs anycon-hub`,
       },
       {

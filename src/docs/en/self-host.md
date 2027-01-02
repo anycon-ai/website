@@ -45,7 +45,7 @@ docker logs anycon-hub
 On the first start, you should see:
 
 ```text
-anycon-hub 0.6.7 listening on 0.0.0.0:8900
+anycon-hub 2027.1.0 listening on 0.0.0.0:8900
 mode: single
 first run — admin token (also saved to /data/admin-token):
   7f3a9c…
@@ -76,7 +76,7 @@ Caddy gets a certificate for the domain and passes WebSocket through. Check that
 curl https://hub.example.com/healthz
 ```
 
-You should see `{"status":"ok","version":"0.6.7"}`. Whatever proxy you use, it must support WebSocket upgrades and pass the original `Host` header to the hub. The [deployment guide](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md) has configurations for nginx, Traefik, and Cloudflare Tunnel. A tunnel is handy for a hub at home because it needs no open ports.
+You should see `{"status":"ok","version":"2027.1.0"}`. Whatever proxy you use, it must support WebSocket upgrades and pass the original `Host` header to the hub. The [deployment guide](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md) has configurations for nginx, Traefik, and Cloudflare Tunnel. A tunnel is handy for a hub at home because it needs no open ports.
 
 > **The reverse proxy is part of the trust chain.** The Web UI's code travels from the hub through your proxy to the browser, and whoever terminates TLS could change it. Terminate TLS on a proxy you control. Don't let it inject scripts into pages (analytics, page optimizers), and don't remove or override the hub's security headers, especially `Content-Security-Policy`.
 
@@ -196,12 +196,13 @@ The image `ghcr.io/anycon-ai/hub` has these tags:
 
 | Tag | Follows |
 | --- | --- |
-| `0.6.7` | Exactly that release. |
-| `0.6` | The newest patch release of 0.6. |
-| `latest` | The newest release. |
+| `2027.1.0` | Exactly that release. |
+| `latest` | The newest hub release. |
 | `edge`, `sha-<commit>` | The main branch. Not a release; skip these unless you build the daemon from the same commit. |
 
-Pin an exact version once your hub is set up: replace `latest` with the version from the [releases page](https://github.com/anycon-ai/anycon/releases). The Web UI's code comes from the image, so a moving tag can change the code your browser runs without you noticing. Upgrade on purpose, as described in [Backups and upgrades](/docs/hub-operations/).
+The hub and its Web UI have their own version: the year, the month, and a count of that month's releases that starts at 0. It is separate from the version of `anycon` on your nodes. Up to 0.6.8 the two were the same. The `0.6` tag from that time stays at 0.6.8, so if you use it, switch to an exact version or `latest`.
+
+Pin an exact version once your hub is set up: replace `latest` with a hub version from the [releases page](https://github.com/anycon-ai/anycon/releases), where hub releases are titled `hub <version>`. The Web UI's code comes from the image, so a moving tag can change the code your browser runs without you noticing. Upgrade on purpose, as described in [Backups and upgrades](/docs/hub-operations/).
 
 ## Move from the public hub
 

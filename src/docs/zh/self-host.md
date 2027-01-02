@@ -45,7 +45,7 @@ docker logs anycon-hub
 第一次启动时，你会看到：
 
 ```text
-anycon-hub 0.6.7 listening on 0.0.0.0:8900
+anycon-hub 2027.1.0 listening on 0.0.0.0:8900
 mode: single
 first run — admin token (also saved to /data/admin-token):
   7f3a9c…
@@ -76,7 +76,7 @@ Caddy 会给这个域名申请证书，WebSocket 也直接放行。检查一下 
 curl https://hub.example.com/healthz
 ```
 
-应该返回 `{"status":"ok","version":"0.6.7"}`。不管用哪种反代，都要支持 WebSocket 升级，并把原始的 `Host` 头传给 hub。nginx、Traefik 和 Cloudflare Tunnel 的配置见[部署指南](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md)。hub 放在家里时用隧道很方便，不用开任何端口。
+应该返回 `{"status":"ok","version":"2027.1.0"}`。不管用哪种反代，都要支持 WebSocket 升级，并把原始的 `Host` 头传给 hub。nginx、Traefik 和 Cloudflare Tunnel 的配置见[部署指南](https://github.com/anycon-ai/anycon/blob/main/docs/deploy.md)。hub 放在家里时用隧道很方便，不用开任何端口。
 
 > **反代也是信任链的一环。** Web UI 的代码从 hub 出来，经过你的反代到浏览器，谁终止 TLS，谁就改得了它。让 TLS 终止在你自己控制的反代上；不要让它往页面里注入脚本（统计代码、页面优化一类的功能）；不要去掉或覆盖 hub 发的安全头，尤其是 `Content-Security-Policy`。
 
@@ -196,12 +196,13 @@ Web Push 不用配置。hub 第一次启动时生成密钥，存在卷里的 `/d
 
 | 标签 | 跟着什么 |
 | --- | --- |
-| `0.6.7` | 就是这个版本。 |
-| `0.6` | 0.6 最新的补丁版本。 |
-| `latest` | 最新的正式版本。 |
+| `2027.1.0` | 就是这个版本。 |
+| `latest` | 最新的 hub 正式版本。 |
 | `edge`、`sha-<提交>` | main 分支。不是正式版本；除非 daemon 也从同一个提交构建，否则别用。 |
 
-hub 搭好之后就钉住一个确切的版本：把 `latest` 换成[发布页](https://github.com/anycon-ai/anycon/releases)上的版本号。Web UI 的代码来自镜像，用会变的标签，浏览器里跑的代码可能在你不知道的时候就换了。升级要有意识地做，见[备份与升级](/zh/docs/hub-operations/)。
+hub 连同 Web UI 有自己的版本号，格式是「年.月.当月第几次」，从 0 数起，和节点上 `anycon` 的版本号无关。0.6.8 及更早的版本，两边是同一个号。那时留下的 `0.6` 标签停在 0.6.8；如果你在用它，换成确切的版本或 `latest`。
+
+hub 搭好之后就钉住一个确切的版本：把 `latest` 换成[发布页](https://github.com/anycon-ai/anycon/releases)上的 hub 版本号，标题是 `hub <版本>` 的就是。Web UI 的代码来自镜像，用会变的标签，浏览器里跑的代码可能在你不知道的时候就换了。升级要有意识地做，见[备份与升级](/zh/docs/hub-operations/)。
 
 ## 从公共 hub 搬过来
 

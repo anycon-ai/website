@@ -77,7 +77,11 @@ To take only the session history to another machine, use `anycon export` and `an
 
 ## Upgrade
 
-Upgrade the hub first, then the nodes. A hub and a daemon one minor version apart work together, but while Anycon is on 0.x, read the [changelog](https://github.com/anycon-ai/anycon/blob/main/CHANGELOG.md) before each upgrade. When in doubt, upgrade the hub, the daemons, and the CLI together.
+Upgrade the hub first, then the nodes. They have separate versions that you can't compare: the hub and its Web UI use numbers such as `2027.1.0`, the daemon and CLI use numbers such as `0.6.8`. The notes of each [hub release](https://github.com/anycon-ai/anycon/releases) say which versions of `anycon` it works with. Hub 2027.1.0 works with `anycon` 0.5.1 or later.
+
+Anycon is still on 0.x, so read the [hub changelog](https://github.com/anycon-ai/anycon/blob/main/CHANGELOG-hub.md) and the [anycon changelog](https://github.com/anycon-ai/anycon/blob/main/CHANGELOG.md) before each upgrade. When in doubt, upgrade both to the newest version.
+
+The update notice in the node settings and in `anycon doctor` covers `anycon` only. To hear about new hub versions, watch the releases of the [repository on GitHub](https://github.com/anycon-ai/anycon).
 
 ### 1. Back up
 
@@ -88,7 +92,7 @@ Back up the hub and every node as above. Database changes only go forward: you c
 Pull the new version, then remove the container and create it again with the same flags and the new tag. `docker restart` keeps the old image.
 
 ```bash
-docker pull ghcr.io/anycon-ai/hub:0.6.7
+docker pull ghcr.io/anycon-ai/hub:2027.1.0
 docker stop anycon-hub
 docker rm anycon-hub
 docker run -d --name anycon-hub \
@@ -96,7 +100,7 @@ docker run -d --name anycon-hub \
   -p 127.0.0.1:8900:8900 \
   -v anycon-data:/data \
   -e ANYCON_PUBLIC_URL=https://hub.example.com \
-  ghcr.io/anycon-ai/hub:0.6.7
+  ghcr.io/anycon-ai/hub:2027.1.0
 ```
 
 With Compose, change the tag in `compose.yml`, then run `docker compose pull` and `docker compose up -d`. The hub updates its database when it starts. Check the version it reports:
